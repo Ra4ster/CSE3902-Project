@@ -12,7 +12,7 @@ public static class ProjectileCollisionHandler
             if (a is IProjectile proj)
             {
                 if (proj is Boomerang)
-                    Program.soundManager.StopBoomerangSound(proj);
+                    ByteGame.soundManager.StopBoomerangSound(proj);
 
                 proj.Collided();
             }

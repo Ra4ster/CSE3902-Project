@@ -49,7 +49,7 @@ public class ProjectileFactory
 
     public IProjectile CreateArrow(Vector2 position, Vector2 direction)
     {
-        Program.soundManager.PlaySound("Arrow_Boomerang");
+        ByteGame.soundManager.PlaySound("Arrow_Boomerang");
         bool isHorizontal = direction.X != 0;
         SpriteEffects flip = SpriteEffects.None;
         if (direction.X < 0)
@@ -76,14 +76,14 @@ public class ProjectileFactory
 
         IProjectile boomerang = new Boomerang(sprite, position, direction);
 
-        Program.soundManager.PlayBoomerangSound(boomerang);
+        ByteGame.soundManager.PlayBoomerangSound(boomerang);
 
         return boomerang;
     }
 
     public IProjectile CreateBomb(Vector2 position)
     {
-        Program.soundManager.PlaySound("Bomb_Drop");
+        ByteGame.soundManager.PlaySound("Bomb_Drop");
         MovingAnimatedSprite bombSprite = CreateSprite(new[] { BOMB }, 1f, position);
         MovingAnimatedSprite explosionSprite = CreateSprite(EXPLOSION_FRAMES, EXPLOSION_FRAME_DURATION, position);
         explosionSprite.loopAnimation = false;

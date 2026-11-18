@@ -6,9 +6,9 @@ namespace Byte.States;
 
 public sealed class GameplayState : IGameState
 {
-    private readonly Program game;
+    private readonly ByteGame game;
 
-    public GameplayState(Program game) => this.game = game;
+    public GameplayState(ByteGame game) => this.game = game;
 
     public void Enter()
     {
@@ -36,7 +36,7 @@ public sealed class GameplayState : IGameState
             game.link,
             ProjectileManager.Instance,
             game.StatusFont,
-            Program.DrawBoundingBoxes,
+            ByteGame.DrawBoundingBoxes,
             Vector2.Zero);
         game.Renderer.DrawHud(game.InventoryGraphics, game.Rooms.CurrentRoom.Name, 0f);
     }

@@ -14,12 +14,12 @@ public sealed class InventoryState : IGameState
 
     private const float SlideSpeed = InventoryAndHUDGraphics.MaxSlideOffset / GameStateConstants.InventorySlideDuration;
 
-    private readonly Program game;
+    private readonly ByteGame game;
     private IController controls = null!;
     private Phase phase;
     private float slideOffset;
 
-    public InventoryState(Program game) => this.game = game;
+    public InventoryState(ByteGame game) => this.game = game;
 
     public void Enter()
     {
@@ -65,7 +65,7 @@ public sealed class InventoryState : IGameState
         switch (phase)
         {
             case Phase.Opening:
-                Program.soundManager.PauseAllSounds();
+                ByteGame.soundManager.PauseAllSounds();
                 slideOffset = Math.Min(slideOffset + step, InventoryAndHUDGraphics.MaxSlideOffset);
                 if (slideOffset >= InventoryAndHUDGraphics.MaxSlideOffset)
                     phase = Phase.Open;
@@ -76,7 +76,7 @@ public sealed class InventoryState : IGameState
                 break;
 
             case Phase.Closing:
-                Program.soundManager.UnPauseAllSounds();
+                ByteGame.soundManager.UnPauseAllSounds();
                 slideOffset -= step;
 
                 if (slideOffset <= 0f)
@@ -95,7 +95,7 @@ public sealed class InventoryState : IGameState
             game.link,
             ProjectileManager.Instance,
             game.StatusFont,
-            Program.DrawBoundingBoxes,
+            ByteGame.DrawBoundingBoxes,
             new Vector2(0f, slideOffset));
         game.Renderer.DrawHud(game.InventoryGraphics, game.Rooms.CurrentRoom.Name, slideOffset);
     }

@@ -9,10 +9,10 @@ namespace Byte.States;
 
 public sealed class PausedState : IGameState
 {
-    private readonly Program game;
+    private readonly ByteGame game;
     private IController controls = null!;
 
-    public PausedState(Program game) => this.game = game;
+    public PausedState(ByteGame game) => this.game = game;
 
     public void Enter()
     {
@@ -32,7 +32,7 @@ public sealed class PausedState : IGameState
             game.link,
             ProjectileManager.Instance,
             game.StatusFont,
-            Program.DrawBoundingBoxes,
+            ByteGame.DrawBoundingBoxes,
             Vector2.Zero);
         game.Renderer.DrawHud(game.InventoryGraphics, game.Rooms.CurrentRoom.Name, 0f);
 

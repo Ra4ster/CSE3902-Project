@@ -46,9 +46,9 @@ public sealed class SwordHitbox : ICollidable
         {
             enemy.TakeDamage();
             if (enemy is not Aquamentus)
-                Program.soundManager.PlaySound("Enemy_Hit");
+                ByteGame.soundManager.PlaySound("Enemy_Hit");
             else
-                Program.soundManager.PlaySound("Boss_Hit");
+                ByteGame.soundManager.PlaySound("Boss_Hit");
         }
     }
 }

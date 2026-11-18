@@ -7,7 +7,7 @@ namespace Byte.States;
 
 public sealed class RoomTransitionState : IGameState
 {
-    private readonly Program game;
+    private readonly ByteGame game;
     private readonly Door door;
 
     private IRoom fromRoom = null!;
@@ -19,7 +19,7 @@ public sealed class RoomTransitionState : IGameState
     private float duration;
     private float elapsed;
 
-    public RoomTransitionState(Program game, Door door)
+    public RoomTransitionState(ByteGame game, Door door)
     {
         this.game = game;
         this.door = door;
@@ -36,7 +36,7 @@ public sealed class RoomTransitionState : IGameState
 
         arrivalTile = game.Rooms.EnterDoor(door);
         toRoom = game.Rooms.CurrentRoom;
-        linkEnd = Program.LinkPositionAt(arrivalTile) + RoomLayout.RoomOffset(toRoom);
+        linkEnd = ByteGame.LinkPositionAt(arrivalTile) + RoomLayout.RoomOffset(toRoom);
 
         scrollDirection = ScrollDirection(door.doorDirection);
         duration = IsScroll ? GameStateConstants.RoomScrollDuration : GameStateConstants.RoomFadeDuration;

@@ -28,7 +28,7 @@ public class ProjectileManager
             if (projectile.IsExpired || projectile.HasCollided)
             {
                 if (projectile is Boomerang)
-                    Program.soundManager.StopBoomerangSound(projectile);
+                    ByteGame.soundManager.StopBoomerangSound(projectile);
 
                 projectiles.RemoveAt(i);
             }

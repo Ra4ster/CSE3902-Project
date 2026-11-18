@@ -27,7 +27,7 @@ public static class CommandConstants
 
     public static void Configure(
         InputControllers inputControllers,
-        Program game,
+        ByteGame game,
         RoomManager roomManager,
         Link link,
         InventoryManager inventoryManager,

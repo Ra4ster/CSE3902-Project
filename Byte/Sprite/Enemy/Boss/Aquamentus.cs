@@ -59,13 +59,13 @@ namespace Byte.Sprite.Enemy
             switch (randomNumber)
             {
                 case 1:
-                    Program.soundManager.PlaySound("Boss_Scream1");
+                    ByteGame.soundManager.PlaySound("Boss_Scream1");
                     break;
                 case 2:
-                    Program.soundManager.PlaySound("Boss_Scream2");
+                    ByteGame.soundManager.PlaySound("Boss_Scream2");
                     break;
                 case 3:
-                    Program.soundManager.PlaySound("Boss_Scream3");
+                    ByteGame.soundManager.PlaySound("Boss_Scream3");
                     break;
             }
 #pragma warning restore S109 // Magic numbers should not be used

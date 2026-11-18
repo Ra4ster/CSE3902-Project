@@ -17,12 +17,12 @@ public sealed class WinState : IGameState
     private const float CurtainHalf = 0.5f;
     private const int HintLine = 2;
 
-    private readonly Program game;
+    private readonly ByteGame game;
     private IController controls = null!;
     private Phase phase;
     private float elapsed;
 
-    public WinState(Program game) => this.game = game;
+    public WinState(ByteGame game) => this.game = game;
 
     public void Enter()
     {
@@ -88,7 +88,7 @@ public sealed class WinState : IGameState
         game.link,
         ProjectileManager.Instance,
         game.StatusFont,
-        Program.DrawBoundingBoxes,
+        ByteGame.DrawBoundingBoxes,
         Vector2.Zero);
 
     private void NextPhase(Phase next)
