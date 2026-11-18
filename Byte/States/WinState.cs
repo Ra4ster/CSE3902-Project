@@ -1,6 +1,7 @@
 using Byte.Command;
 using Byte.Controller;
 using Byte.Player;
+using Byte.Projectile;
 using Byte.Rooms;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -67,20 +68,28 @@ public sealed class WinState : IGameState
         switch (phase)
         {
             case Phase.Flashing:
-                game.DrawScene(Vector2.Zero);
+                DrawScene();
                 if (IsFlashFrame())
                     FillRoom(spriteBatch, new Color(GameStateConstants.WinFlashColor, GameStateConstants.WinFlashAlpha));
                 break;
             case Phase.Curtains:
-                game.DrawScene(Vector2.Zero);
+                DrawScene();
                 DrawCurtains(spriteBatch, Math.Min(elapsed / GameStateConstants.WinCurtainDuration, GameStateConstants.FullProgress));
                 break;
             case Phase.Complete:
                 DrawCompleteScreen(spriteBatch);
                 break;
         }
-        game.DrawHud(0f);
+        game.Renderer.DrawHud(game.InventoryGraphics, game.Rooms.CurrentRoom.Name, 0f);
     }
+
+    private void DrawScene() => game.Renderer.DrawScene(
+        game.Rooms.CurrentRoom,
+        game.link,
+        ProjectileManager.Instance,
+        game.StatusFont,
+        Program.DrawBoundingBoxes,
+        Vector2.Zero);
 
     private void NextPhase(Phase next)
     {
@@ -92,9 +101,9 @@ public sealed class WinState : IGameState
 
     private void FillRoom(SpriteBatch spriteBatch, Color color)
     {
-        game.BeginScreen();
+        game.Renderer.BeginScreen();
         game.Overlay.Fill(spriteBatch, RoomLayout.RoomViewport(game.Rooms.CurrentRoom), color);
-        game.EndBatch();
+        game.Renderer.EndBatch();
     }
 
     private void DrawCurtains(SpriteBatch spriteBatch, float progress)
@@ -102,15 +111,15 @@ public sealed class WinState : IGameState
         Rectangle room = RoomLayout.RoomViewport(game.Rooms.CurrentRoom);
         int panelWidth = (int)Math.Ceiling(room.Width * CurtainHalf * progress);
 
-        game.BeginScreen();
+        game.Renderer.BeginScreen();
         game.Overlay.Fill(spriteBatch, new Rectangle(room.Left, room.Top, panelWidth, room.Height), Color.Black);
         game.Overlay.Fill(spriteBatch, new Rectangle(room.Right - panelWidth, room.Top, panelWidth, room.Height), Color.Black);
-        game.EndBatch();
+        game.Renderer.EndBatch();
     }
 
     private void DrawCompleteScreen(SpriteBatch spriteBatch)
     {
-        game.BeginScreen();
+        game.Renderer.BeginScreen();
         game.Overlay.FillScreen(spriteBatch, Color.Black);
         _ = game.Overlay.DrawCenteredText(spriteBatch, GameStateConstants.WinTitleText, GameStateConstants.CenterY,
             GameStateConstants.WinTitleColor, GameStateConstants.TitleTextScale);
@@ -120,6 +129,6 @@ public sealed class WinState : IGameState
             GameStateConstants.CenterY + GameStateConstants.LineSpacing * HintLine, Color.White, GameStateConstants.TextScale);
         _ = game.Overlay.DrawCenteredText(spriteBatch, GameStateConstants.WinHintText2,
             GameStateConstants.CenterY + GameStateConstants.LineSpacing * (HintLine + 1), Color.White, GameStateConstants.TextScale);
-        game.EndBatch();
+        game.Renderer.EndBatch();
     }
 }

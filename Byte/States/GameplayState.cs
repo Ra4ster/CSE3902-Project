@@ -1,3 +1,4 @@
+using Byte.Projectile;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -30,7 +31,13 @@ public sealed class GameplayState : IGameState
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        game.DrawScene(Vector2.Zero);
-        game.DrawHud(0f);
+        game.Renderer.DrawScene(
+            game.Rooms.CurrentRoom,
+            game.link,
+            ProjectileManager.Instance,
+            game.StatusFont,
+            Program.DrawBoundingBoxes,
+            Vector2.Zero);
+        game.Renderer.DrawHud(game.InventoryGraphics, game.Rooms.CurrentRoom.Name, 0f);
     }
 }

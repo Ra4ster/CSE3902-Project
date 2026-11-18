@@ -2,6 +2,8 @@ using Byte.Controller;
 using Byte.InventoryAndHud;
 using Byte.Player;
 using Byte.Projectile;
+using Byte.Rooms;
+using Byte.Sounds;
 using Byte.States;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
@@ -26,10 +28,12 @@ public static class CommandConstants
     public static void Configure(
         InputControllers inputControllers,
         Program game,
+        RoomManager roomManager,
         Link link,
         InventoryManager inventoryManager,
         InventoryData inventoryData,
-        SelectionController selectionController)
+        SelectionController selectionController,
+        SoundManager soundManager)
     {
         inputControllers.Clear();
         Dictionary<Keys, ICommand> keys = inputControllers.KeyBindings;
@@ -53,7 +57,11 @@ public static class CommandConstants
         ICommand previousRoom = new PreviousRoomCommand(game);
         ICommand toggleBoundingBoxes = new ToggleBoundingBoxesCommand();
         ICommand pauseMusic = new PauseMusicCommand();
-        ICommand interactWithDoor = new InteractWithDoorCommand(game);
+        ICommand interactWithDoor = new InteractWithDoorCommand(
+            roomManager,
+            link,
+            inventoryData,
+            soundManager);
         ICommand useEquippedItem = CreateProjectileCommand(
             link,
             inventoryManager,

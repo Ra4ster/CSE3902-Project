@@ -60,7 +60,7 @@ public sealed class RoomTransitionState : IGameState
             DrawScroll();
         else
             DrawFade(spriteBatch);
-        game.DrawHud(0f);
+        game.Renderer.DrawHud(game.InventoryGraphics, game.Rooms.CurrentRoom.Name, 0f);
     }
 
     private void DrawScroll()
@@ -90,19 +90,19 @@ public sealed class RoomTransitionState : IGameState
         float darkness = showingOldRoom
             ? t / GameStateConstants.HalfProgress
             : (GameStateConstants.FullProgress - t) / GameStateConstants.HalfProgress;
-        game.BeginScreen();
+        game.Renderer.BeginScreen();
         game.Overlay.FillScreen(spriteBatch, new Color(Color.Black, darkness));
-        game.EndBatch();
+        game.Renderer.EndBatch();
     }
 
     private void DrawRoom(IRoom room, Vector2 shift, Rectangle camera)
     {
-        game.DrawRoom(room, shift, camera);
+        game.Renderer.DrawRoom(room, shift, camera);
     }
 
     private void DrawLinkAt(Vector2 windowPosition, Rectangle camera)
     {
-        game.DrawLinkAt(windowPosition, camera);
+        game.Renderer.DrawLink(game.link, windowPosition, camera);
     }
 
     private static Vector2 RoomSize(IRoom room) => new(room.Bounds.Width, room.Bounds.Height);

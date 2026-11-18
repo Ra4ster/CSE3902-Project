@@ -1,4 +1,7 @@
+using Byte.Collidable;
+using Byte.InventoryAndHud;
 using Byte.Player;
+using Byte.Projectile;
 using Byte.Rooms;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -12,12 +15,14 @@ namespace Byte.Drawing
         private static readonly RasterizerState ClipRasterizer = new() { ScissorTestEnable = true };
         public readonly GraphicsDevice device;
         public readonly SpriteBatch painter;
+        private readonly BoundingBoxDrawer boundingBoxDrawer;
         private Matrix spriteTransform = Matrix.Identity;
 
         public DrawSystem(GraphicsDevice device, SpriteBatch painter)
         {
             this.device = device;
             this.painter = painter;
+            boundingBoxDrawer = new BoundingBoxDrawer(device);
         }
 
         public void SetSpriteTransform(Matrix transform) => spriteTransform = transform;
@@ -32,6 +37,8 @@ namespace Byte.Drawing
                 rasterizerState: ClipRasterizer,
                 transformMatrix: Matrix.CreateTranslation(translation.X, translation.Y, 0f) * spriteTransform);
         }
+
+        public void BeginScreen() => Begin(Vector2.Zero);
 
         public void EndBatch() => painter.End();
 
@@ -60,6 +67,53 @@ namespace Byte.Drawing
             foreach (var door in room.Doors) door.Draw(painter);
         }
 
+        public void DrawScene(
+            IRoom room,
+            Link link,
+            ProjectileManager projectileManager,
+            SpriteFont statusFont,
+            bool drawBoundingBoxes,
+            Vector2 cameraOffset)
+        {
+            Begin(RoomLayout.RoomOffset(room) + cameraOffset);
+
+            DrawRoom(room);
+            DrawLink(link);
+            projectileManager.Draw(painter);
+            if (drawBoundingBoxes)
+            {
+                boundingBoxDrawer.Draw(painter, link.BoundingBox, Color.Red);
+                if (!link.Sword.BoundingBox.IsEmpty)
+                    boundingBoxDrawer.Draw(painter, link.Sword.BoundingBox, Color.Yellow);
+
+                foreach (ICollidable collidable in room.Collidables)
+                    boundingBoxDrawer.Draw(painter, collidable.BoundingBox, BoundingBoxColor(collidable));
+
+                foreach (ICollidable projectile in projectileManager.Projectiles)
+                    boundingBoxDrawer.Draw(painter, projectile.BoundingBox, Color.Cyan);
+            }
+
+            const float stringScale = 1.5f;
+            const int startY = 60;
+            painter.DrawString(
+                statusFont,
+                $"{room.Name}   HP: {link.Health:0}   Hits taken: {link.HitsTaken}",
+                new Vector2(20, GameConstants.WINDOW_SIZE.Height - startY),
+                Color.Black,
+                0f,
+                Vector2.Zero,
+                stringScale,
+                SpriteEffects.None,
+                0f);
+
+            EndBatch();
+        }
+
+        public void DrawLink(Link link, IRoom room, Vector2 cameraOffset)
+        {
+            DrawLink(link, link.Position + RoomLayout.RoomOffset(room) + cameraOffset);
+        }
+
         public void DrawLink(Link link)
         {
             ArgumentNullException.ThrowIfNull(link);
@@ -72,6 +126,34 @@ namespace Byte.Drawing
             Begin(worldPosition - link.Position, clip);
             DrawLink(link);
             EndBatch();
+        }
+
+        public void DrawRoom(IRoom room, Vector2 shift, Rectangle clip)
+        {
+            Begin(RoomLayout.RoomOffset(room) + shift, clip);
+            DrawRoom(room);
+            EndBatch();
+        }
+
+        internal void DrawHud(InventoryAndHUDGraphics inventoryGraphics, string currentRoomName, float slideOffset)
+        {
+            Begin(Vector2.Zero);
+            inventoryGraphics.Draw(painter, slideOffset, currentRoomName);
+            EndBatch();
+        }
+
+        private static Color BoundingBoxColor(ICollidable collidable)
+        {
+            string type = collidable.Properties.Type;
+            if (type == CollidableTypes.Door)
+                return Color.Blue;
+            if (type == CollidableTypes.ItemPickup)
+                return Color.Magenta;
+            if (type == CollidableTypes.Enemy)
+                return Color.Orange;
+            if (!collidable.Properties.BlocksPlayer)
+                return Color.LightGreen;
+            return Color.Green;
         }
 
         private Rectangle ToBackBuffer(Rectangle area)

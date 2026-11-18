@@ -33,7 +33,6 @@ public class Program : Game
     private RoomManager roomManager = null!;
     private readonly CollisionDispatcher dispatcher = new();
     private CollisionSystem collisionSystem = null!;
-    public static BoundingBoxDrawer BoundingBoxDrawer = null!;
     private SpriteBatch? SpritePainter { get; set; }
     private DrawSystem drawSystem = null!;
     private Matrix spriteTransform = Matrix.Identity;
@@ -120,7 +119,6 @@ public class Program : Game
         statusFont = Content.Load<SpriteFont>("NES");
         SpritePainter = new SpriteBatch(GraphicsDevice);
         drawSystem = new DrawSystem(GraphicsDevice, SpritePainter);
-        BoundingBoxDrawer = new BoundingBoxDrawer(GraphicsDevice);
         overlay = new ScreenOverlay(GraphicsDevice, statusFont);
         BuildLevel();
         StateMachine.Start(new GameplayState(this));
@@ -210,10 +208,12 @@ public class Program : Game
         CommandConstants.Configure(
             inputControllers,
             this,
+            roomManager,
             link,
             inventoryManager!,
             inventoryData,
-            selectionController
+            selectionController,
+            soundManager
         );
     }
 
@@ -234,25 +234,6 @@ public class Program : Game
     internal void UpdateGameplayInput(GameTime gameTime)
     {
         inputControllers.Update(gameTime);
-    }
-
-    internal void InteractWithDoor()
-    {
-        IRoom room = roomManager.CurrentRoom;
-        Door? door = room.Doors.FirstOrDefault(candidate =>
-            !candidate.CanEnter &&
-            candidate.InteractionBounds(room.Bounds).Intersects(link.BoundingBox));
-
-        if (door == null) return;
-
-        if (door.State == Byte.Core.Rooms.DoorState.Locked && inventoryData.Keys > 0)
-        {
-            inventoryData.Keys--;
-            _ = door.TryUnlock();
-            soundManager.PlaySound("Door_Unlock");
-        }
-        else
-            _ = door.TryOpen();
     }
 
     internal void UpdateWorld(GameTime gameTime)
@@ -279,79 +260,9 @@ public class Program : Game
     internal RoomManager Rooms => roomManager;
     internal SelectionController Selection => selectionController;
     internal ScreenOverlay Overlay => overlay;
-    internal SpriteBatch Painter => SpritePainter!;
-
-    internal void DrawScene(Vector2 cameraOffset)
-    {
-        BeginWorld(RoomLayout.RoomOffset(roomManager.CurrentRoom) + cameraOffset);
-
-        drawSystem.DrawRoom(roomManager.CurrentRoom);
-        drawSystem.DrawLink(link);
-        ProjectileManager.Instance.Draw(SpritePainter!);
-        if (DrawBoundingBoxes)
-        {
-            BoundingBoxDrawer.Draw(SpritePainter!, link.BoundingBox, Color.Red);
-            if (!link.Sword.BoundingBox.IsEmpty)
-                BoundingBoxDrawer.Draw(SpritePainter!, link.Sword.BoundingBox, Color.Yellow);
-
-            foreach (ICollidable collidable in roomManager.CurrentRoom.Collidables)
-                BoundingBoxDrawer.Draw(SpritePainter!, collidable.BoundingBox, BoundingBoxColor(collidable));
-
-            foreach (ICollidable projectile in ProjectileManager.Instance.Projectiles)
-                BoundingBoxDrawer.Draw(SpritePainter!, projectile.BoundingBox, Color.Cyan);
-        }
-
-        const float stringScale = 1.5f;
-        const int startY = 60;
-        SpritePainter!.DrawString(statusFont,
-            $"{roomManager.CurrentRoom.Name}   HP: {link.Health:0}   Hits taken: {link.HitsTaken}",
-            new Vector2(20, GameConstants.WINDOW_SIZE.Height - startY), Color.Black, 0f, Vector2.Zero, stringScale, SpriteEffects.None, 0f);
-
-        EndBatch();
-    }
-
-    internal void DrawLink(Vector2 cameraOffset)
-    {
-        drawSystem.DrawLink(link, link.Position + RoomLayout.RoomOffset(roomManager.CurrentRoom) + cameraOffset);
-    }
-
-    internal void DrawLinkAt(Vector2 worldPosition, Rectangle clip) =>
-        drawSystem.DrawLink(link, worldPosition, clip);
-
-    internal void DrawRoom(IRoom room, Vector2 shift, Rectangle clip)
-    {
-        BeginWorld(RoomLayout.RoomOffset(room) + shift, clip);
-        drawSystem.DrawRoom(room);
-        EndBatch();
-    }
-
-    internal void DrawHud(float slideOffset)
-    {
-        BeginScreen();
-        inventoryGraphics!.Draw(SpritePainter!, slideOffset, roomManager.CurrentRoom.Name);
-        EndBatch();
-    }
-
-    internal void BeginWorld(Vector2 translation, Rectangle? clip = null)
-        => drawSystem.Begin(translation, clip);
-
-    internal void BeginScreen() => BeginWorld(Vector2.Zero);
-
-    internal void EndBatch() => drawSystem.EndBatch();
-
-    private static Color BoundingBoxColor(ICollidable collidable)
-    {
-        string type = collidable.Properties.Type;
-        if (type == CollidableTypes.Door)
-            return Color.Blue;
-        if (type == CollidableTypes.ItemPickup)
-            return Color.Magenta;
-        if (type == CollidableTypes.Enemy)
-            return Color.Orange;
-        if (!collidable.Properties.BlocksPlayer)
-            return Color.LightGreen;
-        return Color.Green;
-    }
+    internal DrawSystem Renderer => drawSystem;
+    internal SpriteFont StatusFont => statusFont;
+    internal InventoryAndHUDGraphics InventoryGraphics => inventoryGraphics!;
 
     public static void Main()
     {
