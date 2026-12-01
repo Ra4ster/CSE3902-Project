@@ -1,4 +1,4 @@
-﻿using InventoryandHud;
+﻿using InventoryAndHud;
 using Microsoft.Xna.Framework;
 
 namespace Byte.InventoryAndHud

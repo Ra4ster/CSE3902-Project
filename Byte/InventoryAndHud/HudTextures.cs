@@ -1,10 +1,8 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using Byte.Map;
 using Microsoft.Xna.Framework;
 
 namespace InventoryAndHud;
+
 internal class HudTextures
 {
     public Texture2D SpriteSheet { get; }

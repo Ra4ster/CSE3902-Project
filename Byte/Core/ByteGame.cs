@@ -12,7 +12,6 @@ using Byte.Rooms;
 using Byte.Sounds;
 using Byte.Sprite;
 using Byte.States;
-using InventoryandHud;
 using InventoryAndHud;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
