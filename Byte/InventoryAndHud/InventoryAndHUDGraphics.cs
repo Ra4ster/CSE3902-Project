@@ -1,6 +1,8 @@
 ﻿using System;
 using Byte.Core;
 using Byte.Map;
+using InventoryandHud;
+using InventoryAndHud;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -8,67 +10,53 @@ namespace Byte.InventoryAndHud
 {
     internal sealed class InventoryAndHUDGraphics
     {
-        private readonly Texture2D spriteSheet;
-        private readonly Texture2D itemSheet;
-        private readonly Texture2D blackPixel;
-        private readonly Texture2D mapPixel;
-        private readonly SpriteFont font;
+        private readonly HudTextures assets;
         private readonly InventoryData inventory;
         private readonly SelectionController selectionController;
         private readonly LowerMap lowerMap;
         private readonly UpperMap upperMap;
 
         public InventoryAndHUDGraphics(
-            Texture2D itemSheet,
-            Texture2D spriteSheet,
-            SpriteFont font,
+            HudTextures assets,
             InventoryData inventory,
             SelectionController selectionController,
-            LevelRepresentation level,
+            LowerMap lowerMap,
             UpperMap upperMap)
         {
-            this.itemSheet = itemSheet;
-            this.spriteSheet = spriteSheet;
-            this.font = font;
-            this.inventory = inventory;
-            this.selectionController = selectionController;
-            this.upperMap = upperMap;
-
-            GraphicsDevice device = this.spriteSheet.GraphicsDevice;
-            blackPixel = CreateSolidPixel(device, Color.Black);
-            mapPixel = CreateSolidPixel(device, Color.White);
-
-            Rectangle lowerMapBounds = new Rectangle(
-                (int)(LowerMapPos * GameConstants.SCALE),
-                (int)(LowerMapPos * GameConstants.SCALE),
-                (int)(LowerMapWidth * GameConstants.SCALE),
-                (int)(LowerMapHeight * GameConstants.SCALE));
-
-            lowerMap = new LowerMap(level, mapPixel, lowerMapBounds);
+            this.assets = assets ?? throw new ArgumentNullException(nameof(assets));
+            this.inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
+            this.selectionController = selectionController ?? throw new ArgumentNullException(nameof(selectionController));
+            this.lowerMap = lowerMap ?? throw new ArgumentNullException(nameof(lowerMap));
+            this.upperMap = upperMap ?? throw new ArgumentNullException(nameof(upperMap));
         }
 
         public void Draw(SpriteBatch spriteBatch, float slideOffset, string currentRoomName)
         {
-            Vector2 inventoryPosition = new Vector2(0f, -MaxSlideOffset + slideOffset);
+            Vector2 inventoryPosition = new Vector2(0f, -HudLayout.MaxSlideOffset + slideOffset);
             Vector2 hudPosition = new Vector2(0f, slideOffset);
 
-            if (slideOffset > 0f)
-            {
-                Rectangle bgRect = new Rectangle(
-                    0,
-                    (int)inventoryPosition.Y,
-                    GameConstants.WINDOW_SIZE.Width,
-                    (int)MaxSlideOffset);
-                spriteBatch.Draw(blackPixel, bgRect, Color.Black);
-            }
-
+            DrawSlideBackdrop(spriteBatch, slideOffset, inventoryPosition);
             DrawInventoryScreen(spriteBatch, inventoryPosition);
-            DrawHUD(spriteBatch, hudPosition, currentRoomName);
+            DrawHud(spriteBatch, hudPosition, currentRoomName);
         }
 
-        private void DrawHUD(SpriteBatch spriteBatch, Vector2 hudPosition, string currentRoomName)
+        private void DrawSlideBackdrop(SpriteBatch spriteBatch, float slideOffset, Vector2 inventoryPosition)
         {
-            DrawScaled(spriteBatch, spriteSheet, hudPosition, HudBgRect);
+            if (slideOffset <= 0f)
+                return;
+
+            Rectangle backdropRect = new Rectangle(
+                0,
+                (int)inventoryPosition.Y,
+                GameConstants.WINDOW_SIZE.Width,
+                (int)HudLayout.MaxSlideOffset);
+
+            spriteBatch.Draw(assets.BlackPixel, backdropRect, Color.Black);
+        }
+
+        private void DrawHud(SpriteBatch spriteBatch, Vector2 hudPosition, string currentRoomName)
+        {
+            DrawSprite(spriteBatch, assets.SpriteSheet, hudPosition, HudLayout.HudBgRect);
             lowerMap.Draw(spriteBatch, currentRoomName, hudPosition, inventory.HasMap);
 
             DrawCounters(spriteBatch, hudPosition);
@@ -78,48 +66,43 @@ namespace Byte.InventoryAndHud
 
         private void DrawCounters(SpriteBatch spriteBatch, Vector2 hudPosition)
         {
-            spriteBatch.DrawString(font, $"X{inventory.Rupees}", hudPosition + RupeesOffset * ScaleVector, Color.White);
-            spriteBatch.DrawString(font, $"X{inventory.Keys}", hudPosition + KeysOffset * ScaleVector, Color.White);
-            spriteBatch.DrawString(font, $"X{inventory.Bombs}", hudPosition + BombsOffset * ScaleVector, Color.White);
+            spriteBatch.DrawString(assets.Font, $"X{inventory.Rupees}", HudLayout.ToScreenPos(hudPosition, HudLayout.RupeesOffset), Color.White);
+            spriteBatch.DrawString(assets.Font, $"X{inventory.Keys}", HudLayout.ToScreenPos(hudPosition, HudLayout.KeysOffset), Color.White);
+            spriteBatch.DrawString(assets.Font, $"X{inventory.Bombs}", HudLayout.ToScreenPos(hudPosition, HudLayout.BombsOffset), Color.White);
         }
 
         private void DrawEquippedSlots(SpriteBatch spriteBatch, Vector2 hudPosition)
         {
-            DrawItemIfEquipped(spriteBatch, selectionController.EquippedItem, hudPosition + BItemHudOffset * ScaleVector);
-            DrawItemIfEquipped(spriteBatch, selectionController.EquippedAItem, hudPosition + AItemHudOffset * ScaleVector);
+            DrawItem(spriteBatch, selectionController.EquippedItem, HudLayout.ToScreenPos(hudPosition, HudLayout.BItemHudOffset));
+            DrawItem(spriteBatch, selectionController.EquippedAItem, HudLayout.ToScreenPos(hudPosition, HudLayout.AItemHudOffset));
         }
 
         private void DrawHearts(SpriteBatch spriteBatch, Vector2 hudPosition)
         {
-            Vector2 heartStartPos = hudPosition + HeartsStartOffset * ScaleVector;
-            int maxContainers = inventory.MaxHalfHearts / HalfHeartsPerContainer;
+            Vector2 heartStartPos = HudLayout.ToScreenPos(hudPosition, HudLayout.HeartsStartOffset);
+            int maxContainers = inventory.MaxHalfHearts / HudLayout.HalfHeartsPerContainer;
 
             for (int i = 0; i < maxContainers; i++)
             {
-                int remainingHalfHearts = inventory.CurrentHalfHearts - (i * HalfHeartsPerContainer);
-                Rectangle heartRect = remainingHalfHearts >= HalfHeartsPerContainer
-                    ? FullHeartRect
-                    : remainingHalfHearts == 1
-                        ? HalfHeartRect
-                        : EmptyHeartRect;
+                Rectangle heartRect = HudSpriteGetter.GetHeartRect(inventory.CurrentHalfHearts, i);
+                int row = i / HudLayout.HeartsPerRow;
+                int col = i % HudLayout.HeartsPerRow;
+                Vector2 offset = new Vector2(col * HudLayout.HeartSize, row * HudLayout.HeartSize) * HudLayout.ScaleVector;
 
-                int row = i / HeartsPerRow;
-                int col = i % HeartsPerRow;
-                Vector2 offset = new Vector2(col * HeartSize, row * HeartSize) * ScaleVector;
-                DrawScaled(spriteBatch, spriteSheet, heartStartPos + offset, heartRect);
+                DrawSprite(spriteBatch, assets.SpriteSheet, heartStartPos + offset, heartRect);
             }
         }
 
         private void DrawInventoryScreen(SpriteBatch spriteBatch, Vector2 inventoryPosition)
         {
-            Vector2 mapPanelPosition = inventoryPosition + new Vector2(0f, InvBgRect.Height * GameConstants.SCALE);
+            Vector2 mapPanelPosition = inventoryPosition + new Vector2(0f, HudLayout.InvBgRect.Height * GameConstants.SCALE);
 
-            DrawScaled(spriteBatch, spriteSheet, inventoryPosition, InvBgRect);
-            DrawScaled(spriteBatch, spriteSheet, mapPanelPosition, MapBgRect);
+            DrawSprite(spriteBatch, assets.SpriteSheet, inventoryPosition, HudLayout.InvBgRect);
+            DrawSprite(spriteBatch, assets.SpriteSheet, mapPanelPosition, HudLayout.MapBgRect);
 
-            upperMap.Draw(spriteBatch, inventoryPosition + UpperMapScaledOffset);
+            upperMap.Draw(spriteBatch, HudLayout.ToScreenPos(inventoryPosition, HudLayout.UpperMapOffset));
 
-            DrawItemIfEquipped(spriteBatch, selectionController.EquippedItem, inventoryPosition + BItemInvOffset * ScaleVector);
+            DrawItem(spriteBatch, selectionController.EquippedItem, HudLayout.ToScreenPos(inventoryPosition, HudLayout.BItemInvOffset));
             DrawCursor(spriteBatch, inventoryPosition);
             DrawSelectableItems(spriteBatch, inventoryPosition);
         }
@@ -127,56 +110,52 @@ namespace Byte.InventoryAndHud
         private void DrawCursor(SpriteBatch spriteBatch, Vector2 inventoryPosition)
         {
             Point gridPos = selectionController.CursorGridPosition;
-            Vector2 cursorOffset = CursorOrigin + new Vector2(
-                gridPos.X * ItemGridSpacing.X,
-                gridPos.Y * ItemGridSpacing.Y);
+            Vector2 cursorOffset = HudLayout.CursorOrigin + new Vector2(
+                gridPos.X * HudLayout.ItemGridSpacing.X,
+                gridPos.Y * HudLayout.ItemGridSpacing.Y);
 
-            DrawScaled(spriteBatch, spriteSheet, inventoryPosition + cursorOffset * ScaleVector, CursorSelectRectangle);
+            DrawSprite(spriteBatch, assets.SpriteSheet, HudLayout.ToScreenPos(inventoryPosition, cursorOffset), HudLayout.CursorSelectRectangle);
         }
 
         private void DrawSelectableItems(SpriteBatch spriteBatch, Vector2 inventoryPosition)
         {
             if (inventory.HasBoomerang)
-                DrawGridItem(spriteBatch, inventoryPosition, col: 0, BoomerangSourceRect);
+                DrawGridItem(spriteBatch, inventoryPosition, column: 0, HudSpriteGetter.GetItemRect(ItemType.Boomerang));
 
             if (inventory.HasBomb)
-                DrawGridItem(spriteBatch, inventoryPosition, col: 1, BombSourceRect);
+                DrawGridItem(spriteBatch, inventoryPosition, column: 1, HudSpriteGetter.GetItemRect(ItemType.Bomb));
 
             if (inventory.HasBow)
-                DrawGridItem(spriteBatch, inventoryPosition, col: 2, BowSourceRect);
+                DrawGridItem(spriteBatch, inventoryPosition, column: 2, HudSpriteGetter.GetItemRect(ItemType.Bow));
         }
 
-        private void DrawGridItem(SpriteBatch spriteBatch, Vector2 inventoryPosition, int col, Rectangle sourceRect)
+        private void DrawGridItem(SpriteBatch spriteBatch, Vector2 inventoryPosition, int column, Rectangle sourceRect)
         {
-            Vector2 gridPos = ItemGridOrigin + new Vector2(col * ItemGridSpacing.X, 0f);
-            DrawScaled(spriteBatch, itemSheet, inventoryPosition + gridPos * ScaleVector, sourceRect);
+            Vector2 gridOffset = HudLayout.ItemGridOrigin + new Vector2(column * HudLayout.ItemGridSpacing.X, 0f);
+            DrawSprite(spriteBatch, assets.ItemSheet, HudLayout.ToScreenPos(inventoryPosition, gridOffset), sourceRect);
         }
 
-        private void DrawItemIfEquipped(SpriteBatch spriteBatch, ItemType itemType, Vector2 position)
+        private void DrawItem(SpriteBatch spriteBatch, ItemType itemType, Vector2 screenPosition)
         {
-            Rectangle sourceRect = GetItemSourceRect(itemType);
+            Rectangle sourceRect = HudSpriteGetter.GetItemRect(itemType);
             if (sourceRect != Rectangle.Empty)
             {
-                DrawScaled(spriteBatch, itemSheet, position, sourceRect);
+                DrawSprite(spriteBatch, assets.ItemSheet, screenPosition, sourceRect);
             }
         }
 
-        private static void DrawScaled(SpriteBatch spriteBatch, Texture2D texture, Vector2 position, Rectangle sourceRect)
+        private static void DrawSprite(SpriteBatch spriteBatch, Texture2D texture, Vector2 position, Rectangle sourceRect)
         {
-            spriteBatch.Draw(texture, position, sourceRect, Color.White, 0f, Vector2.Zero, GameConstants.SCALE, SpriteEffects.None, 0f);
-        }
-        }
-
-        private static Rectangle GetItemSourceRect(ItemType itemType)
-        {
-            return itemType switch
-            {
-                ItemType.Boomerang => BoomerangSourceRect,
-                ItemType.Bomb => BombSourceRect,
-                ItemType.Bow => BowSourceRect,
-                ItemType.Sword => SwordSourceRect,
-                _ => Rectangle.Empty
-            };
+            spriteBatch.Draw(
+                texture,
+                position,
+                sourceRect,
+                Color.White,
+                0f,
+                Vector2.Zero,
+                GameConstants.SCALE,
+                SpriteEffects.None,
+                0f);
         }
     }
 }

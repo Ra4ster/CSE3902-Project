@@ -12,6 +12,8 @@ using Byte.Rooms;
 using Byte.Sounds;
 using Byte.Sprite;
 using Byte.States;
+using InventoryandHud;
+using InventoryAndHud;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -60,6 +62,8 @@ public class Program : Game
 
     public SelectionController selectionController = new(new InventoryData());
     private InventoryAndHUDGraphics? inventoryGraphics;
+
+    private HudTextures? hudTextures;
 
     public UpperMap? upperMap;
 
@@ -191,13 +195,19 @@ public class Program : Game
 
         LevelRepresentation levelRep = new LevelRepresentation(roomManager);
 
+
+        hudTextures = new HudTextures(
+            GameAssets.Instance.ItemSheet,
+            GameAssets.Instance.InventorySheet,
+            statusFont);
+
         upperMap = new UpperMap(
-        levelRep,
-        GameAssets.Instance.InventorySheet,               
-        new Rectangle(
-        (int)(4f * GameConstants.SCALE),
-        (int)(4f * GameConstants.SCALE),
-        (int)(32f * GameConstants.SCALE),
+            levelRep,
+            GameAssets.Instance.InventorySheet,
+            new Rectangle(
+                (int)(4f * GameConstants.SCALE),
+                (int)(4f * GameConstants.SCALE),
+                (int)(32f * GameConstants.SCALE),
                 (int)(32f * GameConstants.SCALE)));
 
         LowerMap lowerMap = new LowerMap(
@@ -206,7 +216,20 @@ public class Program : Game
             HudLayout.GetLowerMapBounds());
 
         inventoryData = new InventoryData();
+        selectionController = new SelectionController(inventoryData);
         inventoryManager = new InventoryManager(inventoryData, selectionController);
+
+        pendingDoor = null;
+        Vector2 linkPos = LinkPositionAt(roomManager.CurrentRoom.PlayerSpawnPosition);
+        link = new Link(linkPos, new StaticSprite(
+            GameAssets.Instance.LinkSheet, linkPos,
+            Color.White, new Rectangle(1, 11, 16, 16), 6.0f),
+            SpritePainter!, GameAssets.Instance.LinkSheet,
+            mouseControls, kbControls);
+
+
+        link.sourceRects = new Collection<Rectangle>(
+            Enumerable.Repeat(Rectangle.Empty, LINK_SOURCE_RECT_COUNT).ToList());
 
         inventoryGraphics = new InventoryAndHUDGraphics(
             hudTextures,

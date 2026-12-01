@@ -1,6 +1,7 @@
 using Byte.Command;
 using Byte.Controller;
 using Byte.InventoryAndHud;
+using InventoryandHud;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -11,7 +12,7 @@ public sealed class InventoryState : IGameState
 {
     private enum Phase { Opening, Open, Closing }
 
-    private const float SlideSpeed = InventoryAndHUDGraphics.MaxSlideOffset / GameStateConstants.InventorySlideDuration;
+    private const float SlideSpeed = HudLayout.MaxSlideOffset / GameStateConstants.InventorySlideDuration;
 
     private readonly Program game;
     private IController controls = null!;
@@ -65,8 +66,8 @@ public sealed class InventoryState : IGameState
         {
             case Phase.Opening:
                 Program.soundManager.PauseAllSounds();
-                slideOffset = Math.Min(slideOffset + step, InventoryAndHUDGraphics.MaxSlideOffset);
-                if (slideOffset >= InventoryAndHUDGraphics.MaxSlideOffset)
+                slideOffset = Math.Min(slideOffset + step, HudLayout.MaxSlideOffset);
+                if (slideOffset >= HudLayout.MaxSlideOffset)
                     phase = Phase.Open;
                 break;
 
