@@ -168,16 +168,16 @@ public abstract class ByteGame : Game
         LoadRooms();
         LevelRepresentation levelRep = new LevelRepresentation(roomManager);
 
+        float start = 4f;
+        float size = 32f;
         upperMap = new UpperMap(
         levelRep,
         GameAssets.Instance.InventorySheet,
         new Rectangle(
-        (int)(4f * GameConstants.SCALE),
-        (int)(4f * GameConstants.SCALE),
-        (int)(32f * GameConstants.SCALE),
-        (int)(32f * GameConstants.SCALE)
-        )
-        );
+        (int)(start * GameConstants.SCALE),
+        (int)(start * GameConstants.SCALE),
+        (int)(size * GameConstants.SCALE),
+        (int)(size * GameConstants.SCALE)));
 
         inventoryManager?.Dispose();
         inventoryData = new InventoryData();

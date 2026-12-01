@@ -115,43 +115,21 @@ namespace Byte.Map
             if (!mapRooms.ContainsKey(roomName))
                 return;
 
-            visitedRooms.Add(roomName);
+            _ = visitedRooms.Add(roomName);
             currentRoomName = roomName;
         }
 
         public void Draw(SpriteBatch painter, Vector2 offset = default)
         {
-            Rectangle shiftedBg = new(
-                backgroundRect.X + (int)offset.X,
-                backgroundRect.Y + (int)offset.Y,
-                backgroundRect.Width,
-                backgroundRect.Height);
-
-            // painter.Draw(spriteSheet, shiftedBg, MapBackgroundSource, Color.White);
-
-
             foreach (string roomName in visitedRooms)
-            {
                 if (mapRooms.TryGetValue(roomName, out UpperMapRoom? room))
                     room.Draw(painter, offset);
-            }
-
 
             UpperMapRoom? currentRoom = null;
-            if (!string.IsNullOrEmpty(currentRoomName) && mapRooms.TryGetValue(currentRoomName, out currentRoom))
-            {
-                // Found exact match
-            }
-            else if (mapRooms.Count > 0)
-            {
-
+            if (mapRooms.Count > 0)
                 currentRoom = mapRooms.Values.First();
-            }
-
             if (currentRoom != null)
-            {
                 mapPlayer.Draw(painter, currentRoom.Bounds, offset);
-            }
         }
 
         private static DoorMask ComputeDoorMask(RoomConnection[] connections)
@@ -185,8 +163,6 @@ namespace Byte.Map
             min = Point.Zero;
             max = Point.Zero;
 
-
-
             while (frontier.TryDequeue(out string? currentRoom))
             {
                 Point currentPos = positions.TryGetValue(currentRoom, out Point p) ? p : Point.Zero;
@@ -200,7 +176,7 @@ namespace Byte.Map
                     Point targetPosition = FindFreePosition(desiredPosition, occupied);
 
                     positions.Add(connection.TargetRoom, targetPosition);
-                    occupied.Add(targetPosition);
+                    _ = occupied.Add(targetPosition);
                     frontier.Enqueue(connection.TargetRoom);
 
                     if (targetPosition.X < min.X) min.X = targetPosition.X;
