@@ -18,50 +18,6 @@ namespace Byte.InventoryAndHud
         private readonly LowerMap lowerMap;
         private readonly UpperMap upperMap;
 
-
-
-        private static readonly Vector2 ScaleVector = new Vector2(GameConstants.SCALE, GameConstants.SCALE);
-
-        // Rectangle coordinates
-        private static readonly Rectangle HudBgRect = new Rectangle(258, 11, 256, 55);
-        private static readonly Rectangle InvBgRect = new Rectangle(1, 11, 255, 87);
-        private static readonly Rectangle MapBgRect = new Rectangle(258, 112, 255, 87);
-
-        private static readonly Rectangle BoomerangSourceRect = new Rectangle(129, 3, 5, 8);
-        private static readonly Rectangle BombSourceRect = new Rectangle(136, 0, 8, 16);
-        private static readonly Rectangle BowSourceRect = new Rectangle(144, 0, 8, 16);
-        private static readonly Rectangle SwordSourceRect = new Rectangle(104, 0, 8, 16);
-        private static readonly Rectangle CursorSelectRectangle = new Rectangle(519, 137, 16, 16);
-
-        private static readonly Rectangle FullHeartRect = new Rectangle(645, 117, 8, 8);
-        private static readonly Rectangle HalfHeartRect = new Rectangle(636, 117, 8, 8);
-        private static readonly Rectangle EmptyHeartRect = new Rectangle(627, 117, 8, 8);
-
-
-        private const int LowerMapPos = 4;
-        private const int LowerMapWidth = 87;
-        private const int LowerMapHeight = 47;
-        private const int HeartsPerRow = 8;
-        private const int HeartSize = 8;
-        private const int HalfHeartsPerContainer = 2;
-
-        //Offsets in relation to the inventory or HUD. 
-        private static readonly Vector2 RupeesOffset = new Vector2(95f, 16f);
-        private static readonly Vector2 KeysOffset = new Vector2(95f, 32f);
-        private static readonly Vector2 BombsOffset = new Vector2(95f, 40f);
-        private static readonly Vector2 BItemHudOffset = new Vector2(126f, 24f);
-        private static readonly Vector2 AItemHudOffset = new Vector2(153f, 24f);
-        private static readonly Vector2 HeartsStartOffset = new Vector2(176f, 24f);
-
-        private static readonly Vector2 BItemInvOffset = new Vector2(65f, 50f);
-        private static readonly Vector2 ItemGridOrigin = new Vector2(128f, 45f);
-        private static readonly Vector2 CursorOrigin = new Vector2(125f, 45f);
-        private static readonly Vector2 ItemGridSpacing = new Vector2(24f, 24f);
-        private static readonly Vector2 UpperMapScaledOffset = new Vector2(864f, 516f);
-
-        public const float MaxSlideOffset = 174f * GameConstants.SCALE;
-        public const float HudHeight = 55f * GameConstants.SCALE;
-
         public InventoryAndHUDGraphics(
             Texture2D itemSheet,
             Texture2D spriteSheet,
@@ -209,12 +165,6 @@ namespace Byte.InventoryAndHud
         {
             spriteBatch.Draw(texture, position, sourceRect, Color.White, 0f, Vector2.Zero, GameConstants.SCALE, SpriteEffects.None, 0f);
         }
-
-        private static Texture2D CreateSolidPixel(GraphicsDevice device, Color color)
-        {
-            Texture2D pixel = new Texture2D(device, 1, 1);
-            pixel.SetData(new[] { color });
-            return pixel;
         }
 
         private static Rectangle GetItemSourceRect(ItemType itemType)

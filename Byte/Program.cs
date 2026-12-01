@@ -206,18 +206,6 @@ public class Program : Game
         inventoryData = new InventoryData();
         inventoryManager = new InventoryManager(inventoryData, selectionController);
 
-        pendingDoor = null;
-        Vector2 linkPos = LinkPositionAt(roomManager.CurrentRoom.PlayerSpawnPosition);
-        link = new Link(linkPos, new StaticSprite(
-            GameAssets.Instance.LinkSheet, linkPos,
-            Color.White, new Rectangle(1, 11, 16, 16), 6.0f),
-            SpritePainter!, GameAssets.Instance.LinkSheet,
-            mouseControls, kbControls);
-
-        link.sourceRects = new Collection<Rectangle>(
-            Enumerable.Repeat(Rectangle.Empty, LINK_SOURCE_RECT_COUNT).ToList());
-
-        selectionController = new SelectionController(inventoryData);
         inventoryGraphics = new InventoryAndHUDGraphics(
             GameAssets.Instance.ItemSheet,
             GameAssets.Instance.InventorySheet,
