@@ -1,4 +1,4 @@
-using InventoryAndHud;
+using Byte.InventoryAndHud;
 using Microsoft.Xna.Framework;
 
 namespace Byte.Rooms;

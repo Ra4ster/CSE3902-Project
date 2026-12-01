@@ -12,7 +12,6 @@ using Byte.Rooms;
 using Byte.Sounds;
 using Byte.Sprite;
 using Byte.States;
-using InventoryAndHud;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.ObjectModel;
@@ -183,6 +182,7 @@ public abstract class ByteGame : Game
 
         inventoryManager?.Dispose();
         inventoryData = new InventoryData();
+        selectionController = new SelectionController(inventoryData);
         inventoryManager = new InventoryManager(inventoryData, selectionController);
 
         Vector2 linkPos = LinkPositionAt(roomManager.CurrentRoom.PlayerSpawnPosition);
@@ -197,7 +197,6 @@ public abstract class ByteGame : Game
 
         collisionSystem = new CollisionSystem(roomManager.Rooms, link, dispatcher);
 
-        selectionController = new SelectionController(inventoryData);
         HudTextures hudTextures = new HudTextures(
             GameAssets.Instance.ItemSheet,
             GameAssets.Instance.InventorySheet,

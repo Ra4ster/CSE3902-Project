@@ -1,5 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-namespace InventoryAndHud;
+namespace Byte.InventoryAndHud;
 
 internal static class HudLayout
 {
