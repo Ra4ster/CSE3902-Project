@@ -36,6 +36,8 @@ public abstract class AbstractEnemy : ICollidable, Byte.Drawing.IDrawable
         damageTimer = timerReset;
     }
 
+    public void Defeat() => health = 0;
+
     public void UpdateDamage(GameTime gameTime)
         => damageTimer = Math.Max(0, damageTimer - (float)gameTime.ElapsedGameTime.TotalSeconds);
 

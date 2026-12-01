@@ -11,7 +11,7 @@ namespace Byte.Command
         private static readonly TimeSpan COOLDOWN = TimeSpan.FromSeconds(0.3);
 
         // link's position is near his feet, move up to the middle of his body
-        private static readonly Vector2 LINK_CENTER_OFFSET = new Vector2(0, -30);
+        internal static readonly Vector2 LINK_CENTER_OFFSET = new Vector2(0, -30);
         private const float SPAWN_DISTANCE = 60f;
 
         private readonly Link player;

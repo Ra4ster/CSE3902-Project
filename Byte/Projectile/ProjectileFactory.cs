@@ -96,6 +96,12 @@ public class ProjectileFactory
         return new Fireball(sprite, position, direction);
     }
 
+    public IProjectile CreateSpellFireball(Vector2 position, Vector2 direction)
+    {
+        MovingAnimatedSprite sprite = CreateSprite(FIREBALL_FRAMES, FIREBALL_FRAME_DURATION, position, bossSheet);
+        return new Fireball(sprite, position, direction, AbstractProjectile.SpellProjectileProperties);
+    }
+
     private MovingAnimatedSprite CreateSprite(Rectangle[] frames, float frameDuration, Vector2 position)
         => CreateSprite(frames, frameDuration, position, sheet);
 

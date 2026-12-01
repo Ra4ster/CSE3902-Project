@@ -11,6 +11,7 @@ namespace Byte.Collidable
 
         public static readonly string Projectile = "Projectile";
         public static readonly string EnemyProjectile = "EnemyProjectile";
+        public static readonly string Spell = "Spell";
 
         public static readonly string ItemPickup = "ItemPickup";
 
