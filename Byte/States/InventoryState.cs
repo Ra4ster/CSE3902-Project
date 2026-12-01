@@ -12,7 +12,7 @@ public sealed class InventoryState : IGameState
 {
     private enum Phase { Opening, Open, Closing }
 
-    private const float SlideSpeed = InventoryAndHUDGraphics.MaxSlideOffset / GameStateConstants.InventorySlideDuration;
+    private const float SlideSpeed = HudLayout.MaxSlideOffset / GameStateConstants.InventorySlideDuration;
 
     private readonly ByteGame game;
     private IController controls = null!;
