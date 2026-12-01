@@ -12,6 +12,8 @@ using Byte.Rooms;
 using Byte.Sounds;
 using Byte.Sprite;
 using Byte.States;
+using InventoryandHud;
+using InventoryAndHud;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -60,6 +62,8 @@ public class Program : Game
 
     public SelectionController selectionController = new(new InventoryData());
     private InventoryAndHUDGraphics? inventoryGraphics;
+
+    private HudTextures? hudTextures;
 
     public UpperMap? upperMap;
 
@@ -191,19 +195,28 @@ public class Program : Game
 
         LevelRepresentation levelRep = new LevelRepresentation(roomManager);
 
-        upperMap = new UpperMap(
-        levelRep,
-        GameAssets.Instance.InventorySheet,               
-        new Rectangle(
-        (int)(4f * GameConstants.SCALE),
-        (int)(4f * GameConstants.SCALE),
-        (int)(32f * GameConstants.SCALE),
-        (int)(32f * GameConstants.SCALE)
-        )
-        );
 
-        inventoryManager?.Dispose();
+        hudTextures = new HudTextures(
+            GameAssets.Instance.ItemSheet,
+            GameAssets.Instance.InventorySheet,
+            statusFont);
+
+        upperMap = new UpperMap(
+            levelRep,
+            GameAssets.Instance.InventorySheet,
+            new Rectangle(
+                (int)(4f * GameConstants.SCALE),
+                (int)(4f * GameConstants.SCALE),
+                (int)(32f * GameConstants.SCALE),
+                (int)(32f * GameConstants.SCALE)));
+
+        LowerMap lowerMap = new LowerMap(
+            levelRep,
+            hudTextures.MapPixel,
+            HudLayout.GetLowerMapBounds());
+
         inventoryData = new InventoryData();
+        selectionController = new SelectionController(inventoryData);
         inventoryManager = new InventoryManager(inventoryData, selectionController);
 
         pendingDoor = null;
@@ -214,19 +227,16 @@ public class Program : Game
             SpritePainter!, GameAssets.Instance.LinkSheet,
             mouseControls, kbControls);
 
+
         link.sourceRects = new Collection<Rectangle>(
             Enumerable.Repeat(Rectangle.Empty, LINK_SOURCE_RECT_COUNT).ToList());
 
-        selectionController = new SelectionController(inventoryData);
         inventoryGraphics = new InventoryAndHUDGraphics(
-            GameAssets.Instance.ItemSheet,
-            GameAssets.Instance.InventorySheet,
-            statusFont,
+            hudTextures,
             inventoryData,
             selectionController,
-            new Byte.Map.LevelRepresentation(roomManager),
-            upperMap
-        );
+            lowerMap,
+            upperMap);
         ICommand openInventoryCommand = new ChangeStateCommand(StateMachine, () => new InventoryState(this));
         ICommand pauseCommand = new ChangeStateCommand(StateMachine, () => new PausedState(this));
         ICommand triggerWinCommand = new TriggerWinCommand();
@@ -523,10 +533,10 @@ public class Program : Game
     {
         Rectangle bounds = room.Bounds;
         const float dbl = 2f;
-        float playHeight = GameConstants.WINDOW_SIZE.Height - InventoryAndHUDGraphics.HudHeight;
+        float playHeight = GameConstants.WINDOW_SIZE.Height - HudLayout.HudHeight;
         return new Vector2(
             (GameConstants.WINDOW_SIZE.Width - bounds.Width) / dbl,
-            InventoryAndHUDGraphics.HudHeight + Math.Max(0f, (playHeight - bounds.Height) / dbl)
+            HudLayout.HudHeight + Math.Max(0f, (playHeight - bounds.Height) / dbl)
         );
     }
 
