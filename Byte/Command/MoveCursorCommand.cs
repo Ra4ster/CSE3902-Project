@@ -20,6 +20,6 @@ public class MoveCursorCommand : ICommand
     {
 
         selectionController.MoveCursor(moveX, moveY);
-        Program.soundManager.PlaySound("Get_Rupee");
+        ByteGame.soundManager.PlaySound("Get_Rupee");
     }
 }

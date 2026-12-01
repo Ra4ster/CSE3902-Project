@@ -1,7 +1,7 @@
 using Byte.Command;
 using Byte.Controller;
 using Byte.InventoryAndHud;
-using InventoryandHud;
+using Byte.Projectile;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -14,12 +14,12 @@ public sealed class InventoryState : IGameState
 
     private const float SlideSpeed = HudLayout.MaxSlideOffset / GameStateConstants.InventorySlideDuration;
 
-    private readonly Program game;
+    private readonly ByteGame game;
     private IController controls = null!;
     private Phase phase;
     private float slideOffset;
 
-    public InventoryState(Program game) => this.game = game;
+    public InventoryState(ByteGame game) => this.game = game;
 
     public void Enter()
     {
@@ -65,9 +65,9 @@ public sealed class InventoryState : IGameState
         switch (phase)
         {
             case Phase.Opening:
-                Program.soundManager.PauseAllSounds();
-                slideOffset = Math.Min(slideOffset + step, HudLayout.MaxSlideOffset);
-                if (slideOffset >= HudLayout.MaxSlideOffset)
+                ByteGame.soundManager.PauseAllSounds();
+                slideOffset = Math.Min(slideOffset + step, InventoryAndHUDGraphics.MaxSlideOffset);
+                if (slideOffset >= InventoryAndHUDGraphics.MaxSlideOffset)
                     phase = Phase.Open;
                 break;
 
@@ -76,7 +76,7 @@ public sealed class InventoryState : IGameState
                 break;
 
             case Phase.Closing:
-                Program.soundManager.UnPauseAllSounds();
+                ByteGame.soundManager.UnPauseAllSounds();
                 slideOffset -= step;
 
                 if (slideOffset <= 0f)
@@ -90,7 +90,13 @@ public sealed class InventoryState : IGameState
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        game.DrawScene(new Vector2(0f, slideOffset));
-        game.DrawHud(slideOffset);
+        game.Renderer.DrawScene(
+            game.Rooms.CurrentRoom,
+            game.link,
+            ProjectileManager.Instance,
+            game.StatusFont,
+            ByteGame.DrawBoundingBoxes,
+            new Vector2(0f, slideOffset));
+        game.Renderer.DrawHud(game.InventoryGraphics, game.Rooms.CurrentRoom.Name, slideOffset);
     }
 }

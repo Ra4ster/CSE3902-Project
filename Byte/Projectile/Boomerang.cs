@@ -66,7 +66,7 @@ namespace Byte.Projectile
                 if (distanceToStart <= maxDist || distanceTraveled >= RANGE * dbl)
                 {
                     IsExpired = true;
-                    Program.soundManager.StopBoomerangSound(this);
+                    ByteGame.soundManager.StopBoomerangSound(this);
                 }
             }
 

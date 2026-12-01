@@ -43,16 +43,16 @@ public static class LinkCollisionHandler
             item.Collect();
             PickUpItemEvent?.Invoke(item);
             if (item is Rupee)
-                Program.soundManager.PlaySound("Get_Rupee");
+                ByteGame.soundManager.PlaySound("Get_Rupee");
             else if (item is Heart)
-                Program.soundManager.PlaySound("Get_Heart");
+                ByteGame.soundManager.PlaySound("Get_Heart");
             else if (item is Triforce)
             {
-                Program.soundManager.PlaySound("Fanfare");
+                ByteGame.soundManager.PlaySound("Fanfare");
                 GameEvents.RaiseTriforcePickedUp();
             }
             else
-                Program.soundManager.PlaySound("Get_Item");
+                ByteGame.soundManager.PlaySound("Get_Item");
         }
     }
 

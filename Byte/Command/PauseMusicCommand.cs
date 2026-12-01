@@ -23,7 +23,7 @@ namespace Byte.Command
             }
             else
             {
-                Program.soundManager.PauseMusic();
+                ByteGame.soundManager.PauseMusic();
             }
 
             cooldownTimer = CooldownDuration;

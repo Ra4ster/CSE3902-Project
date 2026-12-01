@@ -7,7 +7,7 @@ namespace Byte.States;
 
 public sealed class RoomTransitionState : IGameState
 {
-    private readonly Program game;
+    private readonly ByteGame game;
     private readonly Door door;
 
     private IRoom fromRoom = null!;
@@ -19,7 +19,7 @@ public sealed class RoomTransitionState : IGameState
     private float duration;
     private float elapsed;
 
-    public RoomTransitionState(Program game, Door door)
+    public RoomTransitionState(ByteGame game, Door door)
     {
         this.game = game;
         this.door = door;
@@ -32,11 +32,11 @@ public sealed class RoomTransitionState : IGameState
     public void Enter()
     {
         fromRoom = game.Rooms.CurrentRoom;
-        linkStart = game.link.Position + Program.RoomOffset(fromRoom);
+        linkStart = game.link.Position + RoomLayout.RoomOffset(fromRoom);
 
         arrivalTile = game.Rooms.EnterDoor(door);
         toRoom = game.Rooms.CurrentRoom;
-        linkEnd = Program.LinkPositionAt(arrivalTile) + Program.RoomOffset(toRoom);
+        linkEnd = ByteGame.LinkPositionAt(arrivalTile) + RoomLayout.RoomOffset(toRoom);
 
         scrollDirection = ScrollDirection(door.doorDirection);
         duration = IsScroll ? GameStateConstants.RoomScrollDuration : GameStateConstants.RoomFadeDuration;
@@ -60,7 +60,7 @@ public sealed class RoomTransitionState : IGameState
             DrawScroll();
         else
             DrawFade(spriteBatch);
-        game.DrawHud(0f);
+        game.Renderer.DrawHud(game.InventoryGraphics, game.Rooms.CurrentRoom.Name, 0f);
     }
 
     private void DrawScroll()
@@ -68,7 +68,7 @@ public sealed class RoomTransitionState : IGameState
         float t = Progress;
         Vector2 fromShift = -scrollDirection * RoomSize(fromRoom) * t;
         Vector2 toShift = scrollDirection * RoomSize(toRoom) * (GameStateConstants.FullProgress - t);
-        Rectangle camera = game.RoomViewport(toRoom);
+        Rectangle camera = RoomLayout.RoomViewport(toRoom);
 
         DrawRoom(fromRoom, fromShift, camera);
         DrawRoom(toRoom, toShift, camera);
@@ -82,7 +82,7 @@ public sealed class RoomTransitionState : IGameState
         float t = Progress;
         bool showingOldRoom = t < GameStateConstants.HalfProgress;
         IRoom room = showingOldRoom ? fromRoom : toRoom;
-        Rectangle camera = game.RoomViewport(room);
+        Rectangle camera = RoomLayout.RoomViewport(room);
 
         DrawRoom(room, Vector2.Zero, camera);
         DrawLinkAt(showingOldRoom ? linkStart : linkEnd, camera);
@@ -90,19 +90,19 @@ public sealed class RoomTransitionState : IGameState
         float darkness = showingOldRoom
             ? t / GameStateConstants.HalfProgress
             : (GameStateConstants.FullProgress - t) / GameStateConstants.HalfProgress;
-        game.BeginScreen();
+        game.Renderer.BeginScreen();
         game.Overlay.FillScreen(spriteBatch, new Color(Color.Black, darkness));
-        game.EndBatch();
+        game.Renderer.EndBatch();
     }
 
     private void DrawRoom(IRoom room, Vector2 shift, Rectangle camera)
     {
-        game.DrawRoom(room, shift, camera);
+        game.Renderer.DrawRoom(room, shift, camera);
     }
 
     private void DrawLinkAt(Vector2 windowPosition, Rectangle camera)
     {
-        game.DrawLinkAt(windowPosition, camera);
+        game.Renderer.DrawLink(game.link, windowPosition, camera);
     }
 
     private static Vector2 RoomSize(IRoom room) => new(room.Bounds.Width, room.Bounds.Height);

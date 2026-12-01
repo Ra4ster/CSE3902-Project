@@ -5,13 +5,13 @@ namespace Byte.Command
     // debug only, jumps to the previous room without using a door
     public class PreviousRoomCommand : ICommand
     {
-        private readonly Program program;
+        private readonly ByteGame game;
 
-        public PreviousRoomCommand(Program program)
+        public PreviousRoomCommand(ByteGame game)
         {
-            this.program = program;
+            this.game = game;
         }
 
-        public void Execute(GameTime gameTime) => program.PreviousRoom();
+        public void Execute(GameTime gameTime) => game.PreviousRoom();
     }
 }

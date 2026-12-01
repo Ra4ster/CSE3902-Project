@@ -5,16 +5,16 @@ namespace Byte.Command
     // reloads the whole level, every object is rebuilt from the dungeon
     public class ResetCommand : ICommand
     {
-        private readonly Program program;
+        private readonly ByteGame game;
 
-        public ResetCommand(Program program)
+        public ResetCommand(ByteGame game)
         {
-            this.program = program;
+            this.game = game;
         }
 
-        public void Execute(GameTime gameTime)
+        public void Execute(GameTime _)
         {
-            program.RequestReset();
+            game.RequestReset();
         }
     }
 }

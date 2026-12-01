@@ -1,3 +1,4 @@
+using Byte.Projectile;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -5,9 +6,9 @@ namespace Byte.States;
 
 public sealed class GameplayState : IGameState
 {
-    private readonly Program game;
+    private readonly ByteGame game;
 
-    public GameplayState(Program game) => this.game = game;
+    public GameplayState(ByteGame game) => this.game = game;
 
     public void Enter()
     {
@@ -30,7 +31,13 @@ public sealed class GameplayState : IGameState
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        game.DrawScene(Vector2.Zero);
-        game.DrawHud(0f);
+        game.Renderer.DrawScene(
+            game.Rooms.CurrentRoom,
+            game.link,
+            ProjectileManager.Instance,
+            game.StatusFont,
+            ByteGame.DrawBoundingBoxes,
+            Vector2.Zero);
+        game.Renderer.DrawHud(game.InventoryGraphics, game.Rooms.CurrentRoom.Name, 0f);
     }
 }
