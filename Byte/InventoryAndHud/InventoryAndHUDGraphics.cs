@@ -1,6 +1,4 @@
-﻿using System;
-using Byte.Core;
-using Byte.Map;
+﻿using Byte.Map;
 using InventoryandHud;
 using InventoryAndHud;
 using Microsoft.Xna.Framework;

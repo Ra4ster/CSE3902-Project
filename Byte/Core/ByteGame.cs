@@ -12,6 +12,8 @@ using Byte.Rooms;
 using Byte.Sounds;
 using Byte.Sprite;
 using Byte.States;
+using InventoryandHud;
+using InventoryAndHud;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.ObjectModel;
@@ -170,7 +172,7 @@ public abstract class ByteGame : Game
 
         float start = 4f;
         float size = 32f;
-        upperMap = new UpperMap(
+        UpperMap currentUpperMap = new UpperMap(
         levelRep,
         GameAssets.Instance.InventorySheet,
         new Rectangle(
@@ -178,6 +180,7 @@ public abstract class ByteGame : Game
         (int)(start * GameConstants.SCALE),
         (int)(size * GameConstants.SCALE),
         (int)(size * GameConstants.SCALE)));
+        upperMap = currentUpperMap;
 
         inventoryManager?.Dispose();
         inventoryData = new InventoryData();
@@ -196,14 +199,17 @@ public abstract class ByteGame : Game
         collisionSystem = new CollisionSystem(roomManager.Rooms, link, dispatcher);
 
         selectionController = new SelectionController(inventoryData);
-        inventoryGraphics = new InventoryAndHUDGraphics(
+        HudTextures hudTextures = new HudTextures(
             GameAssets.Instance.ItemSheet,
             GameAssets.Instance.InventorySheet,
-            statusFont,
+            statusFont);
+        LowerMap lowerMap = new LowerMap(levelRep, hudTextures.MapPixel, HudLayout.GetLowerMapBounds());
+        inventoryGraphics = new InventoryAndHUDGraphics(
+            hudTextures,
             inventoryData,
             selectionController,
-            new Byte.Map.LevelRepresentation(roomManager),
-            upperMap
+            lowerMap,
+            currentUpperMap
         );
         CommandConstants.Configure(
             inputControllers,
