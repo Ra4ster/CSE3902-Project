@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Byte.Map;
 using Microsoft.Xna.Framework;
+using Byte.InventoryAndHud;
 using Microsoft.Xna.Framework.Graphics;
 namespace InventoryandHud;
 internal static class HudLayout

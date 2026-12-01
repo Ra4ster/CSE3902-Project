@@ -1,4 +1,5 @@
 using Byte.InventoryAndHud;
+using InventoryandHud;
 using Microsoft.Xna.Framework;
 
 namespace Byte.Rooms;
@@ -11,10 +12,10 @@ public static class RoomLayout
 
         const float centeringDivisor = 2f;
         Rectangle bounds = room.Bounds;
-        float playHeight = GameConstants.WINDOW_SIZE.Height - InventoryAndHUDGraphics.HudHeight;
+        float playHeight = GameConstants.WINDOW_SIZE.Height - HudLayout.HudHeight;
         return new Vector2(
             (GameConstants.WINDOW_SIZE.Width - bounds.Width) / centeringDivisor,
-            InventoryAndHUDGraphics.HudHeight + Math.Max(0f, (playHeight - bounds.Height) / centeringDivisor)
+            HudLayout.HudHeight + Math.Max(0f, (playHeight - bounds.Height) / centeringDivisor)
         );
     }
 

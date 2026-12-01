@@ -2,9 +2,11 @@ using Byte.Command;
 using Byte.Controller;
 using Byte.InventoryAndHud;
 using Byte.Projectile;
+using InventoryandHud;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Graphics; 
 using Microsoft.Xna.Framework.Input;
+
 
 namespace Byte.States;
 
@@ -66,8 +68,8 @@ public sealed class InventoryState : IGameState
         {
             case Phase.Opening:
                 ByteGame.soundManager.PauseAllSounds();
-                slideOffset = Math.Min(slideOffset + step, InventoryAndHUDGraphics.MaxSlideOffset);
-                if (slideOffset >= InventoryAndHUDGraphics.MaxSlideOffset)
+                slideOffset = Math.Min(slideOffset + step, HudLayout.MaxSlideOffset);
+                if (slideOffset >= HudLayout.MaxSlideOffset)
                     phase = Phase.Open;
                 break;
 

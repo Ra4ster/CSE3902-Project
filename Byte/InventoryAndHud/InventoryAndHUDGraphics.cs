@@ -6,6 +6,7 @@ using InventoryAndHud;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
+
 namespace Byte.InventoryAndHud
 {
     internal sealed class InventoryAndHUDGraphics
