@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using Byte.Map;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-namespace InventoryandHud;
+﻿using Microsoft.Xna.Framework;
+namespace InventoryAndHud;
+
 internal static class HudLayout
 {
     public static readonly Vector2 ScaleVector = new Vector2(GameConstants.SCALE, GameConstants.SCALE);

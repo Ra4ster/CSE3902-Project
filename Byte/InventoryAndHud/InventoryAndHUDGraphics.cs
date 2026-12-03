@@ -1,10 +1,8 @@
-﻿using System;
-using Byte.Core;
-using Byte.Map;
-using InventoryandHud;
+﻿using Byte.Map;
 using InventoryAndHud;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+
 
 namespace Byte.InventoryAndHud
 {
