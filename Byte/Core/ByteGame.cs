@@ -10,9 +10,9 @@ using Byte.Player;
 using Byte.Projectile;
 using Byte.Rooms;
 using Byte.Sounds;
+using Byte.Spells;
 using Byte.Sprite;
 using Byte.States;
-using InventoryAndHud;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.ObjectModel;
@@ -43,6 +43,8 @@ public abstract class ByteGame : Game
     private ScreenOverlay overlay = null!;
 
     private readonly InputControllers inputControllers;
+    private SpellBook spellBook = null!;
+    private SpellCodeController spellCodeController = null!;
 
     public static SoundManager soundManager = SoundManager.Instance;
 
@@ -183,6 +185,7 @@ public abstract class ByteGame : Game
 
         inventoryManager?.Dispose();
         inventoryData = new InventoryData();
+        selectionController = new SelectionController(inventoryData);
         inventoryManager = new InventoryManager(inventoryData, selectionController);
 
         Vector2 linkPos = LinkPositionAt(roomManager.CurrentRoom.PlayerSpawnPosition);
@@ -197,7 +200,9 @@ public abstract class ByteGame : Game
 
         collisionSystem = new CollisionSystem(roomManager.Rooms, link, dispatcher);
 
-        selectionController = new SelectionController(inventoryData);
+        spellBook = new SpellBook();
+        spellCodeController = new SpellCodeController(spellBook);
+
         HudTextures hudTextures = new HudTextures(
             GameAssets.Instance.ItemSheet,
             GameAssets.Instance.InventorySheet,
@@ -218,7 +223,8 @@ public abstract class ByteGame : Game
             inventoryManager!,
             inventoryData,
             selectionController,
-            soundManager
+            soundManager,
+            spellBook
         );
     }
 
@@ -239,6 +245,7 @@ public abstract class ByteGame : Game
     internal void UpdateGameplayInput(GameTime gameTime)
     {
         inputControllers.Update(gameTime);
+        spellCodeController.Update(gameTime);
     }
 
     internal void UpdateWorld(GameTime gameTime)

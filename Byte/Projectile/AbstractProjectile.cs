@@ -44,6 +44,14 @@ namespace Byte.Projectile
             DamagesEnemies = false,
             DamagesPlayer = true
         };
+
+        public static CollisionProperties SpellProjectileProperties { get; } = new CollisionProperties
+        {
+            Type = CollidableTypes.Spell,
+            IsStatic = false,
+            DamagesEnemies = true,
+            DamagesPlayer = false
+        };
         public CollisionProperties Properties { get; set; }
 
         protected AbstractProjectile(ISprite sprite, Point size, Vector2 position, Vector2 velocity, CollisionProperties properties)

@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
 
-namespace InventoryAndHud;
+namespace Byte.InventoryAndHud;
 
 internal class HudTextures
 {

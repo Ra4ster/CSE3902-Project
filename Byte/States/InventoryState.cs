@@ -1,12 +1,10 @@
 using Byte.Command;
 using Byte.Controller;
 using Byte.InventoryAndHud;
-using InventoryAndHud;
 using Byte.Projectile;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-
 
 namespace Byte.States;
 

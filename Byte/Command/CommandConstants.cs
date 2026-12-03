@@ -4,6 +4,7 @@ using Byte.Player;
 using Byte.Projectile;
 using Byte.Rooms;
 using Byte.Sounds;
+using Byte.Spells;
 using Byte.States;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
@@ -22,7 +23,8 @@ public static class CommandConstants
         Keys.OemCloseBrackets,
         Keys.I,
         Keys.P,
-        Keys.T
+        Keys.T,
+        Keys.D1
     ];
 
     public static void Configure(
@@ -33,10 +35,14 @@ public static class CommandConstants
         InventoryManager inventoryManager,
         InventoryData inventoryData,
         SelectionController selectionController,
-        SoundManager soundManager)
+        SoundManager soundManager,
+        SpellBook spellBook)
     {
         inputControllers.Clear();
         Dictionary<Keys, ICommand> keys = inputControllers.KeyBindings;
+        ProjectileFactory projectileFactory = new(
+            GameAssets.Instance.LinkSheet,
+            GameAssets.Instance.BossSheet);
 
         ICommand openInventory = new ChangeStateCommand(
             game.StateMachine,
@@ -66,7 +72,9 @@ public static class CommandConstants
             link,
             inventoryManager,
             inventoryData,
-            selectionController);
+            selectionController,
+            projectileFactory);
+        ICommand castRedSpell = new CastRedSpellCommand(link, spellBook, projectileFactory);
 
         keys.Add(Keys.D0, quit);
         keys.Add(Keys.Q, quit);
@@ -91,6 +99,7 @@ public static class CommandConstants
         keys.Add(Keys.P, pause);
         keys.Add(Keys.T, triggerWin);
         keys.Add(Keys.B, useEquippedItem);
+        keys.Add(Keys.D1, castRedSpell);
 
         inputControllers.LeftClickBindings.Add(GameConstants.WINDOW_SIZE, previousRoom);
         inputControllers.RightClickBindings.Add(GameConstants.WINDOW_SIZE, nextRoom);
@@ -100,12 +109,9 @@ public static class CommandConstants
         Link link,
         InventoryManager inventoryManager,
         InventoryData inventoryData,
-        SelectionController selectionController)
+        SelectionController selectionController,
+        ProjectileFactory projectileFactory)
     {
-        ProjectileFactory projectileFactory = new(
-            GameAssets.Instance.LinkSheet,
-            GameAssets.Instance.BossSheet);
-
         Func<IProjectile, bool> canUse = inventoryManager.CanUseItem;
         Func<Vector2, Vector2, IProjectile?> createProjectile = (position, direction) =>
         {
