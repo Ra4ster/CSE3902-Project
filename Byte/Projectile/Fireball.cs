@@ -1,3 +1,4 @@
+using Byte.Collidable;
 using Microsoft.Xna.Framework;
 
 namespace Byte.Projectile
@@ -14,12 +15,17 @@ namespace Byte.Projectile
         const int posX = 10;
         const int posY = 8;
         public Fireball(MovingAnimatedSprite sprite, Vector2 position, Vector2 direction)
+            : this(sprite, position, direction, EnemyProjectileProperties)
+        {
+        }
+
+        public Fireball(MovingAnimatedSprite sprite, Vector2 position, Vector2 direction, CollisionProperties properties)
             : base(
                 sprite,
                direction.X != 0 ? new Point((int)(posX * SCALE), (int)(posY * SCALE)) : new Point((int)(posX * SCALE), (int)(posY * SCALE)),
                 position,
                 Vector2.Normalize(direction) * SPEED,
-                EnemyProjectileProperties
+                properties
             )
         {
             this.movingSprite = sprite;

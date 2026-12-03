@@ -10,6 +10,7 @@ using Byte.Player;
 using Byte.Projectile;
 using Byte.Rooms;
 using Byte.Sounds;
+using Byte.Spells;
 using Byte.Sprite;
 using Byte.States;
 using Microsoft.Xna.Framework;
@@ -42,6 +43,8 @@ public abstract class ByteGame : Game
     private ScreenOverlay overlay = null!;
 
     private readonly InputControllers inputControllers;
+    private SpellBook spellBook = null!;
+    private SpellCodeController spellCodeController = null!;
 
     public static SoundManager soundManager = SoundManager.Instance;
 
@@ -197,6 +200,9 @@ public abstract class ByteGame : Game
 
         collisionSystem = new CollisionSystem(roomManager.Rooms, link, dispatcher);
 
+        spellBook = new SpellBook();
+        spellCodeController = new SpellCodeController(spellBook);
+
         HudTextures hudTextures = new HudTextures(
             GameAssets.Instance.ItemSheet,
             GameAssets.Instance.InventorySheet,
@@ -217,7 +223,8 @@ public abstract class ByteGame : Game
             inventoryManager!,
             inventoryData,
             selectionController,
-            soundManager
+            soundManager,
+            spellBook
         );
     }
 
@@ -238,6 +245,7 @@ public abstract class ByteGame : Game
     internal void UpdateGameplayInput(GameTime gameTime)
     {
         inputControllers.Update(gameTime);
+        spellCodeController.Update(gameTime);
     }
 
     internal void UpdateWorld(GameTime gameTime)
