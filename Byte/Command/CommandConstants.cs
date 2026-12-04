@@ -64,6 +64,7 @@ public static class CommandConstants
             selectionController,
             projectileFactory);
         ICommand castRedSpell = new CastRedSpellCommand(link, spellBook, projectileFactory);
+        ICommand castBlueSpell = new CastBlueSpellCommand(link, spellBook);
 
         Bind(Keys.D0, quit);
         Bind(Keys.Q, quit);

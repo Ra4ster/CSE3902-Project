@@ -30,7 +30,6 @@ public abstract class ByteGame : Game
 
     public static bool DrawBoundingBoxes { get; set; } = false;
     public Link link = null!;
-    public ISprite? linkSprite;
     private RoomManager roomManager = null!;
     private readonly CollisionDispatcher dispatcher = new();
     private CollisionSystem collisionSystem = null!;
@@ -190,8 +189,7 @@ public abstract class ByteGame : Game
         link = new Link(linkPos, new StaticSprite(
             GameAssets.Instance.LinkSheet, linkPos,
             Color.White, new Rectangle(1, 11, 16, 16), 6.0f),
-            SpritePainter!, GameAssets.Instance.LinkSheet,
-            inputControllers.Mouse, inputControllers.Keyboard);
+            SpritePainter!, GameAssets.Instance.LinkSheet);
 
         link.sourceRects = new Collection<Rectangle>(
             Enumerable.Repeat(Rectangle.Empty, LINK_SOURCE_RECT_COUNT).ToList());

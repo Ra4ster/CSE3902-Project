@@ -45,6 +45,7 @@ namespace Byte.Sounds
         public SoundEffect Sword_Shoot { get; private set; } = null!;
         public SoundEffect Text { get; private set; } = null!;
         public SoundEffect Text_Slow { get; private set; } = null!;
+        public SoundEffect Recorder { get; private set; } = null!;
         public Dictionary<IProjectile, SoundEffectInstance> boomerangSounds
     = new Dictionary<IProjectile, SoundEffectInstance>();
 
@@ -82,6 +83,7 @@ namespace Byte.Sounds
             Text_Slow = Content.Load<SoundEffect>("Sounds/LOZ_Text_Slow");
 
             dungeonTheme = Content.Load<Song>("Sounds/Dungeon_Theme");
+            Recorder = Content.Load<SoundEffect>("Sounds/LOZ_Recorder");
 
             LowhealthSound = LowHealth.CreateInstance();
             LowhealthSound.IsLooped = true;
@@ -251,6 +253,11 @@ namespace Byte.Sounds
                     SoundEffectInstance textSlowInstance = Text_Slow.CreateInstance();
                     textSlowInstance.Play();
                     soundEffects.Add(textSlowInstance);
+                    break;
+                case "Recorder":
+                    SoundEffectInstance recorderInstance = Recorder.CreateInstance();
+                    recorderInstance.Play();
+                    soundEffects.Add(recorderInstance);
                     break;
 
 

@@ -6,24 +6,26 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Audio;
+using Byte.Spells;
 
 namespace Byte.Player
 {
-    public class Link(Vector2 position, ISprite newSprite, SpriteBatch newSpriteBatch, Texture2D sheet, IController mouseControl, IController kbControl) : LinkInterface, Byte.Collidable.ICollidable
+    public class Link(Vector2 position, ISprite newSprite, SpriteBatch newSpriteBatch, Texture2D sheet) : LinkInterface, Byte.Collidable.ICollidable
     {
         public CollisionProperties Properties { get; } =
         new CollisionProperties
         {
             Type = CollidableTypes.Player
         };
+        public const int SpriteScale = LinkConstants.SPRITE_SCALE;
 
         public Rectangle BoundingBox => new Rectangle(
-            (int)Position.X - LinkConstants.ORIGIN_X * LinkConstants.SPRITE_SCALE, (int)Position.Y - LinkConstants.ORIGIN_Y * LinkConstants.SPRITE_SCALE,
-            LinkConstants.FRAME_SIZE * LinkConstants.SPRITE_SCALE, LinkConstants.FRAME_SIZE * LinkConstants.SPRITE_SCALE);
-        public SwordHitbox Sword { get; } = new SwordHitbox();
-        public bool isDamaged = false; // Checks if link has taken damage
-        private float damageTimer = 0f;
-        private const float DamageDuration = 1f;
+            (int)Position.X - LinkConstants.ORIGIN_X * SpriteScale,
+            (int)Position.Y - LinkConstants.ORIGIN_Y * SpriteScale,
+            LinkConstants.FRAME_SIZE * SpriteScale,
+            LinkConstants.FRAME_SIZE * SpriteScale);
+
+        // Smaller than BoundingBox: only used for taking damage, so enemies must visibly touch Link.
         public Rectangle HurtBox
         {
             get
@@ -33,28 +35,32 @@ namespace Byte.Player
                 return box;
             }
         }
+
+        public SwordHitbox Sword { get; } = new SwordHitbox();
+        public bool isDamaged = false; // Checks if link has taken damage
+        private float damageTimer = 0f;
+        private const float DamageDuration = LinkConstants.INVINCIBILITY_TIME;
         private Vector2 knockbackVelocity;
         private float knockbackTimer;
         public int HitsTaken { get; private set; }
-        public void Heal(float amount) => Health = Math.Min(Health + amount, MaximumHealth);
         public bool isGameStart = true; // Checks if game was just started
 
         // use to see if movement/other needs to be stopped - cant move when attacking
         public bool IsAttacking { get; set; } = false;
 
         // The starting reference point for most animations and sprite drawing
-        public static readonly Vector2 LinkOrigin = new Vector2(8, 13);
+        public static readonly Vector2 LinkOrigin = LinkConstants.ORIGIN;
 
         // current health
-        public float Health { get; set; } = 3;
+        public float Health { get; set; } = LinkConstants.START_HEALTH;
 
         // maximum health
-        public float MaximumHealth { get; set; } = 20;
+        public float MaximumHealth { get; set; } = LinkConstants.MAX_HEALTH;
 
         // Current position of the character
         public Vector2 Position { get; set; } = position;
         // Misleading name - direction sprite should be moving
-        public float MovementSpeed { get; set; } = 400f;
+        public float MovementSpeed { get; set; } = LinkConstants.MOVE_SPEED;
 
         public Vector2 Velocity { get; set; } = Vector2.Zero;
 
@@ -80,24 +86,39 @@ namespace Byte.Player
         // the sprite batch used for drawing
         public SpriteBatch spriteBatch { get; set; } = newSpriteBatch;
 
-        // controllers for input
-        private MouseController mouseControls { get; set; } = (MouseController)mouseControl;
-        private KeyboardController kbControls { get; set; } = (KeyboardController)kbControl;
+        // How quickly Link slows down (higher = more friction)
+        public float Deceleration { get; set; } = LinkConstants.DECELERATION;
 
-        // The list of keys pressed
-        private Keys[] keys = new Keys[1];
+        // Minimum velocity before Link fully stops
+        private const float StopThreshold = LinkConstants.STOP_THRESHOLD;
+
+
+        public bool IsInvulnerable { get; set; } = false;
+        private TimeSpan? invulnerableStartTime;
 
         public void Update(GameTime gameTime)
         {
+            ApplyVelocityDecay(gameTime);
+            if (IsInvulnerable)
+            {
+                currentSprite.Color = Color.LightBlue;
+                if (invulnerableStartTime == null)
+                    invulnerableStartTime = gameTime.TotalGameTime;
+                if (gameTime.TotalGameTime - invulnerableStartTime > SpellConstants.BLUE_DURATION)
+                {
+                    ByteGame.soundManager.PlaySound("MagicalRod");
+                    IsInvulnerable = false;
+                    invulnerableStartTime = null;
+                    currentSprite.Color = Color.White;
+                }
+            }
             if (ByteGame.soundManager.LowhealthSound.State == SoundState.Playing && Health > 1)
                 ByteGame.soundManager.StopLowHealthSound();
 
-            // Check which keys are pressed - if they affect idle state update if not set to idle
-            keys = kbControls.PressedKeys();
-            if (shouldBeIdle(keys) && !IsAttacking)
+
+            if (Velocity == Vector2.Zero && !IsAttacking)
             {
                 GetNewState(new PlayerIdleState());
-                ApplyVelocityDecay(gameTime);
             }
 
             if (IsAttacking)
@@ -108,6 +129,7 @@ namespace Byte.Player
                 (float)gameTime.ElapsedGameTime.TotalSeconds;
 
             Position += Velocity * seconds;
+
             if (knockbackTimer > 0f)
             {
                 float step = Math.Min(seconds, knockbackTimer);
@@ -124,7 +146,7 @@ namespace Byte.Player
             {
                 damageTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-                const float scaleUp = 0.1f;
+                const float scaleUp = LinkConstants.DAMAGE_FLASH_SECONDS;
                 const int isEven = 2;
                 if (currentSprite != null)
                 {
@@ -142,19 +164,22 @@ namespace Byte.Player
             }
         }
 
+        public void Heal(float amount) => Health = Math.Min(Health + amount, MaximumHealth);
+
+        // Interface method; keeps old callers (debug key, etc.) working.
         public void TakeDamage() => TakeDamage(null, LinkConstants.HALF_HEART);
+
         public void TakeDamage(Vector2? sourceCenter, float amount = LinkConstants.HALF_HEART)
         {
-            if (isDamaged)
+            if (isDamaged || IsInvulnerable)
                 return;
             ByteGame.soundManager.PlaySound("Link_Hurt");
             isDamaged = true;
             damageTimer = DamageDuration;
-
             // This framework scene has no death state yet; keep collisions testable at zero HP.
             Health = Math.Max(0, Health - amount);
             HitsTaken++;
-            if (Health == 1 && (ByteGame.soundManager.LowhealthSound.State == SoundState.Stopped))
+            if (Health <= 1 && Health > 0 && ByteGame.soundManager.LowhealthSound.State == SoundState.Stopped)
                 ByteGame.soundManager.PlayLowHealthSound();
 
             if (sourceCenter is Vector2 source)
@@ -169,6 +194,7 @@ namespace Byte.Player
             if (currentSprite != null)
                 currentSprite.Color = Color.Red;
         }
+
         // Collision correction happens after animation updates. Keep drawing in sync.
         public void CorrectPosition(Vector2 position)
         {
@@ -178,6 +204,7 @@ namespace Byte.Player
             else if (currentSprite is StaticSprite staticSprite)
                 staticSprite.SetPos(position);
         }
+
 
         // update player position
         public void Move(Vector2 direction)
@@ -216,25 +243,6 @@ namespace Byte.Player
             if (this.state.GetType() != state.GetType())
                 this.state = state; // if the state passed is the same as current state dont do anything
         }
-
-        // check if a key that is pressed has a different state attached to it
-        public bool shouldBeIdle(Keys[] keys)
-        {
-            bool state =
-            Array.Exists(keys, key => key == Keys.W) ||
-            Array.Exists(keys, key => key == Keys.A) ||
-            Array.Exists(keys, key => key == Keys.S) ||
-            Array.Exists(keys, key => key == Keys.D) ||
-            Array.Exists(keys, key => key == Keys.Up) ||
-            Array.Exists(keys, key => key == Keys.Down) ||
-            Array.Exists(keys, key => key == Keys.Left) ||
-            Array.Exists(keys, key => key == Keys.Right) ||
-            Array.Exists(keys, key => key == Keys.Z) ||
-            Array.Exists(keys, key => key == Keys.N);
-
-            return !state;
-        }
-
         public void ApplyVelocityDecay(GameTime gameTime)
         {
             float deltaTime =
@@ -242,12 +250,12 @@ namespace Byte.Player
 
             // Reduce velocity toward zero
             Velocity = new Vector2(
-                MoveTowardsZero(Velocity.X, LinkConstants.DECELERATION * deltaTime),
-                MoveTowardsZero(Velocity.Y, LinkConstants.DECELERATION * deltaTime)
+                MoveTowardsZero(Velocity.X, Deceleration * deltaTime),
+                MoveTowardsZero(Velocity.Y, Deceleration * deltaTime)
             );
 
             // Stop tiny residual movement
-            if (Velocity.Length() < LinkConstants.STOP_THRESHOLD)
+            if (Velocity.Length() < StopThreshold)
                 Velocity = Vector2.Zero;
         }
 
