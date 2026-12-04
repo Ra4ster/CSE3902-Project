@@ -20,7 +20,7 @@ namespace Byte.Sprite.Enemy
             public static readonly float SPEED = 200f;
             public static readonly float WAIT_DURATION = 1f;
             public static readonly float FRAME_DURATION = 0.5f;
-            public static readonly float FIRE_INTERVAL = 2f;
+            public static readonly float FIRE_INTERVAL = 3f;
             public static readonly Vector2 MOUTH_OFFSET = new(2, 8);
             public static readonly Vector2[] FIREBALL_DIRECTIONS =
             [
