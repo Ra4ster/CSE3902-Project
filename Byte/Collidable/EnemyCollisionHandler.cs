@@ -1,4 +1,3 @@
-using Byte.Rooms;
 using Byte.Sprite.Enemy;
 using Microsoft.Xna.Framework;
 
@@ -15,12 +14,15 @@ namespace Byte.Collidable
             dispatcher.Register(CollidableTypes.Enemy, CollidableTypes.Enemy, ResolveEnemy);
         }
 
-        private static void ResolveBlock(ICollidable enemy, ICollidable block, CollisionSide side)
+        private static void ResolveBlock(ICollidable first, ICollidable second, CollisionSide side)
         {
-            if (enemy is not AbstractEnemy target || !block.Properties.BlocksPlayer)
+            const float correctionFactor = 0.5f;
+            if (first is not AbstractEnemy a || second is not AbstractEnemy b)
+                return;
+            if (!a.IsBlockedByBlocks || !b.IsBlockedByBlocks)
                 return;
 
-            Rectangle overlap = Rectangle.Intersect(target.BoundingBox, block.BoundingBox);
+            Rectangle overlap = Rectangle.Intersect(a.BoundingBox, b.BoundingBox);
             if (overlap.Width <= 0 || overlap.Height <= 0)
                 return;
 
@@ -32,7 +34,8 @@ namespace Byte.Collidable
                 CollisionSide.Top => new Vector2(0, overlap.Height),
                 _ => Vector2.Zero
             };
-            target.OnBlocked(correction);
+            a.OnBlocked(correction * correctionFactor);
+            b.OnBlocked(-correction * correctionFactor);
         }
 
         private static void ResolveDoor(ICollidable enemy, ICollidable door, CollisionSide side)
