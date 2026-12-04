@@ -75,6 +75,7 @@ public static class CommandConstants
             selectionController,
             projectileFactory);
         ICommand castRedSpell = new CastRedSpellCommand(link, spellBook, projectileFactory);
+        ICommand castBlueSpell = new CastBlueSpellCommand(link, spellBook);
 
         keys.Add(Keys.D0, quit);
         keys.Add(Keys.Q, quit);
@@ -100,6 +101,7 @@ public static class CommandConstants
         keys.Add(Keys.T, triggerWin);
         keys.Add(Keys.B, useEquippedItem);
         keys.Add(Keys.D1, castRedSpell);
+        keys.Add(Keys.D2, castBlueSpell);
 
         inputControllers.LeftClickBindings.Add(GameConstants.WINDOW_SIZE, previousRoom);
         inputControllers.RightClickBindings.Add(GameConstants.WINDOW_SIZE, nextRoom);
