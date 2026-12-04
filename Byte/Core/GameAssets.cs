@@ -37,7 +37,7 @@ internal sealed class GameAssets
             content.Load<Texture2D>("AssetSheets/blockSheet"),
             content.Load<Texture2D>("AssetSheets/items"),
             content.Load<Texture2D>("AssetSheets/InventoryAndHUD"),
-            content.Load<Texture2D>("AssetSheets/Spell_Sprites")
+            content.Load<Texture2D>("AssetSheets/SpellSheet")
         );
 
     }

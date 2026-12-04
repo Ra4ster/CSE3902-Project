@@ -67,6 +67,8 @@ public sealed class RoomTransitionState : IGameState
 
     public void Update(GameTime gameTime)
     {
+        elapsed += (float)gameTime.ElapsedGameTime.TotalSeconds;
+
         if (elapsed < duration)
             return;
 
