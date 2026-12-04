@@ -40,6 +40,7 @@ public static class LinkCollisionHandler
 
     public static void PickUpItem(ICollidable player, ICollidable pickup, CollisionSide side)
     {
+        if (pickup is GreenSpell) return;
         if (player is Link link && pickup is IItem item)
         {
             item.Collect();

@@ -1,4 +1,5 @@
 using Byte.Core.Rooms;
+using Byte.Projectile;
 using Byte.Rooms;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -19,10 +20,20 @@ public sealed class RoomTransitionState : IGameState
     private float duration;
     private float elapsed;
 
+    private readonly IRoom? warpTargetRoom;
+    private readonly Vector2 warpTargetPosition;
+
     public RoomTransitionState(ByteGame game, Door door)
     {
         this.game = game;
         this.door = door;
+    }
+
+    public RoomTransitionState(ByteGame game, IRoom targetRoom, Vector2 targetWorldPosition)
+    {
+        this.game = game;
+        warpTargetRoom = targetRoom;
+        warpTargetPosition = targetWorldPosition;
     }
 
     private bool IsScroll => scrollDirection != Vector2.Zero;
@@ -34,23 +45,45 @@ public sealed class RoomTransitionState : IGameState
         fromRoom = game.Rooms.CurrentRoom;
         linkStart = game.link.Position + RoomLayout.RoomOffset(fromRoom);
 
-        arrivalTile = game.Rooms.EnterDoor(door);
-        toRoom = game.Rooms.CurrentRoom;
-        linkEnd = ByteGame.LinkPositionAt(arrivalTile) + RoomLayout.RoomOffset(toRoom);
+        if (warpTargetRoom is not null)
+        {
+            game.Rooms.GoToRoom(warpTargetRoom.Name);
+            toRoom = game.Rooms.CurrentRoom;
+            linkEnd = warpTargetPosition + RoomLayout.RoomOffset(toRoom);
+            scrollDirection = Vector2.Zero;
+            duration = GameStateConstants.RoomFadeDuration;
+        }
+        else if (door is not null)
+        {
+            arrivalTile = game.Rooms.EnterDoor(door);
+            toRoom = game.Rooms.CurrentRoom;
+            linkEnd = ByteGame.LinkPositionAt(arrivalTile) + RoomLayout.RoomOffset(toRoom);
+            scrollDirection = ScrollDirection(door.doorDirection);
+            duration = IsScroll ? GameStateConstants.RoomScrollDuration : GameStateConstants.RoomFadeDuration;
+        }
 
-        scrollDirection = ScrollDirection(door.doorDirection);
-        duration = IsScroll ? GameStateConstants.RoomScrollDuration : GameStateConstants.RoomFadeDuration;
         elapsed = 0f;
     }
 
     public void Update(GameTime gameTime)
     {
-        ArgumentNullException.ThrowIfNull(gameTime);
         elapsed += (float)gameTime.ElapsedGameTime.TotalSeconds;
+
         if (elapsed < duration)
             return;
 
-        game.PlaceLink(arrivalTile);
+        if (warpTargetRoom is not null)
+        {
+            game.link.CorrectPosition(warpTargetPosition);
+            game.link.Velocity = Vector2.Zero;
+            ProjectileManager.Instance.Clear();
+            game.upperMap?.OnRoomEntered(game.Rooms.CurrentRoom.Name);
+        }
+        else
+        {
+            game.PlaceLink(arrivalTile);
+        }
+
         game.StateMachine.ChangeState(new GameplayState(game));
     }
 

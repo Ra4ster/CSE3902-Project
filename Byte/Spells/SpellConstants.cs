@@ -18,6 +18,7 @@ public static class SpellConstants
     public const float RED_SPAWN_RADIUS = 60f;
     public static readonly TimeSpan RED_COOLDOWN = TimeSpan.FromSeconds(1);
 
+    public static readonly TimeSpan GREEN_COOLDOWN = TimeSpan.FromSeconds(1);
     public static readonly TimeSpan BLUE_COOLDOWN = TimeSpan.FromSeconds(20);
 
     public static readonly TimeSpan BLUE_DURATION = TimeSpan.FromSeconds(10);

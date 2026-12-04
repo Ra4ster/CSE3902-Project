@@ -9,6 +9,8 @@ namespace Byte.Factory
     {
 
         private readonly Texture2D tileSheet = GameAssets.Instance.ItemSheet;
+
+        private readonly Texture2D spellSheet = GameAssets.Instance.SpellSheet;
         const float itemSize = 5f;
 
         public ItemFactory()
@@ -178,5 +180,20 @@ namespace Byte.Factory
             return new Triforce(triforceSprite, position, ScaledSize(triforceFrames[0], itemSize));
         }
 
+        public IItem CreateGreenSpell(Vector2 position)
+        {
+            Rectangle greenSpellFrame = new Rectangle(36, 1, 16, 16);
+
+            StaticSprite greenSpellSprite = new StaticSprite(
+                spellSheet,
+                position,
+                Color.White,
+                greenSpellFrame,
+                5f
+            );
+
+            return new GreenSpell(greenSpellSprite, position, ScaledSize(greenSpellFrame, itemSize), true);
+
+        }
     }
 }

@@ -117,6 +117,11 @@ namespace Byte.Rooms
                 }
         }
 
+        public void AddItem(IItem item)
+        {
+            ArgumentNullException.ThrowIfNull(item);
+            items.Add(item);
+        }
         public void Update(GameTime gametime)
         {
             foreach (AbstractEnemy enemy in enemies)
