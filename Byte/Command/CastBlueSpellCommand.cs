@@ -27,7 +27,8 @@ public class CastBlueSpellCommand : ICommand
 
         if (lastCast.HasValue && gameTime.TotalGameTime - lastCast.Value < SpellConstants.BLUE_COOLDOWN)
             return;
-
+        lastCast = gameTime.TotalGameTime;
+        ByteGame.soundManager.PlaySound("Recorder");
         link.IsInvulnerable = true;
         link.currentSprite.Color = Color.DarkBlue;
 

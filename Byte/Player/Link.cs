@@ -98,6 +98,7 @@ namespace Byte.Player
                     invulnerableStartTime = gameTime.TotalGameTime;
                 if (gameTime.TotalGameTime - invulnerableStartTime > SpellConstants.BLUE_DURATION)
                 {
+                    ByteGame.soundManager.PlaySound("MagicalRod");
                     IsInvulnerable = false;
                     invulnerableStartTime = null;
                     currentSprite.Color= Color.White;
