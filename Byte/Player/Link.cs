@@ -27,7 +27,23 @@ namespace Byte.Player
         public SwordHitbox Sword { get; } = new SwordHitbox();
         public bool isDamaged = false; // Checks if link has taken damage
         private float damageTimer = 0f;
-        private const float DamageDuration = 0.5f;
+        private const float DamageDuration = 1f;
+        private const float HALF_HEART = 0.5f;
+        private const int HURTBOX_INSET = 24;
+        private const float KNOCKBACK_SPEED = 900f;
+        private const float KNOCKBACK_SECONDS = 0.15f;
+        public Rectangle HurtBox
+        {
+            get
+            {
+                Rectangle box = BoundingBox;
+                box.Inflate(-HURTBOX_INSET, -HURTBOX_INSET);
+                return box;
+            }
+        }
+        private Vector2 knockbackVelocity;
+        private float knockbackTimer;
+
         public int HitsTaken { get; private set; }
         public bool isGameStart = true; // Checks if game was just started
 
@@ -106,6 +122,12 @@ namespace Byte.Player
                 (float)gameTime.ElapsedGameTime.TotalSeconds;
 
             Position += Velocity * seconds;
+            if (knockbackTimer > 0f)
+            {
+                float step = Math.Min(seconds, knockbackTimer);
+                Position += knockbackVelocity * step;
+                knockbackTimer -= step;
+            }
 
             // Keep the sprite aligned with Link's position
             if (currentSprite is MovingAnimatedSprite animatedSprite)
@@ -134,19 +156,29 @@ namespace Byte.Player
             }
         }
 
-        // Show damage texture
-        public void TakeDamage()
+        public void TakeDamage() => TakeDamage(null, HALF_HEART);
+        public void TakeDamage(Vector2? sourceCenter, float amount = HALF_HEART)
         {
             if (isDamaged)
                 return;
             ByteGame.soundManager.PlaySound("Link_Hurt");
             isDamaged = true;
             damageTimer = DamageDuration;
+
             // This framework scene has no death state yet; keep collisions testable at zero HP.
-            Health = Math.Max(0, Health - 1);
+            Health = Math.Max(0, Health - amount);
             HitsTaken++;
             if (Health == 1 && (ByteGame.soundManager.LowhealthSound.State == SoundState.Stopped))
                 ByteGame.soundManager.PlayLowHealthSound();
+
+            if (sourceCenter is Vector2 source)
+            {
+                Vector2 away = BoundingBox.Center.ToVector2() - source;
+                knockbackVelocity = away == Vector2.Zero
+                    ? Vector2.Zero
+                    : Vector2.Normalize(away) * KNOCKBACK_SPEED;
+                knockbackTimer = KNOCKBACK_SECONDS;
+            }
 
             if (currentSprite != null)
                 currentSprite.Color = Color.Red;

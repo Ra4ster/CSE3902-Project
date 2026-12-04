@@ -32,8 +32,10 @@ public static class LinkCollisionHandler
 
     private static void DamagePlayer(ICollidable player, ICollidable enemy, CollisionSide side)
     {
-        if (player is Link link && enemy.Properties.DamagesPlayer)
-            link.TakeDamage();
+        if (player is Link link
+            && enemy.Properties.DamagesPlayer
+            && enemy.BoundingBox.Intersects(link.HurtBox))
+            link.TakeDamage(enemy.BoundingBox.Center.ToVector2());
     }
 
     public static void PickUpItem(ICollidable player, ICollidable pickup, CollisionSide side)

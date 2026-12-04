@@ -42,8 +42,11 @@ public static class ProjectileCollisionHandler
 
         dispatcher.Register(CollidableTypes.EnemyProjectile, CollidableTypes.Player, (a, b, side) =>
         {
-            if (a is IProjectile proj) proj.Collided();
-            if (b is Link link) link.TakeDamage();
+            if (a is IProjectile proj && b is Link link && a.BoundingBox.Intersects(link.HurtBox))
+            {
+                proj.Collided();
+                link.TakeDamage(a.BoundingBox.Center.ToVector2());
+            }
         });
     }
 }
