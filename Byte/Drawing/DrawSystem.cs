@@ -97,7 +97,7 @@ namespace Byte.Drawing
             const int startY = 60;
             painter.DrawString(
                 statusFont,
-                $"{room.Name}   HP: {link.Health:0}   Hits taken: {link.HitsTaken}",
+                $"{room.Name}   HP: {link.Health:0.0}   Hits taken: {link.HitsTaken}",
                 new Vector2(20, GameConstants.WINDOW_SIZE.Height - startY),
                 Color.Black,
                 0f,

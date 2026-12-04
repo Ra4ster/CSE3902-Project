@@ -126,11 +126,32 @@
   - [x] Number of lives are displayed as well as B slot item (used by pressing B) and sword (used by pressing Z).
   - [x] Number of rupees, bombs, keys, and whether you have the map and compass is also displayed. 
 
+## Sprint 5: Spells!
 
-> Other sprints are `TODO`...
+> **Our idea**: Sprint 5 focuses on adding an input system and four color-coded spells (red fireball, green teleport, yellow wall, blue invincibility) with sprites and animations. Alongside that, the team will refactor the input, inventory/HUD, and even handling to reduce coupling and hardcoded values, including a centralized event system, an AnimationManager, and a queue-based KeyboardController for key combos.
 
----
+Person A (Ayush): 
 
-# Ideas:
+- [] Develops input system to allow for code input, where password is 5 inputs long  
+  - Ex: up, left, down, right, left – if player inputs these directions, they unlock each spell 
+- [] Create red spell – shoots fireballs that kill all enemies in a circle around the player
 
-> These are ideas to be implemented for Sprint 5. Brainstorm!
+Person B (Ethan): 
+
+- [] Refactor inventory and HUD class to reduce the number of hardcoded values and make code more readable.  
+- [] Add one Spell with key combo (after unlocking using a specific input combo, you only need one button to use it again): Green spell; teleports you back to whichever room you place the object in.  
+
+Person C(Baowen):  
+
+- [] Add an event system so game events like “kills, pickups, spells” go through one place instead of classes calling each other directly 
+- [] Add in yellow spell spawns a wall block in front of link that disappears after 10 seconds 
+
+Person D (Tyler): 
+
+- [] Refactor input system for player to decrease coupling – instead of checking which 	keys are pressed in player –send what movement needs to be done 
+-  [] Add in sprites for the spells, create blue spell that activates with 2 being pressed after code inputted – spell causes player to be invincible and blue for 10 seconds. 
+
+Person E (Jack): 
+
+- [] Work on animations for each event, including a standard way to call them (AnimationManager?). 
+- [] Make KeyboardController differentiate between key-combos using key types (press, release) and a key queue: reference. 

@@ -31,8 +31,7 @@ namespace Byte.Sprite.Enemy
                 {
                     waitTimer = 0f;
                     waiting = false;
-
-                    currentWaypoint = (currentWaypoint + 1) % patrolPath.Length;
+                    currentWaypoint = NextWaypoint();
                 }
 
                 return;

@@ -23,6 +23,8 @@ namespace Byte.Sprite.Enemy
             ];
             public static readonly Vector2[] REL_PATHS = Stalfos.REL_PATHS;
             public static readonly float SPEED = 150f;
+            public static readonly int HEALTH = 3;
+
             public static readonly float WAIT_DURATION = 0.5f;
             public static readonly float WALK_FLIP_INTERVAL = 0.15f;
             public static readonly float THROW_INTERVAL = 3f;

@@ -42,7 +42,7 @@
             "position": [11, 3],
             "direction": "East",
             "targetRoom": "Chamber",
-            "arrvalPosition": [1, 3]
+            "arrivalPosition": [1, 3]
         }
     ]
 }

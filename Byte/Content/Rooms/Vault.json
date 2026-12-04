@@ -17,10 +17,10 @@
   "enemies": [
     {
       "type": "Aquamentus",
-      "position": [9, 2],
+      "position": [8, 2],
       "path": [
-        [9, 2],
-        [6, 2]
+        [8, 2],
+        [5, 2]
       ]
     }
   ],

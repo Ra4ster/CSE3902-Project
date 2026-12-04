@@ -12,6 +12,7 @@ namespace Byte.Sprite.Enemy.Minion
             patrolPath ?? EnemyConstants.Gel.REL_PATHS, patrolSpeed,
             waitingDuration ?? EnemyConstants.Gel.WAIT_DURATION)
         {
+            health = EnemyConstants.Gel.HEALTH;
         }
     }
 }

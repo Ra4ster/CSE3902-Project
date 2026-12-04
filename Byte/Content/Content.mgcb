@@ -292,6 +292,13 @@
 /processorParam:Version=3.8.5.1
 /build:Sounds/LOZ_Recorder.wav
 
+#begin Sounds/LOZ_Recorder.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sounds/LOZ_Recorder.wav
+
 #begin Sounds/LOZ_Refill_Loop.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor

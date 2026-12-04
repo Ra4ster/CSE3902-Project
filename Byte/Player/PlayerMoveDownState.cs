@@ -18,7 +18,6 @@ namespace Byte.Player
         }
         public IPlayerState Update(Link link, GameTime gametime)
         {
-            link.Velocity = new Vector2(0, link.MovementSpeed);
             // check if in walking sprite already
             if (!hasSprite || link.currentSprite is not MovingAnimatedSprite)
             {
@@ -47,6 +46,10 @@ namespace Byte.Player
         }
         public void Draw(Link link)
         {
+            if (link.IsInvulnerable)
+            {
+                link.currentSprite.Color = Color.LightBlue;
+            }
             link.currentSprite.Draw(link.spriteBatch!);
         }
     }

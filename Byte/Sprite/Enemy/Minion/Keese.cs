@@ -25,6 +25,7 @@ namespace Byte.Sprite.Enemy
         scale ?? GameConstants.SCALE,
         speed)
         {
+            health = EnemyConstants.Keese.HEALTH;
         }
 
         public override bool IsBlockedByBlocks => false;

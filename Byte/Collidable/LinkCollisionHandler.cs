@@ -32,21 +32,25 @@ public static class LinkCollisionHandler
 
     private static void DamagePlayer(ICollidable player, ICollidable enemy, CollisionSide side)
     {
-        if (player is Link link && enemy.Properties.DamagesPlayer)
-            link.TakeDamage();
+        if (player is Link link
+            && enemy.Properties.DamagesPlayer
+            && enemy.BoundingBox.Intersects(link.HurtBox))
+            link.TakeDamage(enemy.BoundingBox.Center.ToVector2());
     }
 
     public static void PickUpItem(ICollidable player, ICollidable pickup, CollisionSide side)
     {
         if (pickup is GreenSpell) return;
-        if (player is Link && pickup is IItem item)
+        if (player is Link link && pickup is IItem item)
         {
             item.Collect();
             PickUpItemEvent?.Invoke(item);
             if (item is Rupee)
                 ByteGame.soundManager.PlaySound("Get_Rupee");
-            else if (item is Heart)
+            else if (item is Heart) {
                 ByteGame.soundManager.PlaySound("Get_Heart");
+                link.Heal(1f);
+            }
             else if (item is Triforce)
             {
                 ByteGame.soundManager.PlaySound("Fanfare");

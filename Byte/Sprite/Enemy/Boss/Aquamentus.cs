@@ -25,6 +25,7 @@ namespace Byte.Sprite.Enemy
             waitDuration ?? EnemyConstants.Aquamentus.WAIT_DURATION)
         {
             this.spawnFireball = spawnFireball;
+            health = EnemyConstants.Aquamentus.HEALTH;
             mouthOffset = EnemyConstants.Aquamentus.MOUTH_OFFSET * (scale ?? GameConstants.SCALE);
         }
 

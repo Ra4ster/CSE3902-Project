@@ -30,7 +30,6 @@ public abstract class ByteGame : Game
 
     public static bool DrawBoundingBoxes { get; set; } = false;
     public Link link = null!;
-    public ISprite? linkSprite;
     private RoomManager roomManager = null!;
     private readonly CollisionDispatcher dispatcher = new();
     private CollisionSystem collisionSystem = null!;
@@ -42,7 +41,7 @@ public abstract class ByteGame : Game
     public GameStateMachine StateMachine { get; } = new();
     private ScreenOverlay overlay = null!;
 
-    private readonly InputControllers inputControllers;
+    private readonly InputControllers inputControllers = new();
     private SpellBook spellBook = null!;
     private SpellCodeController spellCodeController = null!;
 
@@ -60,8 +59,6 @@ public abstract class ByteGame : Game
 
     protected ByteGame()
     {
-        inputControllers = new InputControllers(CommandConstants.PressOnlyKeys);
-
         graphicsDeviceManager = new GraphicsDeviceManager(this);
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
@@ -152,7 +149,7 @@ public abstract class ByteGame : Game
     }
 
     // Link's position is his origin, not the top-left of his hitbox.
-    internal static Vector2 LinkPositionAt(Vector2 tileTopLeft) => tileTopLeft + Link.LinkOrigin * Link.SpriteScale;
+    internal static Vector2 LinkPositionAt(Vector2 tileTopLeft) => tileTopLeft + Link.LinkOrigin * LinkConstants.SPRITE_SCALE;
 
     internal void PlaceLink(Vector2 tileTopLeft)
     {
@@ -192,8 +189,7 @@ public abstract class ByteGame : Game
         link = new Link(linkPos, new StaticSprite(
             GameAssets.Instance.LinkSheet, linkPos,
             Color.White, new Rectangle(1, 11, 16, 16), 6.0f),
-            SpritePainter!, GameAssets.Instance.LinkSheet,
-            inputControllers.Mouse, inputControllers.Keyboard);
+            SpritePainter!, GameAssets.Instance.LinkSheet);
 
         link.sourceRects = new Collection<Rectangle>(
             Enumerable.Repeat(Rectangle.Empty, LINK_SOURCE_RECT_COUNT).ToList());

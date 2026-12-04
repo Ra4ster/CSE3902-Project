@@ -14,7 +14,7 @@ namespace Byte.Sprite.Enemy.Minion
             frameDuration ?? EnemyConstants.DEFAULT_FRAME_DURATION,
             scale ?? GameConstants.SCALE,
             patrolPath ?? EnemyConstants.Stalfos.REL_PATHS, patrolSpeed)
-        { }
+        { health = EnemyConstants.Stalfos.HEALTH; }
 
         public override void Update(GameTime gameTime)
         {
