@@ -48,6 +48,10 @@ namespace Byte.Player
         }
         public void Draw(Link link)
         {
+            if (link.IsInvulnerable)
+            {
+                link.currentSprite.Color = Color.LightBlue;
+            }
             link.currentSprite.Draw(link.spriteBatch!);
         }
     }

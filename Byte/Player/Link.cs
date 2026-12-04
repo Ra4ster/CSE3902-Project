@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Audio;
+using Byte.Spells;
 
 namespace Byte.Player
 {
@@ -85,12 +86,30 @@ namespace Byte.Player
         // The list of keys pressed
         private Keys[] keys = new Keys[1];
 
+        public bool IsInvulnerable { get; set; } = false;
+        private TimeSpan? invulnerableStartTime;
+
         public void Update(GameTime gameTime)
         {
+            if (IsInvulnerable)
+            {
+                currentSprite.Color = Color.LightBlue;
+                if (invulnerableStartTime == null)
+                    invulnerableStartTime = gameTime.TotalGameTime;
+                if (gameTime.TotalGameTime - invulnerableStartTime > SpellConstants.BLUE_DURATION)
+                {
+                    ByteGame.soundManager.PlaySound("MagicalRod");
+                    IsInvulnerable = false;
+                    invulnerableStartTime = null;
+                    currentSprite.Color= Color.White;
+
+
+                }
+            }
             if (ByteGame.soundManager.LowhealthSound.State == SoundState.Playing && Health > 1)
                 ByteGame.soundManager.StopLowHealthSound();
 
-            // Check which keys are pressed - if they affect idle state update if not set to idle
+            // Check which keys are pressed - if cthey affect idle state update if not set to idle
             keys = kbControls.currentState.GetPressedKeys();
             if (shouldBeIdle(keys) && !IsAttacking)
             {
@@ -137,7 +156,7 @@ namespace Byte.Player
         // Show damage texture
         public void TakeDamage()
         {
-            if (isDamaged)
+            if (isDamaged || IsInvulnerable)
                 return;
             ByteGame.soundManager.PlaySound("Link_Hurt");
             isDamaged = true;
