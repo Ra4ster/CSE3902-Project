@@ -17,18 +17,31 @@ namespace Byte.Player
         {
             Type = CollidableTypes.Player
         };
-        public const int SpriteScale = 6;
-        const int startPosX = 8;
-        const int startPosY = 13;
-        const int squareSize = 16;
+        public const int SpriteScale = LinkConstants.SPRITE_SCALE;
 
         public Rectangle BoundingBox => new Rectangle(
-            (int)Position.X - startPosX * SpriteScale, (int)Position.Y - startPosY * SpriteScale,
-            squareSize * SpriteScale, squareSize * SpriteScale);
+            (int)Position.X - LinkConstants.ORIGIN_X * SpriteScale,
+            (int)Position.Y - LinkConstants.ORIGIN_Y * SpriteScale,
+            LinkConstants.FRAME_SIZE * SpriteScale,
+            LinkConstants.FRAME_SIZE * SpriteScale);
+
+        // Smaller than BoundingBox: only used for taking damage, so enemies must visibly touch Link.
+        public Rectangle HurtBox
+        {
+            get
+            {
+                Rectangle box = BoundingBox;
+                box.Inflate(-LinkConstants.HURTBOX_INSET, -LinkConstants.HURTBOX_INSET);
+                return box;
+            }
+        }
+
         public SwordHitbox Sword { get; } = new SwordHitbox();
         public bool isDamaged = false; // Checks if link has taken damage
         private float damageTimer = 0f;
-        private const float DamageDuration = 0.5f;
+        private const float DamageDuration = LinkConstants.INVINCIBILITY_TIME;
+        private Vector2 knockbackVelocity;
+        private float knockbackTimer;
         public int HitsTaken { get; private set; }
         public bool isGameStart = true; // Checks if game was just started
 
@@ -36,18 +49,18 @@ namespace Byte.Player
         public bool IsAttacking { get; set; } = false;
 
         // The starting reference point for most animations and sprite drawing
-        public static readonly Vector2 LinkOrigin = new Vector2(8, 13);
+        public static readonly Vector2 LinkOrigin = LinkConstants.ORIGIN;
 
         // current health
-        public float Health { get; set; } = 3;
+        public float Health { get; set; } = LinkConstants.START_HEALTH;
 
         // maximum health
-        public float MaximumHealth { get; set; } = 20;
+        public float MaximumHealth { get; set; } = LinkConstants.MAX_HEALTH;
 
         // Current position of the character
         public Vector2 Position { get; set; } = position;
         // Misleading name - direction sprite should be moving
-        public float MovementSpeed { get; set; } = 400f;
+        public float MovementSpeed { get; set; } = LinkConstants.MOVE_SPEED;
 
         public Vector2 Velocity { get; set; } = Vector2.Zero;
 
@@ -74,10 +87,10 @@ namespace Byte.Player
         public SpriteBatch spriteBatch { get; set; } = newSpriteBatch;
 
         // How quickly Link slows down (higher = more friction)
-        public float Deceleration { get; set; } = 2000f;
+        public float Deceleration { get; set; } = LinkConstants.DECELERATION;
 
         // Minimum velocity before Link fully stops
-        private const float StopThreshold = 5f;
+        private const float StopThreshold = LinkConstants.STOP_THRESHOLD;
 
 
         public bool IsInvulnerable { get; set; } = false;
@@ -96,9 +109,7 @@ namespace Byte.Player
                     ByteGame.soundManager.PlaySound("MagicalRod");
                     IsInvulnerable = false;
                     invulnerableStartTime = null;
-                    currentSprite.Color= Color.White;
-
-
+                    currentSprite.Color = Color.White;
                 }
             }
             if (ByteGame.soundManager.LowhealthSound.State == SoundState.Playing && Health > 1)
@@ -119,6 +130,13 @@ namespace Byte.Player
 
             Position += Velocity * seconds;
 
+            if (knockbackTimer > 0f)
+            {
+                float step = Math.Min(seconds, knockbackTimer);
+                Position += knockbackVelocity * step;
+                knockbackTimer -= step;
+            }
+
             // Keep the sprite aligned with Link's position
             if (currentSprite is MovingAnimatedSprite animatedSprite)
                 animatedSprite.SetPos(Position);
@@ -128,7 +146,7 @@ namespace Byte.Player
             {
                 damageTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-                const float scaleUp = 0.1f;
+                const float scaleUp = LinkConstants.DAMAGE_FLASH_SECONDS;
                 const int isEven = 2;
                 if (currentSprite != null)
                 {
@@ -146,8 +164,12 @@ namespace Byte.Player
             }
         }
 
-        // Show damage texture
-        public void TakeDamage()
+        public void Heal(float amount) => Health = Math.Min(Health + amount, MaximumHealth);
+
+        // Interface method; keeps old callers (debug key, etc.) working.
+        public void TakeDamage() => TakeDamage(null, LinkConstants.HALF_HEART);
+
+        public void TakeDamage(Vector2? sourceCenter, float amount = LinkConstants.HALF_HEART)
         {
             if (isDamaged || IsInvulnerable)
                 return;
@@ -155,14 +177,24 @@ namespace Byte.Player
             isDamaged = true;
             damageTimer = DamageDuration;
             // This framework scene has no death state yet; keep collisions testable at zero HP.
-            Health = Math.Max(0, Health - 1);
+            Health = Math.Max(0, Health - amount);
             HitsTaken++;
-            if (Health == 1 && (ByteGame.soundManager.LowhealthSound.State == SoundState.Stopped))
+            if (Health <= 1 && Health > 0 && ByteGame.soundManager.LowhealthSound.State == SoundState.Stopped)
                 ByteGame.soundManager.PlayLowHealthSound();
+
+            if (sourceCenter is Vector2 source)
+            {
+                Vector2 away = BoundingBox.Center.ToVector2() - source;
+                knockbackVelocity = away == Vector2.Zero
+                    ? Vector2.Zero
+                    : Vector2.Normalize(away) * LinkConstants.KNOCKBACK_SPEED;
+                knockbackTimer = LinkConstants.KNOCKBACK_SECONDS;
+            }
 
             if (currentSprite != null)
                 currentSprite.Color = Color.Red;
         }
+
         // Collision correction happens after animation updates. Keep drawing in sync.
         public void CorrectPosition(Vector2 position)
         {
@@ -171,9 +203,6 @@ namespace Byte.Player
                 sprite.SetPos(position);
             else if (currentSprite is StaticSprite staticSprite)
                 staticSprite.SetPos(position);
-
-
-
         }
 
 

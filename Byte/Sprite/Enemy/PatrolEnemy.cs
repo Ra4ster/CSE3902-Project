@@ -9,8 +9,12 @@ namespace Byte.Sprite.Enemy
     /// <seealso cref="SeekingEnemy"/>
     internal class PatrolEnemy : AbstractEnemy
     {
+        private const float BLOCKED_COOLDOWN = 0.3f;
+
         protected readonly Vector2[] patrolPath;
         protected int currentWaypoint;
+        protected int waypointStep = 1;
+        private float blockedCooldown;
         protected float patrolSpeed { get; }
 
         internal PatrolEnemy(Texture2D texture, ref Vector2 position, ref Vector2 velocity, Color color,
@@ -22,6 +26,15 @@ namespace Byte.Sprite.Enemy
             currentWaypoint = 0;
         }
 
+        protected int NextWaypoint() =>
+            (currentWaypoint + waypointStep + patrolPath.Length) % patrolPath.Length;
+
+
+        public override void Update(GameTime gameTime)
+        { // Removes the blocked cooldown over time.
+            blockedCooldown = Math.Max(0f, blockedCooldown - (float)gameTime.ElapsedGameTime.TotalSeconds);
+            base.Update(gameTime);
+        }
         protected override void Move(GameTime gameTime)
         {
             Vector2 target = ClampToWindow(patrolPath[currentWaypoint]);
@@ -34,7 +47,7 @@ namespace Byte.Sprite.Enemy
             if (Math.Abs(dx) + Math.Abs(dy) <= threshold)
             {
                 position = target;
-                currentWaypoint = (currentWaypoint + 1) % patrolPath.Length;
+                currentWaypoint = NextWaypoint();
 
                 target = ClampToWindow(patrolPath[currentWaypoint]);
                 dx = target.X - position.X;
@@ -52,11 +65,16 @@ namespace Byte.Sprite.Enemy
                 velocity = Vector2.Zero;
         }
 
-        // Skip to the next waypoint when blocked.
+        // Reverse the patrol direction when blocked.
         public override void OnBlocked(Vector2 correction)
         {
             base.OnBlocked(correction);
-            currentWaypoint = (currentWaypoint + 1) % patrolPath.Length;
+            if (blockedCooldown > 0f)
+                return;
+
+            blockedCooldown = BLOCKED_COOLDOWN;
+            waypointStep = -waypointStep;
+            currentWaypoint = NextWaypoint();
         }
     }
 }

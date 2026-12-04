@@ -27,8 +27,8 @@ public sealed class SwordHitbox : ICollidable
             return;
 
         Rectangle body = link.BoundingBox;
-        int reach = 10 * Link.SpriteScale;
-        int width = 8 * Link.SpriteScale;
+        int reach = 10 * LinkConstants.SPRITE_SCALE;
+        int width = 8 * LinkConstants.SPRITE_SCALE;
         if (link.Direction == CardinalDirections.North)
             BoundingBox = new Rectangle(body.Center.X - width / 2, body.Top - reach, width, reach);
         else if (link.Direction == CardinalDirections.South)

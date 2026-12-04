@@ -34,6 +34,7 @@ namespace Byte.Sprite.Enemy.Minion
             waitDuration ?? EnemyConstants.Goriya.WAIT_DURATION)
         {
             this.throwBoomerang = throwBoomerang;
+            health = EnemyConstants.Goriya.HEALTH;
             const float half = 2f;
             centerOffset = new Vector2(EnemyConstants.Goriya.DOWN_FRAME.Width, EnemyConstants.Goriya.DOWN_FRAME.Height) * (scale ?? GameConstants.SCALE) / half;
             Vector2 v = Vector2.Zero;
@@ -41,7 +42,6 @@ namespace Byte.Sprite.Enemy.Minion
             downSprite = new MovingAnimatedSprite(texture, ref this.position, ref v, color, [EnemyConstants.Goriya.DOWN_FRAME], frameDuration ?? EnemyConstants.DEFAULT_FRAME_DURATION, scale ?? GameConstants.SCALE);
             upSprite = new MovingAnimatedSprite(texture, ref this.position, ref v, color, [EnemyConstants.Goriya.UP_FRAME], frameDuration ?? EnemyConstants.DEFAULT_FRAME_DURATION, scale ?? GameConstants.SCALE);
             sideSprite = new MovingAnimatedSprite(texture, ref this.position, ref v, color, EnemyConstants.Goriya.SIDE_FRAMES, frameDuration ?? EnemyConstants.DEFAULT_FRAME_DURATION, scale ?? GameConstants.SCALE);
-
             enemySprite = downSprite;
         }
 

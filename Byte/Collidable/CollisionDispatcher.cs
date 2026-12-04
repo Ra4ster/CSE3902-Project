@@ -7,7 +7,8 @@ namespace Byte.Collidable
         public void Register(String typeA, String typeB, CollisionHandler handler)
         {
             handlers[(typeA, typeB)] = handler;
-            handlers[(typeB, typeA)] = (a, b, side) => handler(b, a, Reverse(side));
+            if (typeA != typeB)
+                handlers[(typeB, typeA)] = (a, b, side) => handler(b, a, Reverse(side));
         }
         public void Dispatch(ICollidable a, ICollidable b, CollisionSide side)
         {

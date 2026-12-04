@@ -41,7 +41,7 @@ public abstract class ByteGame : Game
     public GameStateMachine StateMachine { get; } = new();
     private ScreenOverlay overlay = null!;
 
-    private readonly InputControllers inputControllers;
+    private readonly InputControllers inputControllers = new();
     private SpellBook spellBook = null!;
     private SpellCodeController spellCodeController = null!;
 
@@ -59,8 +59,6 @@ public abstract class ByteGame : Game
 
     protected ByteGame()
     {
-        inputControllers = new InputControllers(CommandConstants.PressOnlyKeys);
-
         graphicsDeviceManager = new GraphicsDeviceManager(this);
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
@@ -151,7 +149,7 @@ public abstract class ByteGame : Game
     }
 
     // Link's position is his origin, not the top-left of his hitbox.
-    internal static Vector2 LinkPositionAt(Vector2 tileTopLeft) => tileTopLeft + Link.LinkOrigin * Link.SpriteScale;
+    internal static Vector2 LinkPositionAt(Vector2 tileTopLeft) => tileTopLeft + Link.LinkOrigin * LinkConstants.SPRITE_SCALE;
 
     internal void PlaceLink(Vector2 tileTopLeft)
     {

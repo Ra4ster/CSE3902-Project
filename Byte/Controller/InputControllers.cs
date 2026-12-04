@@ -1,19 +1,19 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Input;
+using System.Collections.ObjectModel;
 
 namespace Byte.Controller
 {
     public sealed class InputControllers
     {
-        public Dictionary<Keys, ICommand> KeyBindings { get; } = [];
+        public Dictionary<KeyEvent, Collection<ICommand>> KeyBindings { get; } = [];
         public Dictionary<Rectangle, ICommand> LeftClickBindings { get; } = [];
         public Dictionary<Rectangle, ICommand> RightClickBindings { get; } = [];
         public KeyboardController Keyboard { get; }
         public MouseController Mouse { get; }
 
-        public InputControllers(Keys[] pressOnlyKeys)
+        public InputControllers()
         {
-            Keyboard = new KeyboardController(KeyBindings, pressOnlyKeys);
+            Keyboard = new KeyboardController(KeyBindings);
             Mouse = new MouseController(LeftClickBindings, RightClickBindings);
         }
 
