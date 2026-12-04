@@ -10,7 +10,7 @@ using Byte.Spells;
 
 namespace Byte.Player
 {
-    public class Link(Vector2 position, ISprite newSprite, SpriteBatch newSpriteBatch, Texture2D sheet, IController mouseControl, IController kbControl) : LinkInterface, Byte.Collidable.ICollidable
+    public class Link(Vector2 position, ISprite newSprite, SpriteBatch newSpriteBatch, Texture2D sheet) : LinkInterface, Byte.Collidable.ICollidable
     {
         public CollisionProperties Properties { get; } =
         new CollisionProperties
@@ -73,24 +73,19 @@ namespace Byte.Player
         // the sprite batch used for drawing
         public SpriteBatch spriteBatch { get; set; } = newSpriteBatch;
 
-        // controllers for input
-        private MouseController mouseControls { get; set; } = (MouseController)mouseControl;
-        private KeyboardController kbControls { get; set; } = (KeyboardController)kbControl;
-
         // How quickly Link slows down (higher = more friction)
         public float Deceleration { get; set; } = 2000f;
 
         // Minimum velocity before Link fully stops
         private const float StopThreshold = 5f;
 
-        // The list of keys pressed
-        private Keys[] keys = new Keys[1];
 
         public bool IsInvulnerable { get; set; } = false;
         private TimeSpan? invulnerableStartTime;
 
         public void Update(GameTime gameTime)
         {
+            ApplyVelocityDecay(gameTime);
             if (IsInvulnerable)
             {
                 currentSprite.Color = Color.LightBlue;
@@ -106,12 +101,10 @@ namespace Byte.Player
 
                 }
             }
-            ApplyVelocityDecay(gameTime);
             if (ByteGame.soundManager.LowhealthSound.State == SoundState.Playing && Health > 1)
                 ByteGame.soundManager.StopLowHealthSound();
 
-            // Check which keys are pressed - if cthey affect idle state update if not set to idle
-            keys = kbControls.currentState.GetPressedKeys();
+
             if (Velocity == Vector2.Zero && !IsAttacking)
             {
                 GetNewState(new PlayerIdleState());
@@ -221,25 +214,6 @@ namespace Byte.Player
             if (this.state.GetType() != state.GetType())
                 this.state = state; // if the state passed is the same as current state dont do anything
         }
-
-        // check if a key that is pressed has a different state attached to it
-        public bool shouldBeIdle(Keys[] keys)
-        {
-            bool state =
-            Array.Exists(keys, key => key == Keys.W) ||
-            Array.Exists(keys, key => key == Keys.A) ||
-            Array.Exists(keys, key => key == Keys.S) ||
-            Array.Exists(keys, key => key == Keys.D) ||
-            Array.Exists(keys, key => key == Keys.Up) ||
-            Array.Exists(keys, key => key == Keys.Down) ||
-            Array.Exists(keys, key => key == Keys.Left) ||
-            Array.Exists(keys, key => key == Keys.Right) ||
-            Array.Exists(keys, key => key == Keys.Z) ||
-            Array.Exists(keys, key => key == Keys.N);
-
-            return !state;
-        }
-
         public void ApplyVelocityDecay(GameTime gameTime)
         {
             float deltaTime =
