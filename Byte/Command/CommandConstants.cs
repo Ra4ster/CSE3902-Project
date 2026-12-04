@@ -8,6 +8,7 @@ using Byte.Spells;
 using Byte.States;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using KeyState = Byte.Controller.KeyState;
 
 namespace Byte.Command;
 
@@ -39,7 +40,9 @@ public static class CommandConstants
         SpellBook spellBook)
     {
         inputControllers.Clear();
-        Dictionary<Keys, ICommand> keys = inputControllers.KeyBindings;
+        KeyboardController keyboard = inputControllers.Keyboard;
+        void Bind(Keys key, ICommand command) => keyboard.On(new KeyEvent(key, KeyState.PRESSED), command);
+
         ProjectileFactory projectileFactory = new(
             GameAssets.Instance.LinkSheet,
             GameAssets.Instance.BossSheet);
@@ -76,30 +79,30 @@ public static class CommandConstants
             projectileFactory);
         ICommand castRedSpell = new CastRedSpellCommand(link, spellBook, projectileFactory);
 
-        keys.Add(Keys.D0, quit);
-        keys.Add(Keys.Q, quit);
-        keys.Add(Keys.W, moveUp);
-        keys.Add(Keys.S, moveDown);
-        keys.Add(Keys.A, moveLeft);
-        keys.Add(Keys.D, moveRight);
-        keys.Add(Keys.Up, moveUp);
-        keys.Add(Keys.Down, moveDown);
-        keys.Add(Keys.Left, moveLeft);
-        keys.Add(Keys.Right, moveRight);
-        keys.Add(Keys.Z, attack);
-        keys.Add(Keys.N, attack);
-        keys.Add(Keys.R, reset);
-        keys.Add(Keys.E, takeDamage);
-        keys.Add(Keys.Enter, interactWithDoor);
-        keys.Add(Keys.OemCloseBrackets, nextRoom);
-        keys.Add(Keys.OemOpenBrackets, previousRoom);
-        keys.Add(Keys.H, toggleBoundingBoxes);
-        keys.Add(Keys.M, pauseMusic);
-        keys.Add(Keys.I, openInventory);
-        keys.Add(Keys.P, pause);
-        keys.Add(Keys.T, triggerWin);
-        keys.Add(Keys.B, useEquippedItem);
-        keys.Add(Keys.D1, castRedSpell);
+        Bind(Keys.D0, quit);
+        Bind(Keys.Q, quit);
+        Bind(Keys.W, moveUp);
+        Bind(Keys.S, moveDown);
+        Bind(Keys.A, moveLeft);
+        Bind(Keys.D, moveRight);
+        Bind(Keys.Up, moveUp);
+        Bind(Keys.Down, moveDown);
+        Bind(Keys.Left, moveLeft);
+        Bind(Keys.Right, moveRight);
+        Bind(Keys.Z, attack);
+        Bind(Keys.N, attack);
+        Bind(Keys.R, reset);
+        Bind(Keys.E, takeDamage);
+        Bind(Keys.Enter, interactWithDoor);
+        Bind(Keys.OemCloseBrackets, nextRoom);
+        Bind(Keys.OemOpenBrackets, previousRoom);
+        Bind(Keys.H, toggleBoundingBoxes);
+        Bind(Keys.M, pauseMusic);
+        Bind(Keys.I, openInventory);
+        Bind(Keys.P, pause);
+        Bind(Keys.T, triggerWin);
+        Bind(Keys.B, useEquippedItem);
+        Bind(Keys.D1, castRedSpell);
 
         inputControllers.LeftClickBindings.Add(GameConstants.WINDOW_SIZE, previousRoom);
         inputControllers.RightClickBindings.Add(GameConstants.WINDOW_SIZE, nextRoom);

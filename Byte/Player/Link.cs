@@ -91,7 +91,7 @@ namespace Byte.Player
                 ByteGame.soundManager.StopLowHealthSound();
 
             // Check which keys are pressed - if they affect idle state update if not set to idle
-            keys = kbControls.currentState.GetPressedKeys();
+            keys = kbControls.PressedKeys();
             if (shouldBeIdle(keys) && !IsAttacking)
             {
                 GetNewState(new PlayerIdleState());

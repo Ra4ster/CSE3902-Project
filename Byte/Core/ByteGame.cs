@@ -42,7 +42,7 @@ public abstract class ByteGame : Game
     public GameStateMachine StateMachine { get; } = new();
     private ScreenOverlay overlay = null!;
 
-    private readonly InputControllers inputControllers;
+    private readonly InputControllers inputControllers = new();
     private SpellBook spellBook = null!;
     private SpellCodeController spellCodeController = null!;
 
@@ -60,8 +60,6 @@ public abstract class ByteGame : Game
 
     protected ByteGame()
     {
-        inputControllers = new InputControllers(CommandConstants.PressOnlyKeys);
-
         graphicsDeviceManager = new GraphicsDeviceManager(this);
         Content.RootDirectory = "Content";
         IsMouseVisible = true;

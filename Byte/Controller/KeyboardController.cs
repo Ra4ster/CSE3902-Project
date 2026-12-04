@@ -1,5 +1,6 @@
-using Microsoft.Xna.Framework.Input;
+using System.Collections.ObjectModel;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 
 namespace Byte.Controller;
 
@@ -8,46 +9,82 @@ namespace Byte.Controller;
 /// </summary>
 public class KeyboardController : IController
 {
-    private readonly Dictionary<Keys, ICommand> keyboardCommands;
-    private readonly HashSet<Keys> pressOnlyCommands = new HashSet<Keys>();
+    private readonly Queue<KeyEvent> _events = new();
+    private readonly Dictionary<KeyEvent, Collection<ICommand>> _bindings = new();
+    private readonly List<Sequence> _sequences = new();
+    private readonly List<(KeyEvent e, double time)> _history = new();
 
-    public KeyboardState currentState;
+    public const double SEQUENCE_TIMEOUT = 1.5;
 
-    private KeyboardState previousState;
+    public KeyboardState _currentState;
+    public Keys[] PressedKeys() => _currentState.GetPressedKeys();
+    private KeyboardState _previousState;
 
-    public KeyboardController(Dictionary<Keys, ICommand> keyboardCommands)
+    public KeyboardController()
     {
-        this.keyboardCommands = keyboardCommands;
-        currentState = Keyboard.GetState();
+        _currentState = Keyboard.GetState();
     }
 
-    public KeyboardController(Dictionary<Keys, ICommand> keyboardCommands, Keys[] pressOnlyKeys) : this(keyboardCommands)
+    public KeyboardController(Dictionary<KeyEvent, Collection<ICommand>> bindings)
     {
-        foreach (Keys k in pressOnlyKeys)
-            _ = pressOnlyCommands.Add(k);
+        this._bindings = bindings;
+        _currentState = Keyboard.GetState();
+    }
+
+    public void On(KeyEvent e, ICommand command)
+    {
+        if (!_bindings.TryGetValue(e, out var list))
+            _bindings[e] = list = new Collection<ICommand>();
+
+        list!.Add(command);
+    }
+
+    public void OnSequence(KeyEvent[] pattern, ICommand command)
+    {
+        _sequences.Add(new Sequence { pattern = pattern, callback = command });
     }
 
     public void Update(GameTime gameTime)
     {
-        previousState = currentState;
-        currentState = Keyboard.GetState();
+        _previousState = _currentState;
+        _currentState = Keyboard.GetState();
+        FillQueue();
 
-        foreach (KeyValuePair<Keys, ICommand> pair in keyboardCommands)
+        double now = gameTime.TotalGameTime.TotalSeconds;
+        while (_events.TryDequeue(out KeyEvent? e))
         {
-            if (currentState.IsKeyDown(pair.Key))
+            if (_bindings.TryGetValue(e!, out var commands))
             {
-                if (!pressOnlyCommands.Contains(pair.Key))
-                    pair.Value.Execute(gameTime);
-                else if (!previousState.IsKeyDown(pair.Key))
-                    pair.Value.Execute(gameTime);
+                foreach (var command in commands.ToList())
+                    command.Execute(gameTime);
+
+                if (e.State != KeyState.PRESSED) continue;
+                _history.Add((e!, gameTime.TotalGameTime.TotalSeconds));
+                _ = _history.RemoveAll(x => gameTime.TotalGameTime.TotalSeconds - x.time > SEQUENCE_TIMEOUT);
+
+                foreach (var sequence in _sequences)
+                {
+                    int n = sequence.pattern.Length;
+                    if (_history.Count >= n &&
+                        _history.Skip(_history.Count - n).Select(x => x.e).SequenceEqual(sequence.pattern))
+                    {
+                        sequence.callback.Execute(gameTime);
+                        _history.Clear();
+                        break;
+                    }
+                }
             }
         }
     }
 
-    public void AddKey(Keys key, ICommand handler) => keyboardCommands.Add(key, handler);
-
-    public void SetPressOnly(Keys key)
+    private void FillQueue()
     {
-        _ = pressOnlyCommands.Add(key);
+        foreach (var key in _currentState.GetPressedKeys())
+            if (_previousState.IsKeyUp(key))
+                _events.Enqueue(new KeyEvent(key, KeyState.PRESSED));
+
+        foreach (var key in _previousState.GetPressedKeys())
+            if (_currentState.IsKeyUp(key))
+                _events.Enqueue(new KeyEvent(key, KeyState.RELEASED));
     }
 }
