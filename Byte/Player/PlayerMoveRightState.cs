@@ -31,6 +31,7 @@ namespace Byte.Player
                     .1f,
                     6.0f);
             }
+
             if (link.currentSprite is MovingAnimatedSprite)
             {
                 // if walking update position
@@ -44,6 +45,10 @@ namespace Byte.Player
         }
         public void Draw(Link link)
         {
+            if (link.IsInvulnerable)
+            {
+                link.currentSprite.Color = Color.LightBlue;
+            }
             link.currentSprite.Draw(link.spriteBatch!);
         }
     }
