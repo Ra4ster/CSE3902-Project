@@ -2,28 +2,27 @@
 using Byte.Item;
 using Byte.Player;
 using Byte.Projectile;
+using Byte.Rooms;
 using Byte.Spells;
+using Byte.States;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Byte.Command;
 
-internal class CastGreenSpellCommand
+internal class CastGreenSpellCommand : ICommand
 {
-
+    private readonly ByteGame game;
     private readonly Link link;
     private readonly SpellBook spellBook;
     private readonly ItemFactory itemFactory;
 
-    private bool isPlaced; 
     private TimeSpan? lastCast;
+    private IItem? greenSpell;
+    private Room? anchorRoom;
 
-    IItem greenSpell;
-
-
-    public CastGreenSpellCommand(Link link, SpellBook spellBook, ItemFactory itemFactory){
+    public CastGreenSpellCommand(ByteGame game, Link link, SpellBook spellBook, ItemFactory itemFactory)
+    {
+        this.game = game;
         this.link = link;
         this.spellBook = spellBook;
         this.itemFactory = itemFactory;
@@ -31,30 +30,45 @@ internal class CastGreenSpellCommand
 
     public void Execute(GameTime gameTime)
     {
-        if (!isPlaced)
+        if (!spellBook.IsUnlocked(SpellType.Green))
+            return;
+
+        if (lastCast.HasValue && gameTime.TotalGameTime - lastCast.Value < SpellConstants.GREEN_COOLDOWN)
+            return;
+
+        lastCast = gameTime.TotalGameTime;
+
+        if (greenSpell is null || anchorRoom is null)
         {
-
-            if (!spellBook.IsUnlocked(SpellType.Green))
+            if (game.Rooms.CurrentRoom is not Room currentRoom)
                 return;
 
-            if (lastCast.HasValue && gameTime.TotalGameTime - lastCast.Value < SpellConstants.GREEN_COOLDOWN)
-                return;
-
-            lastCast = gameTime.TotalGameTime;
             ByteGame.soundManager.PlaySound("MagicalRod");
+            IItem marker = itemFactory.CreateGreenSpell(link.Position);
+            currentRoom.AddItem(marker);
 
-            greenSpell = itemFactory.CreateGreenSpell(link.Position);
-
-            isPlaced = true;
-
+            greenSpell = marker;
+            anchorRoom = currentRoom;
+            return;
         }
-        else if (isPlaced)
+
+        Vector2 destination = greenSpell.Position;
+        Room targetRoom = anchorRoom;
+
+        greenSpell.Collect();
+        greenSpell = null;
+        anchorRoom = null;
+        GameEvents.RaiseGreenSpellUsed();
+
+        if (targetRoom == game.Rooms.CurrentRoom)
         {
-            link.Position = greenSpell.Position;
-            greenSpell.Collect();
+            link.CorrectPosition(destination);
+            link.Velocity = Vector2.Zero;
+            ProjectileManager.Instance.Clear();
         }
-
+        else
+        {
+            game.StateMachine.ChangeState(new RoomTransitionState(game, targetRoom, destination));
+        }
     }
 }
-
-

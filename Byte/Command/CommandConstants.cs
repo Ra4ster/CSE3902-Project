@@ -1,4 +1,5 @@
 using Byte.Controller;
+using Byte.Factory;
 using Byte.InventoryAndHud;
 using Byte.Player;
 using Byte.Projectile;
@@ -43,6 +44,7 @@ public static class CommandConstants
         ProjectileFactory projectileFactory = new(
             GameAssets.Instance.LinkSheet,
             GameAssets.Instance.BossSheet);
+        ItemFactory itemFactory = new ItemFactory();
 
         ICommand openInventory = new ChangeStateCommand(
             game.StateMachine,
@@ -75,7 +77,7 @@ public static class CommandConstants
             selectionController,
             projectileFactory);
         ICommand castRedSpell = new CastRedSpellCommand(link, spellBook, projectileFactory);
-
+        ICommand castGreenSpell = new CastGreenSpellCommand(game, link, spellBook, itemFactory);
         keys.Add(Keys.D0, quit);
         keys.Add(Keys.Q, quit);
         keys.Add(Keys.W, moveUp);
@@ -100,6 +102,8 @@ public static class CommandConstants
         keys.Add(Keys.T, triggerWin);
         keys.Add(Keys.B, useEquippedItem);
         keys.Add(Keys.D1, castRedSpell);
+
+        keys.Add(Keys.D3, castGreenSpell);
 
         inputControllers.LeftClickBindings.Add(GameConstants.WINDOW_SIZE, previousRoom);
         inputControllers.RightClickBindings.Add(GameConstants.WINDOW_SIZE, nextRoom);
