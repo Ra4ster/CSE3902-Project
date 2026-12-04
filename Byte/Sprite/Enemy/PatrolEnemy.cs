@@ -47,7 +47,7 @@ namespace Byte.Sprite.Enemy
             if (Math.Abs(dx) + Math.Abs(dy) <= threshold)
             {
                 position = target;
-                currentWaypoint = (currentWaypoint + 1) % patrolPath.Length;
+                currentWaypoint = NextWaypoint();
 
                 target = ClampToWindow(patrolPath[currentWaypoint]);
                 dx = target.X - position.X;

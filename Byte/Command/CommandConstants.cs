@@ -14,20 +14,6 @@ namespace Byte.Command;
 
 public static class CommandConstants
 {
-    internal static readonly Keys[] PressOnlyKeys =
-    [
-        Keys.E,
-        Keys.Enter,
-        Keys.R,
-        Keys.H,
-        Keys.OemOpenBrackets,
-        Keys.OemCloseBrackets,
-        Keys.I,
-        Keys.P,
-        Keys.T,
-        Keys.D1
-    ];
-
     public static void Configure(
         InputControllers inputControllers,
         ByteGame game,
@@ -41,7 +27,7 @@ public static class CommandConstants
     {
         inputControllers.Clear();
         KeyboardController keyboard = inputControllers.Keyboard;
-        void Bind(Keys key, ICommand command) => keyboard.On(new KeyEvent(key, KeyState.PRESSED), command);
+        void Bind(Keys key, ICommand command, KeyState state = KeyState.PRESSED) => keyboard.On(new KeyEvent(key, KeyState.PRESSED), command);
 
         ProjectileFactory projectileFactory = new(
             GameAssets.Instance.LinkSheet,
@@ -81,14 +67,14 @@ public static class CommandConstants
 
         Bind(Keys.D0, quit);
         Bind(Keys.Q, quit);
-        Bind(Keys.W, moveUp);
-        Bind(Keys.S, moveDown);
-        Bind(Keys.A, moveLeft);
-        Bind(Keys.D, moveRight);
-        Bind(Keys.Up, moveUp);
-        Bind(Keys.Down, moveDown);
-        Bind(Keys.Left, moveLeft);
-        Bind(Keys.Right, moveRight);
+        Bind(Keys.W, moveUp, KeyState.HELD);
+        Bind(Keys.S, moveDown, KeyState.HELD);
+        Bind(Keys.A, moveLeft, KeyState.HELD);
+        Bind(Keys.D, moveRight, KeyState.HELD);
+        Bind(Keys.Up, moveUp, KeyState.HELD);
+        Bind(Keys.Down, moveDown, KeyState.HELD);
+        Bind(Keys.Left, moveLeft, KeyState.HELD);
+        Bind(Keys.Right, moveRight, KeyState.HELD);
         Bind(Keys.Z, attack);
         Bind(Keys.N, attack);
         Bind(Keys.R, reset);

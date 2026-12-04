@@ -37,8 +37,7 @@ namespace Byte.Sprite.Enemy
         protected override void Move(GameTime gameTime)
         {
             float speed = GetPatrolSpeed(gameTime);
-
-            Vector2 direction = targetPosition - position;
+            Vector2 direction = ClampToWindow(targetPosition )- position;
 
             const float maxLenSquared = 25f;
             if (direction.LengthSquared() < maxLenSquared)

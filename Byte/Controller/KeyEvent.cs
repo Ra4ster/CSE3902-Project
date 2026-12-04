@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework.Input;
 
 namespace Byte.Controller
 {
-    public enum KeyState { PRESSED, RELEASED }
+    public enum KeyState { PRESSED, RELEASED, HELD }
 
     public class Sequence
     {

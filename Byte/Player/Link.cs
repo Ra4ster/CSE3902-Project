@@ -16,35 +16,27 @@ namespace Byte.Player
         {
             Type = CollidableTypes.Player
         };
-        public const int SpriteScale = 6;
-        const int startPosX = 8;
-        const int startPosY = 13;
-        const int squareSize = 16;
 
         public Rectangle BoundingBox => new Rectangle(
-            (int)Position.X - startPosX * SpriteScale, (int)Position.Y - startPosY * SpriteScale,
-            squareSize * SpriteScale, squareSize * SpriteScale);
+            (int)Position.X - LinkConstants.ORIGIN_X * LinkConstants.SPRITE_SCALE, (int)Position.Y - LinkConstants.ORIGIN_Y * LinkConstants.SPRITE_SCALE,
+            LinkConstants.FRAME_SIZE * LinkConstants.SPRITE_SCALE, LinkConstants.FRAME_SIZE * LinkConstants.SPRITE_SCALE);
         public SwordHitbox Sword { get; } = new SwordHitbox();
         public bool isDamaged = false; // Checks if link has taken damage
         private float damageTimer = 0f;
         private const float DamageDuration = 1f;
-        private const float HALF_HEART = 0.5f;
-        private const int HURTBOX_INSET = 24;
-        private const float KNOCKBACK_SPEED = 900f;
-        private const float KNOCKBACK_SECONDS = 0.15f;
         public Rectangle HurtBox
         {
             get
             {
                 Rectangle box = BoundingBox;
-                box.Inflate(-HURTBOX_INSET, -HURTBOX_INSET);
+                box.Inflate(-LinkConstants.HURTBOX_INSET, -LinkConstants.HURTBOX_INSET);
                 return box;
             }
         }
         private Vector2 knockbackVelocity;
         private float knockbackTimer;
-
         public int HitsTaken { get; private set; }
+        public void Heal(float amount) => Health = Math.Min(Health + amount, MaximumHealth);
         public bool isGameStart = true; // Checks if game was just started
 
         // use to see if movement/other needs to be stopped - cant move when attacking
@@ -91,12 +83,6 @@ namespace Byte.Player
         // controllers for input
         private MouseController mouseControls { get; set; } = (MouseController)mouseControl;
         private KeyboardController kbControls { get; set; } = (KeyboardController)kbControl;
-
-        // How quickly Link slows down (higher = more friction)
-        public float Deceleration { get; set; } = 2000f;
-
-        // Minimum velocity before Link fully stops
-        private const float StopThreshold = 5f;
 
         // The list of keys pressed
         private Keys[] keys = new Keys[1];
@@ -156,8 +142,8 @@ namespace Byte.Player
             }
         }
 
-        public void TakeDamage() => TakeDamage(null, HALF_HEART);
-        public void TakeDamage(Vector2? sourceCenter, float amount = HALF_HEART)
+        public void TakeDamage() => TakeDamage(null, LinkConstants.HALF_HEART);
+        public void TakeDamage(Vector2? sourceCenter, float amount = LinkConstants.HALF_HEART)
         {
             if (isDamaged)
                 return;
@@ -176,8 +162,8 @@ namespace Byte.Player
                 Vector2 away = BoundingBox.Center.ToVector2() - source;
                 knockbackVelocity = away == Vector2.Zero
                     ? Vector2.Zero
-                    : Vector2.Normalize(away) * KNOCKBACK_SPEED;
-                knockbackTimer = KNOCKBACK_SECONDS;
+                    : Vector2.Normalize(away) * LinkConstants.KNOCKBACK_SPEED;
+                knockbackTimer = LinkConstants.KNOCKBACK_SECONDS;
             }
 
             if (currentSprite != null)
@@ -191,11 +177,7 @@ namespace Byte.Player
                 sprite.SetPos(position);
             else if (currentSprite is StaticSprite staticSprite)
                 staticSprite.SetPos(position);
-
-
-
         }
-
 
         // update player position
         public void Move(Vector2 direction)
@@ -260,12 +242,12 @@ namespace Byte.Player
 
             // Reduce velocity toward zero
             Velocity = new Vector2(
-                MoveTowardsZero(Velocity.X, Deceleration * deltaTime),
-                MoveTowardsZero(Velocity.Y, Deceleration * deltaTime)
+                MoveTowardsZero(Velocity.X, LinkConstants.DECELERATION * deltaTime),
+                MoveTowardsZero(Velocity.Y, LinkConstants.DECELERATION * deltaTime)
             );
 
             // Stop tiny residual movement
-            if (Velocity.Length() < StopThreshold)
+            if (Velocity.Length() < LinkConstants.STOP_THRESHOLD)
                 Velocity = Vector2.Zero;
         }
 

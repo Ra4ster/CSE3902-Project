@@ -18,6 +18,8 @@ namespace Byte.Sprite.Enemy
             new(GameConstants.WINDOW_SIZE.Left, GameConstants.WINDOW_SIZE.Bottom / 2f)
             ];
             public static readonly float SPEED = 200f;
+            public static readonly int HEALTH = 6;
+
             public static readonly float WAIT_DURATION = 1f;
             public static readonly float FRAME_DURATION = 0.5f;
             public static readonly float FIRE_INTERVAL = 3f;

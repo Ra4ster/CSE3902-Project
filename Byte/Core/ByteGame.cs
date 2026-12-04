@@ -150,7 +150,7 @@ public abstract class ByteGame : Game
     }
 
     // Link's position is his origin, not the top-left of his hitbox.
-    internal static Vector2 LinkPositionAt(Vector2 tileTopLeft) => tileTopLeft + Link.LinkOrigin * Link.SpriteScale;
+    internal static Vector2 LinkPositionAt(Vector2 tileTopLeft) => tileTopLeft + Link.LinkOrigin * LinkConstants.SPRITE_SCALE;
 
     internal void PlaceLink(Vector2 tileTopLeft)
     {

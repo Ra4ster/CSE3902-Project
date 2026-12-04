@@ -79,12 +79,17 @@ public class KeyboardController : IController
 
     private void FillQueue()
     {
-        foreach (var key in _currentState.GetPressedKeys())
+        foreach (Keys key in _currentState.GetPressedKeys())
+        {
             if (_previousState.IsKeyUp(key))
                 _events.Enqueue(new KeyEvent(key, KeyState.PRESSED));
-
-        foreach (var key in _previousState.GetPressedKeys())
+            _events.Enqueue(new KeyEvent(key, KeyState.HELD));
+        }
+        foreach (Keys key in _previousState.GetPressedKeys())
+        {
             if (_currentState.IsKeyUp(key))
                 _events.Enqueue(new KeyEvent(key, KeyState.RELEASED));
+            _events.Enqueue(new KeyEvent(key, KeyState.HELD));
+        }
     }
 }

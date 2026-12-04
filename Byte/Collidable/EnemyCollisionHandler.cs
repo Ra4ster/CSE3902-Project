@@ -14,7 +14,7 @@ namespace Byte.Collidable
             dispatcher.Register(CollidableTypes.Enemy, CollidableTypes.Enemy, ResolveEnemy);
         }
 
-        private static void ResolveBlock(ICollidable first, ICollidable second, CollisionSide side)
+        private static void ResolveEnemy(ICollidable first, ICollidable second, CollisionSide side)
         {
             const float correctionFactor = 0.5f;
             if (first is not AbstractEnemy a || second is not AbstractEnemy b)
@@ -58,9 +58,8 @@ namespace Byte.Collidable
             target.OnBlocked(correction);
         }
 
-        private static void ResolveEnemy(ICollidable enemy, ICollidable enemyTwo, CollisionSide side)
+        private static void ResolveBlock(ICollidable enemy, ICollidable enemyTwo, CollisionSide side)
         {
-
             if (enemy is not AbstractEnemy target)
                 return;
 
