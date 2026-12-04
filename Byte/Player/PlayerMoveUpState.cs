@@ -19,7 +19,6 @@ namespace Byte.Player
         }
         public IPlayerState Update(Link link, GameTime gametime)
         {
-            link.Velocity = new Vector2(0, -link.MovementSpeed);
             // Check if already walking if not start
             if (!hasSprite || link.currentSprite is not MovingAnimatedSprite)
             {

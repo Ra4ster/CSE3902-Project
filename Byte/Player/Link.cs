@@ -87,15 +87,15 @@ namespace Byte.Player
 
         public void Update(GameTime gameTime)
         {
+            ApplyVelocityDecay(gameTime);
             if (ByteGame.soundManager.LowhealthSound.State == SoundState.Playing && Health > 1)
                 ByteGame.soundManager.StopLowHealthSound();
 
             // Check which keys are pressed - if they affect idle state update if not set to idle
             keys = kbControls.currentState.GetPressedKeys();
-            if (shouldBeIdle(keys) && !IsAttacking)
+            if (Velocity == Vector2.Zero && !IsAttacking)
             {
                 GetNewState(new PlayerIdleState());
-                ApplyVelocityDecay(gameTime);
             }
 
             if (IsAttacking)
