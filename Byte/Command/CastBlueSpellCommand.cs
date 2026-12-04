@@ -5,7 +5,7 @@ using Microsoft.Xna.Framework;
 
 namespace Byte.Command;
 
-// shoots a ring of fireballs out from link, starting straight up and going clockwise
+// Makes player invulnerable and changes color to light blue for a set amount of time
 public class CastBlueSpellCommand : ICommand
 {
     private readonly Link link;
@@ -17,7 +17,6 @@ public class CastBlueSpellCommand : ICommand
     {
         this.link = link;
         this.spellBook = spellBook;
-        
     }
 
     public void Execute(GameTime gameTime)
