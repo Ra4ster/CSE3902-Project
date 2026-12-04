@@ -14,8 +14,10 @@ internal sealed class GameAssets
     public Texture2D BlockSheet { get; }
     public Texture2D ItemSheet { get; }
 
+    public Texture2D SpellSheet { get; }
+
     public Texture2D InventorySheet { get; }
-    private GameAssets(Texture2D enemySheet, Texture2D bossSheet, Texture2D linkSheet, Texture2D blockSheet, Texture2D itemSheet, Texture2D inventorySheet)
+    private GameAssets(Texture2D enemySheet, Texture2D bossSheet, Texture2D linkSheet, Texture2D blockSheet, Texture2D itemSheet, Texture2D inventorySheet, Texture2D spellSheet)
     {
         EnemySheet = enemySheet;
         BossSheet = bossSheet;
@@ -23,7 +25,7 @@ internal sealed class GameAssets
         BlockSheet = blockSheet;
         ItemSheet = itemSheet;
         InventorySheet = inventorySheet;
-
+        SpellSheet = spellSheet;
     }
 
     public static void Load(ContentManager content)
@@ -34,7 +36,8 @@ internal sealed class GameAssets
             content.Load<Texture2D>("AssetSheets/linkSheet2"),
             content.Load<Texture2D>("AssetSheets/blockSheet"),
             content.Load<Texture2D>("AssetSheets/items"),
-            content.Load<Texture2D>("AssetSheets/InventoryAndHUD")
+            content.Load<Texture2D>("AssetSheets/InventoryAndHUD"),
+            content.Load<Texture2D>("AssetSheets/Spell_Sprites")
         );
 
     }
