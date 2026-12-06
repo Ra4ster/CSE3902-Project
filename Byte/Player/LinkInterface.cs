@@ -1,5 +1,4 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Byte.Sprite;
 
 namespace Byte.Player
@@ -20,9 +19,6 @@ namespace Byte.Player
 
         // current sprite link has
         public ISprite currentSprite { get; set; }
-
-        // sprite batch to draw
-        public SpriteBatch spriteBatch { get; set; }
 
         // update link state
         public void Update(GameTime gameTime);

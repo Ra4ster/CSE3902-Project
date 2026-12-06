@@ -4,7 +4,6 @@ using Byte.Player;
 using Byte.Projectile;
 using Byte.Rooms;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 namespace Byte.States;
@@ -63,21 +62,21 @@ public sealed class WinState : IGameState
         }
     }
 
-    public void Draw(SpriteBatch spriteBatch)
+    public void Draw()
     {
         switch (phase)
         {
             case Phase.Flashing:
                 DrawScene();
                 if (IsFlashFrame())
-                    FillRoom(spriteBatch, new Color(GameStateConstants.WinFlashColor, GameStateConstants.WinFlashAlpha));
+                    FillRoom(new Color(GameStateConstants.WinFlashColor, GameStateConstants.WinFlashAlpha));
                 break;
             case Phase.Curtains:
                 DrawScene();
-                DrawCurtains(spriteBatch, Math.Min(elapsed / GameStateConstants.WinCurtainDuration, GameStateConstants.FullProgress));
+                DrawCurtains(Math.Min(elapsed / GameStateConstants.WinCurtainDuration, GameStateConstants.FullProgress));
                 break;
             case Phase.Complete:
-                DrawCompleteScreen(spriteBatch);
+                DrawCompleteScreen();
                 break;
         }
         game.Renderer.DrawHud(game.InventoryGraphics, game.Rooms.CurrentRoom.Name, 0f);
@@ -99,36 +98,30 @@ public sealed class WinState : IGameState
 
     private bool IsFlashFrame() => (int)(elapsed / GameStateConstants.WinFlashInterval) % FlashFramesPerCycle == 0;
 
-    private void FillRoom(SpriteBatch spriteBatch, Color color)
+    private void FillRoom(Color color)
     {
-        game.Renderer.BeginScreen();
-        game.Overlay.Fill(spriteBatch, RoomLayout.RoomViewport(game.Rooms.CurrentRoom), color);
-        game.Renderer.EndBatch();
+        game.Renderer.Fill(RoomLayout.RoomViewport(game.Rooms.CurrentRoom), color);
     }
 
-    private void DrawCurtains(SpriteBatch spriteBatch, float progress)
+    private void DrawCurtains(float progress)
     {
         Rectangle room = RoomLayout.RoomViewport(game.Rooms.CurrentRoom);
         int panelWidth = (int)Math.Ceiling(room.Width * CurtainHalf * progress);
 
-        game.Renderer.BeginScreen();
-        game.Overlay.Fill(spriteBatch, new Rectangle(room.Left, room.Top, panelWidth, room.Height), Color.Black);
-        game.Overlay.Fill(spriteBatch, new Rectangle(room.Right - panelWidth, room.Top, panelWidth, room.Height), Color.Black);
-        game.Renderer.EndBatch();
+        game.Renderer.Fill(new Rectangle(room.Left, room.Top, panelWidth, room.Height), Color.Black);
+        game.Renderer.Fill(new Rectangle(room.Right - panelWidth, room.Top, panelWidth, room.Height), Color.Black);
     }
 
-    private void DrawCompleteScreen(SpriteBatch spriteBatch)
+    private void DrawCompleteScreen()
     {
-        game.Renderer.BeginScreen();
-        game.Overlay.FillScreen(spriteBatch, Color.Black);
-        _ = game.Overlay.DrawCenteredText(spriteBatch, GameStateConstants.WinTitleText, GameStateConstants.CenterY,
+        game.Renderer.FillScreen(Color.Black);
+        _ = game.Renderer.DrawCenteredText(GameStateConstants.WinTitleText, GameStateConstants.CenterY,
             GameStateConstants.WinTitleColor, GameStateConstants.TitleTextScale);
-        _ = game.Overlay.DrawCenteredText(spriteBatch, GameStateConstants.WinSubtitleText,
+        _ = game.Renderer.DrawCenteredText(GameStateConstants.WinSubtitleText,
             GameStateConstants.CenterY + GameStateConstants.LineSpacing, Color.White, GameStateConstants.TextScale);
-        _ = game.Overlay.DrawCenteredText(spriteBatch, GameStateConstants.WinHintText1,
+        _ = game.Renderer.DrawCenteredText(GameStateConstants.WinHintText1,
             GameStateConstants.CenterY + GameStateConstants.LineSpacing * HintLine, Color.White, GameStateConstants.TextScale);
-        _ = game.Overlay.DrawCenteredText(spriteBatch, GameStateConstants.WinHintText2,
+        _ = game.Renderer.DrawCenteredText(GameStateConstants.WinHintText2,
             GameStateConstants.CenterY + GameStateConstants.LineSpacing * (HintLine + 1), Color.White, GameStateConstants.TextScale);
-        game.Renderer.EndBatch();
     }
 }

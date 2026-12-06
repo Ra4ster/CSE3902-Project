@@ -2,7 +2,6 @@ using Byte.Projectile;
 using Byte.Command;
 using Byte.Controller;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 namespace Byte.States;
@@ -25,7 +24,7 @@ public sealed class PausedState : IGameState
 
     public void Update(GameTime gameTime) => controls.Update(gameTime);
 
-    public void Draw(SpriteBatch spriteBatch)
+    public void Draw()
     {
         game.Renderer.DrawScene(
             game.Rooms.CurrentRoom,
@@ -36,12 +35,10 @@ public sealed class PausedState : IGameState
             Vector2.Zero);
         game.Renderer.DrawHud(game.InventoryGraphics, game.Rooms.CurrentRoom.Name, 0f);
 
-        game.Renderer.BeginScreen();
-        game.Overlay.FillScreen(spriteBatch, GameStateConstants.PauseDimColor);
-        _ = game.Overlay.DrawCenteredText(spriteBatch, GameStateConstants.PausedText,
+        game.Renderer.FillScreen(GameStateConstants.PauseDimColor);
+        _ = game.Renderer.DrawCenteredText(GameStateConstants.PausedText,
             GameStateConstants.CenterY, Color.White, GameStateConstants.TitleTextScale);
-        _ = game.Overlay.DrawCenteredText(spriteBatch, GameStateConstants.PausedHintText,
+        _ = game.Renderer.DrawCenteredText(GameStateConstants.PausedHintText,
             GameStateConstants.CenterY + GameStateConstants.LineSpacing, Color.White, GameStateConstants.TextScale);
-        game.Renderer.EndBatch();
     }
 }

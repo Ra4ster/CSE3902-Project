@@ -2,7 +2,6 @@ using Byte.Core.Rooms;
 using Byte.Projectile;
 using Byte.Rooms;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 
 namespace Byte.States;
 
@@ -87,12 +86,12 @@ public sealed class RoomTransitionState : IGameState
         game.StateMachine.ChangeState(new GameplayState(game));
     }
 
-    public void Draw(SpriteBatch spriteBatch)
+    public void Draw()
     {
         if (IsScroll)
             DrawScroll();
         else
-            DrawFade(spriteBatch);
+            DrawFade();
         game.Renderer.DrawHud(game.InventoryGraphics, game.Rooms.CurrentRoom.Name, 0f);
     }
 
@@ -110,7 +109,7 @@ public sealed class RoomTransitionState : IGameState
         DrawLinkAt(linkAt, camera);
     }
 
-    private void DrawFade(SpriteBatch spriteBatch)
+    private void DrawFade()
     {
         float t = Progress;
         bool showingOldRoom = t < GameStateConstants.HalfProgress;
@@ -123,9 +122,7 @@ public sealed class RoomTransitionState : IGameState
         float darkness = showingOldRoom
             ? t / GameStateConstants.HalfProgress
             : (GameStateConstants.FullProgress - t) / GameStateConstants.HalfProgress;
-        game.Renderer.BeginScreen();
-        game.Overlay.FillScreen(spriteBatch, new Color(Color.Black, darkness));
-        game.Renderer.EndBatch();
+        game.Renderer.FillScreen(new Color(Color.Black, darkness));
     }
 
     private void DrawRoom(IRoom room, Vector2 shift, Rectangle camera)

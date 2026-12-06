@@ -40,7 +40,6 @@ public abstract class ByteGame : Game
     private SpriteFont statusFont = null!;
 
     public GameStateMachine StateMachine { get; } = new();
-    private ScreenOverlay overlay = null!;
 
     private readonly InputControllers inputControllers = new();
     private SpellBook spellBook = null!;
@@ -120,8 +119,7 @@ public abstract class ByteGame : Game
         _ = new AnimationEvents();
         statusFont = Content.Load<SpriteFont>("NES");
         SpritePainter = new SpriteBatch(GraphicsDevice);
-        drawSystem = new DrawSystem(GraphicsDevice, SpritePainter);
-        overlay = new ScreenOverlay(GraphicsDevice, statusFont);
+        drawSystem = new DrawSystem(GraphicsDevice, SpritePainter, statusFont);
         BuildLevel();
         StateMachine.Start(new GameplayState(this));
 
@@ -193,7 +191,7 @@ public abstract class ByteGame : Game
         link = new Link(linkPos, new StaticSprite(
             GameAssets.Instance.LinkSheet, linkPos,
             Color.White, new Rectangle(1, 11, 16, 16), 6.0f),
-            SpritePainter!, GameAssets.Instance.LinkSheet);
+            GameAssets.Instance.LinkSheet);
 
         link.sourceRects = new Collection<Rectangle>(
             Enumerable.Repeat(Rectangle.Empty, LINK_SOURCE_RECT_COUNT).ToList());
@@ -266,13 +264,12 @@ public abstract class ByteGame : Game
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.Clear(GameConstants.BG_COLOR);
-        StateMachine.Draw(SpritePainter!);
+        StateMachine.Draw();
         base.Draw(gameTime);
     }
 
     internal RoomManager Rooms => roomManager;
     internal SelectionController Selection => selectionController;
-    internal ScreenOverlay Overlay => overlay;
     internal DrawSystem Renderer => drawSystem;
     internal SpriteFont StatusFont => statusFont;
     internal InventoryAndHUDGraphics InventoryGraphics => inventoryGraphics!;

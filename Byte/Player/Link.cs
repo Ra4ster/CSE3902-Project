@@ -1,16 +1,14 @@
 using System.Collections.ObjectModel;
 using Byte.Collidable;
-using Byte.Controller;
 using Byte.Sprite;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Audio;
 using Byte.Spells;
 
 namespace Byte.Player
 {
-    public class Link(Vector2 position, ISprite newSprite, SpriteBatch newSpriteBatch, Texture2D sheet) : LinkInterface, Byte.Collidable.ICollidable
+    public class Link(Vector2 position, ISprite newSprite, Texture2D sheet) : LinkInterface, Byte.Collidable.ICollidable
     {
         public CollisionProperties Properties { get; } =
         new CollisionProperties
@@ -82,9 +80,6 @@ namespace Byte.Player
 
         // the sprite that is active for link
         public ISprite currentSprite { get; set; } = newSprite;
-
-        // the sprite batch used for drawing
-        public SpriteBatch spriteBatch { get; set; } = newSpriteBatch;
 
         // How quickly Link slows down (higher = more friction)
         public float Deceleration { get; set; } = LinkConstants.DECELERATION;

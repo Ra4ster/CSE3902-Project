@@ -3,7 +3,6 @@ using Byte.Controller;
 using Byte.InventoryAndHud;
 using Byte.Projectile;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 namespace Byte.States;
@@ -88,7 +87,7 @@ public sealed class InventoryState : IGameState
         }
     }
 
-    public void Draw(SpriteBatch spriteBatch)
+    public void Draw()
     {
         game.Renderer.DrawScene(
             game.Rooms.CurrentRoom,

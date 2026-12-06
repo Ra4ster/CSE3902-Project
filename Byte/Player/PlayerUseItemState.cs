@@ -17,8 +17,6 @@ namespace Byte.Player
         public Rectangle[] useItemSouthFrames =
         {
             new Rectangle(1,47,16,14),
-
-
         };
 
         // contains frames for attacking east or west(east flipped)
@@ -26,19 +24,13 @@ namespace Byte.Player
         public Rectangle[] useItemEastWestFrames =
        {
             new Rectangle(1,77,16,16),
-
-
         };
         // contains frames for attacking north
 
         public Rectangle[] useItemNorthFrames =
        {
             new Rectangle(1,109,16,16),
-
-
         };
-
-
 
         public IPlayerState Update(Link link, GameTime gametime)
         {
@@ -141,15 +133,7 @@ namespace Byte.Player
                 }
 
             }
-
-
-
             return this;
-        }
-
-        public void Draw(Link link)
-        {
-            link.currentSprite!.Draw(link.spriteBatch!);
         }
     }
 }

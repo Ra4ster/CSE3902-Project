@@ -12,6 +12,9 @@ namespace Byte.Drawing
     public sealed class DrawSystem
     {
         private static readonly Rectangle RoomFrame = new(520, 11, 256, 176);
+        private const float Half = 0.5f;
+        private readonly Texture2D pixel;
+        private readonly SpriteFont font;
 
         private static readonly RasterizerState ClipRasterizer = new() { ScissorTestEnable = true };
         public readonly GraphicsDevice device;
@@ -19,10 +22,13 @@ namespace Byte.Drawing
         private readonly BoundingBoxDrawer boundingBoxDrawer;
         private Matrix spriteTransform = Matrix.Identity;
 
-        public DrawSystem(GraphicsDevice device, SpriteBatch painter)
+        public DrawSystem(GraphicsDevice device, SpriteBatch painter, SpriteFont font)
         {
             this.device = device;
             this.painter = painter;
+            this.font = font;
+            pixel = new Texture2D(device, 1, 1);
+            pixel.SetData(new[] { Color.White });
             boundingBoxDrawer = new BoundingBoxDrawer(device);
         }
 
@@ -37,6 +43,33 @@ namespace Byte.Drawing
                 samplerState: SamplerState.PointClamp,
                 rasterizerState: ClipRasterizer,
                 transformMatrix: Matrix.CreateTranslation(translation.X, translation.Y, 0f) * spriteTransform);
+        }
+
+        public void Fill(Rectangle area, Color color)
+        {
+            BeginScreen();
+            painter.Draw(pixel, area, color);
+            EndBatch();
+        }
+
+        public void FillScreen(Color color) => Fill(GameConstants.WINDOW_SIZE, color);
+
+        public float DrawCenteredText(string text, float centerY, Color color, float scale)
+        {
+            Vector2 size = font.MeasureString(text) * scale;
+            Vector2 position = new((GameConstants.WINDOW_SIZE.Width - size.X) * Half, centerY - size.Y * Half);
+            BeginScreen();
+            painter.DrawString(font, text, position, color, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            EndBatch();
+            return position.X;
+        }
+
+        public void DrawTextAt(string text, float left, float centerY, Color color, float scale)
+        {
+            float height = font.MeasureString(text).Y * scale;
+            BeginScreen();
+            painter.DrawString(font, text, new Vector2(left, centerY - height * Half), color, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            EndBatch();
         }
 
         public void BeginScreen() => Begin(Vector2.Zero);
@@ -66,6 +99,15 @@ namespace Byte.Drawing
             foreach (var enemy in room.Enemies) enemy.Draw(painter);
             foreach (var doorWall in room.DoorWalls) doorWall.Draw(painter);
             foreach (var door in room.Doors) door.Draw(painter);
+        }
+
+        public void DrawLink(Link link)
+        {
+            Color original = link.currentSprite.Color;
+            if (link.IsInvulnerable)
+                link.currentSprite.Color = Color.LightBlue;
+            link.currentSprite.Draw(painter);
+            link.currentSprite.Color = original;
         }
 
         public void DrawScene(
@@ -116,15 +158,8 @@ namespace Byte.Drawing
             DrawLink(link, link.Position + RoomLayout.RoomOffset(room) + cameraOffset);
         }
 
-        public void DrawLink(Link link)
-        {
-            ArgumentNullException.ThrowIfNull(link);
-            link.state.Draw(link);
-        }
-
         public void DrawLink(Link link, Vector2 worldPosition, Rectangle? clip = null)
         {
-            ArgumentNullException.ThrowIfNull(link);
             Begin(worldPosition - link.Position, clip);
             DrawLink(link);
             EndBatch();
