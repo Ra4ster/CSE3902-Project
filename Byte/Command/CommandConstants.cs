@@ -28,7 +28,7 @@ public static class CommandConstants
     {
         inputControllers.Clear();
         KeyboardController keyboard = inputControllers.Keyboard;
-        void Bind(Keys key, ICommand command, KeyState state = KeyState.PRESSED) => keyboard.On(new KeyEvent(key, KeyState.PRESSED), command);
+        void Bind(Keys key, ICommand command, KeyState state = KeyState.PRESSED) => keyboard.On(new KeyEvent(key, state), command);
 
         ProjectileFactory projectileFactory = new(
             GameAssets.Instance.LinkSheet,
