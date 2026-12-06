@@ -1,6 +1,7 @@
 using Byte.Player;
 using Byte.Projectile;
 using Byte.Spells;
+using Byte.States;
 using Microsoft.Xna.Framework;
 
 namespace Byte.Command;
@@ -41,5 +42,7 @@ public class CastRedSpellCommand : ICommand
 
             ProjectileManager.Instance.Add(projectileFactory.CreateSpellFireball(spawnPosition, direction));
         }
+
+        GameEvents.RaiseSpellCast(SpellType.Red, link.Position + UseProjectileCommand.LINK_CENTER_OFFSET);
     }
 }

@@ -5,6 +5,7 @@ using Byte.Core.Rooms;
 using Byte.Factory;
 using Byte.Item;
 using Byte.Sprite.Enemy;
+using Byte.States;
 using Microsoft.Xna.Framework;
 
 namespace Byte.Rooms
@@ -125,7 +126,10 @@ namespace Byte.Rooms
         public void Update(GameTime gametime)
         {
             foreach (AbstractEnemy enemy in enemies)
+            {
+                if (enemy.IsDefeated) GameEvents.RaiseEnemyDefeated(enemy);
                 enemy.Update(gametime);
+            }
             _ = enemies.RemoveAll(enemy => enemy.IsDefeated);
             foreach (IBlock block in blocks)
                 block.Update(gametime);

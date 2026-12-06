@@ -1,4 +1,5 @@
 ﻿using Byte;
+using Byte.Animations;
 using Byte.Collidable;
 using Byte.Command;
 using Byte.Controller;
@@ -116,6 +117,7 @@ public abstract class ByteGame : Game
     {
         soundManager.LoadSound(Content);
         GameAssets.Load(Content);
+        _ = new AnimationEvents();
         statusFont = Content.Load<SpriteFont>("NES");
         SpritePainter = new SpriteBatch(GraphicsDevice);
         drawSystem = new DrawSystem(GraphicsDevice, SpritePainter);
@@ -179,6 +181,8 @@ public abstract class ByteGame : Game
         (int)(size * GameConstants.SCALE),
         (int)(size * GameConstants.SCALE)));
         upperMap = currentUpperMap;
+
+        AnimationManager.Instance.Clear();
 
         inventoryManager?.Dispose();
         inventoryData = new InventoryData();
@@ -247,6 +251,7 @@ public abstract class ByteGame : Game
     internal void UpdateWorld(GameTime gameTime)
     {
         ProjectileManager.Instance.Update(gameTime);
+        AnimationManager.Instance.Update(gameTime);
         roomManager.Update(gameTime);
         link.Update(gameTime);
         Door? door = collisionSystem.ProcessCollisions(roomManager.CurrentRoom);

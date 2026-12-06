@@ -1,3 +1,4 @@
+using Byte.Animations;
 using Byte.Collidable;
 using Byte.InventoryAndHud;
 using Byte.Player;
@@ -80,6 +81,7 @@ namespace Byte.Drawing
             DrawRoom(room);
             DrawLink(link);
             projectileManager.Draw(painter);
+            AnimationManager.Instance.Draw(painter);
             if (drawBoundingBoxes)
             {
                 boundingBoxDrawer.Draw(painter, link.BoundingBox, Color.Red);

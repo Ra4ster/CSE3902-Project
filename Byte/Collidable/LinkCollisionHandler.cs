@@ -47,7 +47,8 @@ public static class LinkCollisionHandler
             PickUpItemEvent?.Invoke(item);
             if (item is Rupee)
                 ByteGame.soundManager.PlaySound("Get_Rupee");
-            else if (item is Heart) {
+            else if (item is Heart)
+            {
                 ByteGame.soundManager.PlaySound("Get_Heart");
                 link.Heal(1f);
             }

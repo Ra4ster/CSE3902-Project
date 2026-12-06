@@ -67,8 +67,8 @@ internal class CastGreenSpellCommand : ICommand
             ProjectileManager.Instance.Clear();
         }
         else
-        {
             game.StateMachine.ChangeState(new RoomTransitionState(game, targetRoom, destination));
-        }
+
+        GameEvents.RaiseSpellCast(SpellType.Green, link.Position + UseProjectileCommand.LINK_CENTER_OFFSET);
     }
 }
