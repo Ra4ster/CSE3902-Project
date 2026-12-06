@@ -43,7 +43,7 @@ internal class CastGreenSpellCommand : ICommand
             if (game.Rooms.CurrentRoom is not Room currentRoom)
                 return;
 
-            ByteGame.soundManager.PlaySound("MagicalRod");
+            GameEvents.RaiseSpellCast(SpellType.Green);
             IItem marker = itemFactory.CreateGreenSpell(link.Position);
             currentRoom.AddItem(marker);
 
@@ -58,7 +58,7 @@ internal class CastGreenSpellCommand : ICommand
         greenSpell.Collect();
         greenSpell = null;
         anchorRoom = null;
-        GameEvents.RaiseGreenSpellUsed();
+        GameEvents.RaiseSpellCast(SpellType.Green);
 
         if (targetRoom == game.Rooms.CurrentRoom)
         {

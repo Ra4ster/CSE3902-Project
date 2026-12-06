@@ -1,4 +1,5 @@
 using Byte.Spells;
+using Byte.States;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 
@@ -42,7 +43,7 @@ public class SpellCodeController : IController
         {
             if (recentPresses.SequenceEqual(code.Value) && spellBook.Unlock(code.Key))
             {
-                ByteGame.soundManager.PlaySound("Secret");
+                GameEvents.RaiseSpellUnlocked(code.Key);
                 recentPresses.Clear();
                 return;
             }

@@ -2,6 +2,7 @@
 using Byte.Command;
 using Byte.Item;
 using Byte.Projectile;
+using Byte.States;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -17,13 +18,13 @@ namespace Byte.InventoryAndHud
         {
             this.selectionController = selectionController;
             this.inventoryData = invData;
-            LinkCollisionHandler.PickUpItemEvent += HandleItemPickUp;
+            GameEvents.ItemPickedUp += HandleItemPickUp;
             UseProjectileCommand.OnProjectileFired += HandleProjectileFired;
         }
 
         public void Dispose()
         {
-            LinkCollisionHandler.PickUpItemEvent -= HandleItemPickUp;
+            GameEvents.ItemPickedUp -= HandleItemPickUp;
             UseProjectileCommand.OnProjectileFired -= HandleProjectileFired;
         }
 

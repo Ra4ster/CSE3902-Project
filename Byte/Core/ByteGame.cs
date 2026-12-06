@@ -76,7 +76,7 @@ public abstract class ByteGame : Game
         EnemyCollisionHandler.Register(dispatcher);
 
         GameEvents.TriforcePickedUp += OnTriforcePickedUp;
-        LinkCollisionHandler.PickUpItemEvent += GameEvents.RaiseItemPickedUp;
+        GameEventSounds.Register(soundManager);
     }
 
     private void OnTriforcePickedUp()

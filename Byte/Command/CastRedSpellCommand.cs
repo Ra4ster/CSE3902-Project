@@ -1,6 +1,7 @@
 using Byte.Player;
 using Byte.Projectile;
 using Byte.Spells;
+using Byte.States;
 using Microsoft.Xna.Framework;
 
 namespace Byte.Command;
@@ -29,7 +30,7 @@ public class CastRedSpellCommand : ICommand
             return;
 
         lastCast = gameTime.TotalGameTime;
-        ByteGame.soundManager.PlaySound("MagicalRod");
+        GameEvents.RaiseSpellCast(SpellType.Red);
 
         Vector2 center = link.Position + UseProjectileCommand.LINK_CENTER_OFFSET;
         for (int i = 0; i < SpellConstants.RED_FIREBALL_COUNT; i++)
