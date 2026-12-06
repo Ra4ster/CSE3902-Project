@@ -28,7 +28,7 @@ public static class CommandConstants
     {
         inputControllers.Clear();
         KeyboardController keyboard = inputControllers.Keyboard;
-        void Bind(Keys key, ICommand command, KeyState state = KeyState.PRESSED) => keyboard.On(new KeyEvent(key, KeyState.PRESSED), command);
+        void Bind(Keys key, ICommand command, KeyState state = KeyState.PRESSED) => keyboard.On(new KeyEvent(key, state), command);
 
         ProjectileFactory projectileFactory = new(
             GameAssets.Instance.LinkSheet,
@@ -68,6 +68,11 @@ public static class CommandConstants
         ICommand castRedSpell = new CastRedSpellCommand(link, spellBook, projectileFactory);
         ICommand castGreenSpell = new CastGreenSpellCommand(game, link, spellBook, itemFactory);
         ICommand castBlueSpell = new CastBlueSpellCommand(link, spellBook);
+        ICommand castYellowSpell = new CastYellowSpellCommand(
+            roomManager,
+            link,
+            spellBook,
+            new BlockFactory(GameAssets.Instance.BlockSheet));
 
         Bind(Keys.D0, quit);
         Bind(Keys.Q, quit);
@@ -95,6 +100,7 @@ public static class CommandConstants
         Bind(Keys.D1, castRedSpell);
         Bind(Keys.D2, castBlueSpell);
         Bind(Keys.D3, castGreenSpell);
+        Bind(Keys.D4, castYellowSpell);
 
         inputControllers.LeftClickBindings.Add(GameConstants.WINDOW_SIZE, previousRoom);
         inputControllers.RightClickBindings.Add(GameConstants.WINDOW_SIZE, nextRoom);

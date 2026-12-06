@@ -89,7 +89,6 @@ public class KeyboardController : IController
         {
             if (_currentState.IsKeyUp(key))
                 _events.Enqueue(new KeyEvent(key, KeyState.RELEASED));
-            _events.Enqueue(new KeyEvent(key, KeyState.HELD));
         }
     }
 }
