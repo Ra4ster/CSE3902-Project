@@ -24,18 +24,18 @@
       ]
     }
   ],
-  "items": [
-    {
-      "type": "Triforce",
-      "position": [2, 3]
-    }
-  ],
   "doors": [
     {
-      "position": [0, 3],
+      "position": [ 0, 3 ],
       "direction": "West",
       "targetRoom": "Chamber",
-      "arrivalPosition": [10, 3]
+      "arrivalPosition": [ 10, 3 ]
+    },
+    {
+      "position": [ 11, 3 ],
+      "direction": "East",
+      "targetRoom": "TriforceRoom",
+      "arrivalPosition": [ 1, 3 ]
     }
   ]
 }

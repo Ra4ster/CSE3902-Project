@@ -78,6 +78,13 @@
       "direction": "West",
       "targetRoom": "Entrance",
       "arrivalPosition": [ 10, 3 ]
+
+    },
+    {
+      "position": [ 11, 3 ],
+      "direction": "East",
+      "targetRoom": "Vault",
+      "arrivalPosition": [ 1, 3 ]
     }
   ]
 }
