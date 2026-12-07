@@ -50,29 +50,33 @@ public class KeyboardController : IController
         _currentState = Keyboard.GetState();
         FillQueue();
 
-        double now = gameTime.TotalGameTime.TotalSeconds;
         while (_events.TryDequeue(out KeyEvent e))
         {
             if (_bindings.TryGetValue(e, out var commands))
-            {
                 foreach (var command in commands.ToList())
                     command.Execute(gameTime);
 
-                if (e.State != KeyState.PRESSED) continue;
-                _history.Add((e, gameTime.TotalGameTime.TotalSeconds));
-                _ = _history.RemoveAll(x => gameTime.TotalGameTime.TotalSeconds - x.time > SEQUENCE_TIMEOUT);
+            if (e.State != KeyState.HELD)
+                RecordAndMatch(e, gameTime);
+        }
+    }
 
-                foreach (var sequence in _sequences)
-                {
-                    int n = sequence.pattern.Length;
-                    if (_history.Count >= n &&
-                        _history.Skip(_history.Count - n).Select(x => x.e).SequenceEqual(sequence.pattern))
-                    {
-                        sequence.callback.Execute(gameTime);
-                        _history.Clear();
-                        break;
-                    }
-                }
+    private void RecordAndMatch(KeyEvent e, GameTime gameTime)
+    {
+        double now = gameTime.ElapsedGameTime.TotalSeconds;
+        _history.Add((e, now)); // :w
+
+        _ = _history.RemoveAll(x => now - x.time > SEQUENCE_TIMEOUT);
+
+        foreach (var sequence in _sequences)
+        { // Checks the last n events (n is the sequence length) for a match
+            int n = sequence.pattern.Length;
+            if (_history.Count >= n &&
+                _history.Skip(_history.Count - n).Select(x => x.e).SequenceEqual(sequence.pattern))
+            {
+                sequence.callback.Execute(gameTime);
+                _history.Clear();
+                return;
             }
         }
     }

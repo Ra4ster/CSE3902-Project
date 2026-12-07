@@ -1,5 +1,4 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 
 namespace Byte.States;
 
@@ -34,7 +33,7 @@ public sealed class GameStateMachine
         }
     }
 
-    public void Draw(SpriteBatch spriteBatch) => Current?.Draw(spriteBatch);
+    public void Draw() => Current?.Draw();
 
     private void Activate(IGameState state)
     {

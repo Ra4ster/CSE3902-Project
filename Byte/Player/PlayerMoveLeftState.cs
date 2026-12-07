@@ -45,13 +45,5 @@ namespace Byte.Player
             link.currentSprite.MoveOrigin(Link.LinkOrigin);
             return this;
         }
-        public void Draw(Link link)
-        {
-            if (link.IsInvulnerable)
-            {
-                link.currentSprite.Color = Color.LightBlue;
-            }
-            link.currentSprite.Draw(link.spriteBatch!);
-        }
     }
 }

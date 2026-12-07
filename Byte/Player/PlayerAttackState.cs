@@ -147,11 +147,5 @@ namespace Byte.Player
 
             return this;
         }
-
-        public void Draw(Link link)
-        {
-
-            link.currentSprite.Draw(link.spriteBatch!);
-        }
     }
 }

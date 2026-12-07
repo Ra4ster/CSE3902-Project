@@ -3,7 +3,6 @@ using Byte.Controller;
 using Byte.Player;
 using Byte.Projectile;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 namespace Byte.States;
@@ -84,21 +83,19 @@ public sealed class GameOverState : IGameState, IMenu
         }
     }
 
-    public void Draw(SpriteBatch spriteBatch)
+    public void Draw()
     {
         switch (phase)
         {
             case Phase.Dying:
-                DrawRedRoom(spriteBatch, Math.Min(elapsed / GameStateConstants.DeathSpinDuration, GameStateConstants.FullProgress));
+                DrawRedRoom(Math.Min(elapsed / GameStateConstants.DeathSpinDuration, GameStateConstants.FullProgress));
                 break;
             case Phase.Fading:
-                DrawRedRoom(spriteBatch, GameStateConstants.FullProgress);
-                game.Renderer.BeginScreen();
-                game.Overlay.FillScreen(spriteBatch, new Color(Color.Black, elapsed / GameStateConstants.DeathFadeDuration));
-                game.Renderer.EndBatch();
+                DrawRedRoom(GameStateConstants.FullProgress);
+                game.Renderer.FillScreen(new Color(Color.Black, elapsed / GameStateConstants.DeathFadeDuration));
                 break;
             case Phase.Menu:
-                DrawMenu(spriteBatch);
+                DrawMenu();
                 break;
         }
         game.Renderer.DrawHud(game.InventoryGraphics, game.Rooms.CurrentRoom.Name, 0f);
@@ -117,7 +114,7 @@ public sealed class GameOverState : IGameState, IMenu
         _ = game.link.state.Update(game.link, gameTime);
     }
 
-    private void DrawRedRoom(SpriteBatch spriteBatch, float tintProgress)
+    private void DrawRedRoom(float tintProgress)
     {
         game.Renderer.DrawScene(
             game.Rooms.CurrentRoom,
@@ -126,29 +123,25 @@ public sealed class GameOverState : IGameState, IMenu
             game.StatusFont,
             ByteGame.DrawBoundingBoxes,
             Vector2.Zero);
-        game.Renderer.BeginScreen();
-        game.Overlay.FillScreen(spriteBatch,
+        game.Renderer.FillScreen(
             new Color(GameStateConstants.DeathTintColor, GameStateConstants.DeathTintMaxAlpha * tintProgress));
-        game.Renderer.EndBatch();
         game.Renderer.DrawLink(game.link, game.Rooms.CurrentRoom, Vector2.Zero);
     }
 
-    private void DrawMenu(SpriteBatch spriteBatch)
+    private void DrawMenu()
     {
-        game.Renderer.BeginScreen();
-        game.Overlay.FillScreen(spriteBatch, Color.Black);
-        _ = game.Overlay.DrawCenteredText(spriteBatch, GameStateConstants.GameOverText, GameStateConstants.CenterY,
+        game.Renderer.FillScreen(Color.Black);
+        _ = game.Renderer.DrawCenteredText(GameStateConstants.GameOverText, GameStateConstants.CenterY,
             GameStateConstants.GameOverTextColor, GameStateConstants.TitleTextScale);
 
         for (int i = 0; i < Options.Length; i++)
         {
             float y = GameStateConstants.CenterY + GameStateConstants.LineSpacing * (i + 1);
-            float left = game.Overlay.DrawCenteredText(spriteBatch, Options[i], y,
+            float left = game.Renderer.DrawCenteredText(Options[i], y,
                 GameStateConstants.MenuTextColor, GameStateConstants.TextScale);
             if (i == selectedIndex)
-                game.Overlay.DrawTextAt(spriteBatch, GameStateConstants.MenuCursorText,
+                game.Renderer.DrawTextAt(GameStateConstants.MenuCursorText,
                     left - GameStateConstants.MenuCursorOffsetX, y, GameStateConstants.MenuTextColor, GameStateConstants.TextScale);
         }
-        game.Renderer.EndBatch();
     }
 }

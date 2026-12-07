@@ -42,5 +42,6 @@ public class CastRedSpellCommand : ICommand
 
             ProjectileManager.Instance.Add(projectileFactory.CreateSpellFireball(spawnPosition, direction));
         }
+
     }
 }

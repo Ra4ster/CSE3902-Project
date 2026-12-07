@@ -107,12 +107,12 @@
 - [x] Room state persistence: Defeated enemies and collected items stay gone when Link returns. There should be data structures inside of the managers which hold everything.
 - [x] Expose a room connectivity API which can be used in map building, so that you know which room connects to which. This includes a player tracker for where the player is.
   - Note: This has been implemented in `LevelRepresentation`!
--Package E (Audio & Code Qualtiy)
+    -Package E (Audio & Code Qualtiy)
 - [x] Sound effects based on the original: sword swing, enemy hit, enemy death, Link hurt, item pickup, key/door unlock, bomb blow-up, boss roar, low-health beep, Triforce fanfare
 - [x] Press M to mute and unmute the background music
 - [x] Central sound manager that other packages call (one simple API: play effect, play music, stop, mute)
 - [x] Lead the magic-numbers/strings cleanup: move values into constants or config classes across the codebase
- - [] Set up the chosen code analysis tool (see Shared Team Tasks) and share its findings with the team
+- [] Set up the chosen code analysis tool (see Shared Team Tasks) and share its findings with the team
 - Items:
   - [x] Use 'B' to use the item equipped in the B slot.
   - [x] Items can be equipped by selecting them with the cursor in the inventory.
@@ -124,34 +124,35 @@
   - [x] Upper map shows which rooms you have currently visited.
   - [x] Lower map gives you a layout of the dungeon.
   - [x] Number of lives are displayed as well as B slot item (used by pressing B) and sword (used by pressing Z).
-  - [x] Number of rupees, bombs, keys, and whether you have the map and compass is also displayed. 
+  - [x] Number of rupees, bombs, keys, and whether you have the map and compass is also displayed.
 
 ## Sprint 5: Spells!
 
 > **Our idea**: Sprint 5 focuses on adding an input system and four color-coded spells (red fireball, green teleport, yellow wall, blue invincibility) with sprites and animations. Alongside that, the team will refactor the input, inventory/HUD, and even handling to reduce coupling and hardcoded values, including a centralized event system, an AnimationManager, and a queue-based KeyboardController for key combos.
 
-Person A (Ayush): 
+Person A (Ayush):
 
-- [] Develops input system to allow for code input, where password is 5 inputs long  
-  - Ex: up, left, down, right, left – if player inputs these directions, they unlock each spell 
+- [] Develops input system to allow for code input, where password is 5 inputs long
+  - Ex: up, left, down, right, left – if player inputs these directions, they unlock each spell
 - [] Create red spell – shoots fireballs that kill all enemies in a circle around the player
 
-Person B (Ethan): 
+Person B (Ethan):
 
-- [] Refactor inventory and HUD class to reduce the number of hardcoded values and make code more readable.  
-- [] Add one Spell with key combo (after unlocking using a specific input combo, you only need one button to use it again): Green spell; teleports you back to whichever room you place the object in.  
+- [] Refactor inventory and HUD class to reduce the number of hardcoded values and make code more readable.
+- [] Add one Spell with key combo (after unlocking using a specific input combo, you only need one button to use it again): Green spell; teleports you back to whichever room you place the object in.
 
-Person C(Baowen):  
+Person C(Baowen):
 
-- [] Add an event system so game events like “kills, pickups, spells” go through one place instead of classes calling each other directly 
-- [] Add in yellow spell spawns a wall block in front of link that disappears after 10 seconds 
+- [] Add an event system so game events like “kills, pickups, spells” go through one place instead of classes calling each other directly
+- [] Add in yellow spell spawns a wall block in front of link that disappears after 10 seconds
 
-Person D (Tyler): 
+Person D (Tyler):
 
-- [] Refactor input system for player to decrease coupling – instead of checking which 	keys are pressed in player –send what movement needs to be done 
--  [] Add in sprites for the spells, create blue spell that activates with 2 being pressed after code inputted – spell causes player to be invincible and blue for 10 seconds. 
+- [] Refactor input system for player to decrease coupling – instead of checking which keys are pressed in player –send what movement needs to be done
+- [] Add in sprites for the spells, create blue spell that activates with 2 being pressed after code inputted – spell causes player to be invincible and blue for 10 seconds.
 
-Person E (Jack): 
+Person E (Jack):
 
-- [] Work on animations for each event, including a standard way to call them (AnimationManager?). 
-- [] Make KeyboardController differentiate between key-combos using key types (press, release) and a key queue: reference. 
+- [x] Work on animations for each event, including a standard way to call them (AnimationManager?).
+- [x] Make KeyboardController differentiate between key-combos using key types (press, release) and a key queue: reference.
+- [ ] Add various tooling for .NET: `dotnet format`, `dotnet-counters` (for GC management), `csharpier`, `dotnet-trace`, etc. Also xUnit if we make a testing section.

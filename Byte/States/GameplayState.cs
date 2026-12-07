@@ -1,6 +1,5 @@
 using Byte.Projectile;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 
 namespace Byte.States;
 
@@ -29,7 +28,7 @@ public sealed class GameplayState : IGameState
         }
     }
 
-    public void Draw(SpriteBatch spriteBatch)
+    public void Draw()
     {
         game.Renderer.DrawScene(
             game.Rooms.CurrentRoom,

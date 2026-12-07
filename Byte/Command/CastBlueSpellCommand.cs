@@ -1,5 +1,4 @@
 ﻿using Byte.Player;
-using Byte.Projectile;
 using Byte.Spells;
 using Byte.States;
 using Microsoft.Xna.Framework;
@@ -11,7 +10,6 @@ public class CastBlueSpellCommand : ICommand
 {
     private readonly Link link;
     private readonly SpellBook spellBook;
-    private readonly ProjectileFactory projectileFactory;
     private TimeSpan? lastCast;
 
     public CastBlueSpellCommand(Link link, SpellBook spellBook)
@@ -31,9 +29,6 @@ public class CastBlueSpellCommand : ICommand
         GameEvents.RaiseSpellCast(SpellType.Blue);
         link.IsInvulnerable = true;
         link.currentSprite.Color = Color.DarkBlue;
-
-
-
 
     }
 }
