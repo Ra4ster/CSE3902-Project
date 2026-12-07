@@ -19,11 +19,11 @@ namespace Byte.InventoryAndHud
             LowerMap lowerMap,
             UpperMap upperMap)
         {
-            this.assets = assets ?? throw new ArgumentNullException(nameof(assets));
-            this.inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
-            this.selectionController = selectionController ?? throw new ArgumentNullException(nameof(selectionController));
-            this.lowerMap = lowerMap ?? throw new ArgumentNullException(nameof(lowerMap));
-            this.upperMap = upperMap ?? throw new ArgumentNullException(nameof(upperMap));
+            this.assets = assets;
+            this.inventory = inventory;
+            this.selectionController = selectionController;
+            this.lowerMap = lowerMap;
+            this.upperMap = upperMap;
         }
 
         public void Draw(SpriteBatch spriteBatch, float slideOffset, string currentRoomName)

@@ -30,8 +30,8 @@ internal static class HudLayout
     public static readonly Vector2 HeartsStartOffset = new Vector2(176f, 24f);
 
     public static readonly Vector2 BItemInvOffset = new Vector2(65f, 50f);
-    public static readonly Vector2 ItemGridOrigin = new Vector2(128f, 45f);
-    public static readonly Vector2 CursorOrigin = new Vector2(125f, 45f);
+    public static readonly Vector2 ItemGridOrigin = new Vector2(128f, 28f);
+    public static readonly Vector2 CursorOrigin = new Vector2(125f, 28f);
     public static readonly Vector2 ItemGridSpacing = new Vector2(24f, 24f);
     public static readonly Vector2 UpperMapOffset = new Vector2(
         864f / GameConstants.SCALE,
