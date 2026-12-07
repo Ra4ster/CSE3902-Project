@@ -1,0 +1,36 @@
+{
+  "name": "GoriyaRoom",
+  "background": "room1",
+  "playerSpawn": [ 1, 3 ],
+  "width": 12,
+  "height": 7,
+  "tiles": {},
+  "items": [
+    {
+      "type": "Boomerang",
+      "position": [ 5, 3 ]
+    }
+  ],
+  "enemies": [
+    {
+      "type": "Goriya",
+      "position": [ 8, 0 ]
+    },
+    {
+      "type": "Goriya",
+      "position": [ 8, 6 ]
+    },
+    {
+      "type": "Goriya",
+      "position": [ 0, 3 ]
+    }
+  ],
+  "doors": [
+    {
+      "position": [ 6, 6 ],
+      "direction": "South",
+      "targetRoom": "BatRoom",
+      "arrivalPosition": [ 6, 0 ]
+    }
+  ]
+}
