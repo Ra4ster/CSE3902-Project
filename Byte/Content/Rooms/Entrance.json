@@ -28,8 +28,8 @@
             "position": [6, 0],
             "type": "Locked",
             "direction": "North",
-            "targetRoom": "Vault",
-            "arrivalPosition": [3, 3]
+            "targetRoom": "BladeMasterGelRoom",
+            "arrivalPosition": [6, 6]
         },
         {
             "position": [6, 6],

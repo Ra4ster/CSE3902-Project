@@ -5,8 +5,38 @@
   "width": 12,
   "height": 7,
   "tiles": {},
-  "enemies": [],
-  "items": [],
+  "enemies": [
+    {
+      "type": "Wallmaster",
+      "position": [ 8, 0 ]
+    },
+    {
+      "type": "Wallmaster",
+      "position": [ 8, 6 ]
+    }
+  ],
+  "items": [
+    {
+      "type": "Rupee",
+      "position": [ 1, 1 ]
+    },
+    {
+      "type": "Rupee",
+      "position": [ 2, 1 ]
+    },
+    {
+      "type": "Rupee",
+      "position": [ 2, 2 ]
+    },
+    {
+      "type": "Rupee",
+      "position": [ 2, 3 ]
+    },
+    {
+      "type": "Rupee",
+      "position": [ 3, 1 ]
+    }
+  ],
   "doors": [
     {
       "position": [11, 3],
