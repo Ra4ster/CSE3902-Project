@@ -107,9 +107,10 @@ public sealed class WinState : IGameState
     {
         Rectangle room = RoomLayout.RoomViewport(game.Rooms.CurrentRoom);
         int panelWidth = (int)Math.Ceiling(room.Width * CurtainHalf * progress);
+        int overhang = panelWidth > 0 ? (int)GameConstants.SCALE : 0;
 
         game.Renderer.Fill(new Rectangle(room.Left, room.Top, panelWidth, room.Height), Color.Black);
-        game.Renderer.Fill(new Rectangle(room.Right - panelWidth, room.Top, panelWidth, room.Height), Color.Black);
+        game.Renderer.Fill(new Rectangle(room.Right - panelWidth, room.Top, panelWidth + overhang, room.Height), Color.Black);
     }
 
     private void DrawCompleteScreen()
