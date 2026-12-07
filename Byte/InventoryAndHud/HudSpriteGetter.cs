@@ -50,6 +50,7 @@ namespace Byte.InventoryAndHud
                 SpellType.Blue => blueSpellRect,
                 SpellType.Green => greenSpellRect,
                 SpellType.Yellow => yellowSpellRect,
+                _ => Rectangle.Empty
             };
         }
     }
