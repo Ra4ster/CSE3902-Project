@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Byte.Spells;
+using Microsoft.Xna.Framework;
 
 namespace Byte.InventoryAndHud
 {
@@ -8,6 +9,14 @@ namespace Byte.InventoryAndHud
         private static readonly Rectangle BombRect = new Rectangle(136, 0, 8, 16);
         private static readonly Rectangle BowRect = new Rectangle(144, 0, 8, 16);
         private static readonly Rectangle SwordRect = new Rectangle(104, 0, 8, 16);
+
+        private static readonly Rectangle yellowSpellRect = new Rectangle(1, 1, 16, 16);
+
+        private static readonly Rectangle redSpellRect = new Rectangle(18, 1, 16, 16);
+        private static readonly Rectangle greenSpellRect = new Rectangle(36, 1, 16, 16);
+
+        private static readonly Rectangle blueSpellRect = new Rectangle(54, 1, 16, 16);
+
 
         public static Rectangle GetHeartRect(int currentHalfHearts, int containerIndex)
         {
@@ -30,6 +39,17 @@ namespace Byte.InventoryAndHud
                 ItemType.Bow => BowRect,
                 ItemType.Sword => SwordRect,
                 _ => Rectangle.Empty
+            };
+        }
+
+        public static Rectangle GetSpellRect(SpellType spellType)
+        {
+            return spellType switch
+            {
+                SpellType.Red => redSpellRect,
+                SpellType.Blue => blueSpellRect,
+                SpellType.Green => greenSpellRect,
+                SpellType.Yellow => yellowSpellRect,
             };
         }
     }

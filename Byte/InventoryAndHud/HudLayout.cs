@@ -28,7 +28,7 @@ internal static class HudLayout
     public static readonly Vector2 BItemHudOffset = new Vector2(126f, 24f);
     public static readonly Vector2 AItemHudOffset = new Vector2(153f, 24f);
     public static readonly Vector2 HeartsStartOffset = new Vector2(176f, 24f);
-
+    public static readonly Vector2 SpellInventoryOffset = new Vector2(128f, 73f);
     public static readonly Vector2 BItemInvOffset = new Vector2(65f, 50f);
     public static readonly Vector2 ItemGridOrigin = new Vector2(128f, 28f);
     public static readonly Vector2 CursorOrigin = new Vector2(125f, 28f);

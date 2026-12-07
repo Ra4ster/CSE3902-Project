@@ -7,6 +7,8 @@ internal class HudTextures
 {
     public Texture2D SpriteSheet { get; }
     public Texture2D ItemSheet { get; }
+
+    public Texture2D SpellSheet { get; }
     public SpriteFont Font { get; }
     public Texture2D BlackPixel { get; }
     public Texture2D MapPixel { get; }
@@ -14,11 +16,13 @@ internal class HudTextures
     public HudTextures(
         Texture2D itemSheet,
         Texture2D spriteSheet,
+        Texture2D spellSheet,
         SpriteFont font)
     {
-        ItemSheet = itemSheet ?? throw new ArgumentNullException(nameof(itemSheet));
-        SpriteSheet = spriteSheet ?? throw new ArgumentNullException(nameof(spriteSheet));
-        Font = font ?? throw new ArgumentNullException(nameof(font));
+        ItemSheet = itemSheet;
+        SpriteSheet = spriteSheet;
+        Font = font;
+        SpellSheet = spellSheet;
 
         GraphicsDevice device = SpriteSheet.GraphicsDevice;
         BlackPixel = CreateSolidPixel(device, Color.Black);

@@ -2,6 +2,7 @@
 using Byte.Command;
 using Byte.Item;
 using Byte.Projectile;
+using Byte.Spells;
 using Byte.States;
 using System;
 using System.Collections.Generic;
@@ -19,12 +20,14 @@ namespace Byte.InventoryAndHud
             this.selectionController = selectionController;
             this.inventoryData = invData;
             GameEvents.ItemPickedUp += HandleItemPickUp;
+            GameEvents.SpellUnlocked += HandleSpellDiscovery;
             UseProjectileCommand.OnProjectileFired += HandleProjectileFired;
         }
 
         public void Dispose()
         {
             GameEvents.ItemPickedUp -= HandleItemPickUp;
+            GameEvents.SpellUnlocked -= HandleSpellDiscovery;
             UseProjectileCommand.OnProjectileFired -= HandleProjectileFired;
         }
 
@@ -64,6 +67,25 @@ namespace Byte.InventoryAndHud
                     break;
                 case Item.Compass:
                     inventoryData.HasCompass = true;
+                    break;
+            }
+        }
+
+        private void HandleSpellDiscovery(SpellType spellType)
+        {
+            switch (spellType)
+            {
+                case SpellType.Red:
+                    inventoryData.HasRedSpell = true; 
+                    break;
+                case SpellType.Green:
+                    inventoryData.HasGreenSpell = true;
+                    break;
+                case SpellType.Blue:
+                    inventoryData.HasBlueSpell = true;
+                    break;
+                case SpellType.Yellow:
+                    inventoryData.HasYellowSpell = true;
                     break;
             }
         }

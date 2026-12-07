@@ -1,4 +1,5 @@
 ﻿using Byte.Map;
+using Byte.Spells;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -137,6 +138,16 @@ namespace Byte.InventoryAndHud
             if (sourceRect != Rectangle.Empty)
             {
                 DrawSprite(spriteBatch, assets.ItemSheet, screenPosition, sourceRect);
+            }
+
+        }
+
+        private void DrawSpell(SpriteBatch spriteBatch, SpellType spellType, Vector2 screenPosition)
+        {
+            Rectangle sourceRect = HudSpriteGetter.GetSpellRect(spellType);
+            if (sourceRect != Rectangle.Empty)
+            {
+                DrawSprite(spriteBatch, assets.SpellSheet, screenPosition, sourceRect);
             }
         }
 

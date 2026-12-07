@@ -23,6 +23,10 @@ public class InventoryData
     public bool HasBomb { get; set; } = false;
     public bool HasBow { get; set; } = false;
 
+    public bool HasBlueSpell { get; set; } = false;
+    public bool HasRedSpell { get; set; } = false;
+    public bool HasGreenSpell { get; set; } = false;
+    public bool HasYellowSpell { get; set; } = false;
 
     public bool HasSword { get; set; } = true;
 
