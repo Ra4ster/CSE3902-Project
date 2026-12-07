@@ -1,5 +1,6 @@
 using Byte.Factory;
 using Byte.States;
+using Microsoft.Xna.Framework;
 
 namespace Byte.Animations
 {
@@ -7,14 +8,14 @@ namespace Byte.Animations
     {
         private readonly AnimationFactory factory = new();
 
-        public AnimationEvents()
+        public AnimationEvents(Func<Vector2> linkCenter)
         {
-            GameEvents.EnemyDefeated += e =>
+            GameEvents.EnemyKilled += e =>
                 AnimationManager.Instance.Play(factory.CreateEnemyDeath(e.BoundingBox.Center.ToVector2()));
             GameEvents.ItemPickedUp += i =>
                 AnimationManager.Instance.Play(factory.CreatePickup(i.BoundingBox.Center.ToVector2()));
-            GameEvents.SpellCast += (spell, center) =>
-                AnimationManager.Instance.Play(factory.CreateSpellCast(spell, center));
+            GameEvents.SpellCast += spell =>
+                AnimationManager.Instance.Play(factory.CreateSpellCast(spell, linkCenter()));
         }
     }
 }

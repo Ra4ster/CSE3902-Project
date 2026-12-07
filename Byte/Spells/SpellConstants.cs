@@ -21,5 +21,8 @@ public static class SpellConstants
     public static readonly TimeSpan GREEN_COOLDOWN = TimeSpan.FromSeconds(1);
     public static readonly TimeSpan BLUE_COOLDOWN = TimeSpan.FromSeconds(20);
 
+    public static readonly TimeSpan YELLOW_COOLDOWN = TimeSpan.FromSeconds(1);
+    public static readonly TimeSpan YELLOW_DURATION = TimeSpan.FromSeconds(10);
+
     public static readonly TimeSpan BLUE_DURATION = TimeSpan.FromSeconds(10);
 }

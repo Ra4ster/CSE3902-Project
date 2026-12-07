@@ -29,10 +29,7 @@ public static class ProjectileCollisionHandler
         dispatcher.Register(CollidableTypes.Spell, CollidableTypes.Enemy, (a, b, side) =>
         {
             if (b is AbstractEnemy enemy && !enemy.IsDefeated)
-            {
                 enemy.Defeat();
-                ByteGame.soundManager.PlaySound("Enemy_Die");
-            }
         });
 
         dispatcher.Register(CollidableTypes.Spell, CollidableTypes.Block, (a, b, side) =>

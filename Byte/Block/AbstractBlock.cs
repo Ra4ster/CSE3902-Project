@@ -26,7 +26,7 @@ public abstract class AbstractBlock : IBlock, ICollidable
         Position = position;
     }
 
-    public void Update(GameTime gameTime) => sprite.Update(gameTime);
+    public virtual void Update(GameTime gameTime) => sprite.Update(gameTime);
 
     public virtual void Draw(SpriteBatch spriteBatch) => sprite.Draw(spriteBatch);
 }

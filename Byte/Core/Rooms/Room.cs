@@ -118,6 +118,12 @@ namespace Byte.Rooms
                 }
         }
 
+        public void AddBlock(IBlock block)
+        {
+            ArgumentNullException.ThrowIfNull(block);
+            blocks.Add(block);
+        }
+
         public void AddItem(IItem item)
         {
             ArgumentNullException.ThrowIfNull(item);
@@ -126,13 +132,13 @@ namespace Byte.Rooms
         public void Update(GameTime gametime)
         {
             foreach (AbstractEnemy enemy in enemies)
-            {
-                if (enemy.IsDefeated) GameEvents.RaiseEnemyDefeated(enemy);
                 enemy.Update(gametime);
-            }
+            foreach (AbstractEnemy enemy in enemies.Where(enemy => enemy.IsDefeated))
+                GameEvents.RaiseEnemyKilled(enemy);
             _ = enemies.RemoveAll(enemy => enemy.IsDefeated);
             foreach (IBlock block in blocks)
                 block.Update(gametime);
+            _ = blocks.RemoveAll(block => block is SpellWallBlock { IsExpired: true });
             foreach (IItem item in items)
                 item.Update(gametime);
             _ = items.RemoveAll(item => item.IsCollected);

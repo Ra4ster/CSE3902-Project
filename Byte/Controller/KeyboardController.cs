@@ -64,7 +64,8 @@ public class KeyboardController : IController
     private void RecordAndMatch(KeyEvent e, GameTime gameTime)
     {
         double now = gameTime.ElapsedGameTime.TotalSeconds;
-        _history.Add((e, now));
+        _history.Add((e, now)); // :w
+
         _ = _history.RemoveAll(x => now - x.time > SEQUENCE_TIMEOUT);
 
         foreach (var sequence in _sequences)

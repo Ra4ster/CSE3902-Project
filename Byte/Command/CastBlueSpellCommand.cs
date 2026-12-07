@@ -26,10 +26,9 @@ public class CastBlueSpellCommand : ICommand
         if (lastCast.HasValue && gameTime.TotalGameTime - lastCast.Value < SpellConstants.BLUE_COOLDOWN)
             return;
         lastCast = gameTime.TotalGameTime;
-        ByteGame.soundManager.PlaySound("Recorder");
+        GameEvents.RaiseSpellCast(SpellType.Blue);
         link.IsInvulnerable = true;
         link.currentSprite.Color = Color.DarkBlue;
 
-        GameEvents.RaiseSpellCast(SpellType.Blue, link.Position + UseProjectileCommand.LINK_CENTER_OFFSET);
     }
 }

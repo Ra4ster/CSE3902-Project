@@ -70,5 +70,12 @@ public class BlockFactory
     public IBlock CreateLadderBlock(Vector2 position) => new LadderBlock(CreateSprite(1, 2, position), position);
 
     public IBlock CreateSandBlock(Vector2 position) => new SandBlock(CreateSprite(2, 2, position), position);
+
+    public IBlock CreateSpellWallBlock(Vector2 position, TimeSpan lifetime)
+    {
+        StaticSprite sprite = CreateSprite(0, 2, position);
+        sprite.Color = Color.Gold;
+        return new SpellWallBlock(sprite, position, lifetime);
+    }
 #pragma warning restore S109 // Magic numbers should not be used
 }

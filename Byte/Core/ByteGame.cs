@@ -76,7 +76,7 @@ public abstract class ByteGame : Game
         EnemyCollisionHandler.Register(dispatcher);
 
         GameEvents.TriforcePickedUp += OnTriforcePickedUp;
-        LinkCollisionHandler.PickUpItemEvent += GameEvents.RaiseItemPickedUp;
+        GameEventSounds.Register(soundManager);
     }
 
     private void OnTriforcePickedUp()
@@ -116,7 +116,7 @@ public abstract class ByteGame : Game
     {
         soundManager.LoadSound(Content);
         GameAssets.Load(Content);
-        _ = new AnimationEvents();
+        _ = new AnimationEvents(() => link.Position + UseProjectileCommand.LINK_CENTER_OFFSET);
         statusFont = Content.Load<SpriteFont>("NES");
         SpritePainter = new SpriteBatch(GraphicsDevice);
         drawSystem = new DrawSystem(GraphicsDevice, SpritePainter, statusFont);

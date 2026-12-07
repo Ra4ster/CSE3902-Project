@@ -13,8 +13,6 @@ public static class LinkCollisionHandler
     // Link's hitbox is exactly one tile, so door gaps need some help lining up.
     public const int CornerAssist = 24;
 
-    public static event Action<IItem>? PickUpItemEvent;
-
     public static void Register(CollisionDispatcher dispatcher)
     {
         dispatcher.Register(CollidableTypes.Player, CollidableTypes.Enemy, DamagePlayer);
@@ -44,21 +42,11 @@ public static class LinkCollisionHandler
         if (player is Link link && pickup is IItem item)
         {
             item.Collect();
-            PickUpItemEvent?.Invoke(item);
-            if (item is Rupee)
-                ByteGame.soundManager.PlaySound("Get_Rupee");
-            else if (item is Heart)
-            {
-                ByteGame.soundManager.PlaySound("Get_Heart");
+            GameEvents.RaiseItemPickedUp(item);
+            if (item is Heart)
                 link.Heal(1f);
-            }
             else if (item is Triforce)
-            {
-                ByteGame.soundManager.PlaySound("Fanfare");
                 GameEvents.RaiseTriforcePickedUp();
-            }
-            else
-                ByteGame.soundManager.PlaySound("Get_Item");
         }
     }
 

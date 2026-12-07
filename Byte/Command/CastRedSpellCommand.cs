@@ -30,7 +30,7 @@ public class CastRedSpellCommand : ICommand
             return;
 
         lastCast = gameTime.TotalGameTime;
-        ByteGame.soundManager.PlaySound("MagicalRod");
+        GameEvents.RaiseSpellCast(SpellType.Red);
 
         Vector2 center = link.Position + UseProjectileCommand.LINK_CENTER_OFFSET;
         for (int i = 0; i < SpellConstants.RED_FIREBALL_COUNT; i++)
@@ -43,6 +43,5 @@ public class CastRedSpellCommand : ICommand
             ProjectileManager.Instance.Add(projectileFactory.CreateSpellFireball(spawnPosition, direction));
         }
 
-        GameEvents.RaiseSpellCast(SpellType.Red, link.Position + UseProjectileCommand.LINK_CENTER_OFFSET);
     }
 }
