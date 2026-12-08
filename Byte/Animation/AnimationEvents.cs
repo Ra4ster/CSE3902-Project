@@ -1,4 +1,5 @@
 using Byte.Factory;
+using Byte.Spells;
 using Byte.States;
 using Microsoft.Xna.Framework;
 
@@ -15,7 +16,10 @@ namespace Byte.Animations
             GameEvents.ItemPickedUp += i =>
                 AnimationManager.Instance.Play(factory.CreatePickup(i.BoundingBox.Center.ToVector2()));
             GameEvents.SpellCast += spell =>
-                AnimationManager.Instance.Play(factory.CreateSpellCast(spell, linkCenter()));
+            {
+                if (spell != SpellType.Green)
+                    AnimationManager.Instance.Play(factory.CreateSpellCast(spell, linkCenter()));
+            };
         }
     }
 }

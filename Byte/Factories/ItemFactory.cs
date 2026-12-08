@@ -136,7 +136,7 @@ namespace Byte.Factory
 
         public IItem CreateMap(Vector2 position)
         {
-            Rectangle mapFrame = new Rectangle(80, 0, 8, 16);
+            Rectangle mapFrame = new Rectangle(88, 0, 8, 16);
             StaticSprite mapSprite = new StaticSprite(
                 tileSheet,
                 position,
@@ -149,8 +149,10 @@ namespace Byte.Factory
 
         public IItem CreateCompass(Vector2 position)
         {
-            Rectangle compassFrame = new Rectangle(96, 0, 8, 16);
-            StaticSprite compassSprite = new StaticSprite(
+
+        Rectangle compassFrame = new Rectangle(258, 0, 8, 16);
+
+        StaticSprite compassSprite = new StaticSprite(
                 tileSheet,
                 position,
                 Color.White,
