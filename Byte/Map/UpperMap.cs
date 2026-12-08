@@ -122,14 +122,28 @@ namespace Byte.Map
         public void Draw(SpriteBatch painter, Vector2 offset = default)
         {
             foreach (string roomName in visitedRooms)
+            {
                 if (mapRooms.TryGetValue(roomName, out UpperMapRoom? room))
                     room.Draw(painter, offset);
+            }
 
-            UpperMapRoom? currentRoom = null;
-            if (mapRooms.Count > 0)
-                currentRoom = mapRooms.Values.First();
-            if (currentRoom != null)
-                mapPlayer.Draw(painter, currentRoom.Bounds, offset);
+            if (mapRooms.TryGetValue(currentRoomName, out UpperMapRoom? currentRoom))
+            {
+                Rectangle shiftedBounds = new(
+                    currentRoom.Bounds.X + (int)offset.X,
+                    currentRoom.Bounds.Y + (int)offset.Y,
+                    currentRoom.Bounds.Width,
+                    currentRoom.Bounds.Height);
+
+                int markerSize = Math.Max(2, RoomSize / 3);
+                Rectangle markerBounds = new(
+                    shiftedBounds.X + (shiftedBounds.Width - markerSize) / 2,
+                    shiftedBounds.Y + (shiftedBounds.Height - markerSize) / 2,
+                    markerSize,
+                    markerSize);
+
+                mapPlayer.Draw(painter, markerBounds, Vector2.Zero);
+            }
         }
 
         private static DoorMask ComputeDoorMask(RoomConnection[] connections)

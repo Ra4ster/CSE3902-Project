@@ -123,7 +123,7 @@ namespace Byte.Factory
 
         public IItem CreateKey(Vector2 position)
         {
-            Rectangle keyFrame = new Rectangle(88, 0, 8, 16);
+            Rectangle keyFrame = new Rectangle(240, 0, 8, 16);
             StaticSprite keySprite = new StaticSprite(
                 tileSheet,
                 position,
@@ -150,7 +150,7 @@ namespace Byte.Factory
         public IItem CreateCompass(Vector2 position)
         {
 
-        Rectangle compassFrame = new Rectangle(258, 0, 8, 16);
+        Rectangle compassFrame = new Rectangle(258, 0, 16, 16);
 
         StaticSprite compassSprite = new StaticSprite(
                 tileSheet,
