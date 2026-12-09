@@ -213,7 +213,7 @@ namespace Byte.Player
             if (!IsAttacking)
             {
                 Sword.BeginAttack();
-                ByteGame.soundManager.PlaySound("SwordSlash");
+                ByteGame.soundManager.PlaySound("Sword_Slash");
             }
             this.IsAttacking = true;
             Velocity = new Vector2(0, 0);
