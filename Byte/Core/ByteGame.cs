@@ -261,7 +261,6 @@ public abstract class ByteGame : Game
             StateMachine.ChangeState(new RoomTransitionState(this, door));
         selectionController.Update();
         soundManager.Update();
-        base.Update(gameTime);
         inventoryData.CurrentHalfHearts = (int)(link.Health * HALF_HEARTS_PER_HEART);
     }
 
