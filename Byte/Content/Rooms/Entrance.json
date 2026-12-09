@@ -12,10 +12,14 @@
             "type": "Key",
             "position": [5, 3]
         },
-        {
-            "type": "Bomb",
-            "position": [4, 4]
-        }
+      {
+        "type": "Bomb",
+        "position": [ 4, 4 ]
+      },
+      {
+        "type": "Bomb",
+        "position": [ 5, 4 ]
+      }
     ],
     "doors": [
         {

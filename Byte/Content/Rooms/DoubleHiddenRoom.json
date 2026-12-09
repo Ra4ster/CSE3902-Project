@@ -1,0 +1,50 @@
+{
+  "name": "DoubleHiddenRoom",
+  "background": "room1",
+  "playerSpawn": [ 5, 3 ],
+  "width": 12,
+  "height": 7,
+  "tiles": {
+    
+      "StatueLeft" :[ [ 3, 3 ] ],
+    
+    "StatueRight" : [[8,3]]
+    },
+  "enemies": [
+  ],
+  "items": [
+    {
+      "type": "Rupee",
+      "position": [ 1, 1 ]
+    },
+    {
+      "type": "Rupee",
+      "position": [ 2, 1 ]
+    },
+    {
+      "type": "Rupee",
+      "position": [ 2, 2 ]
+    },
+    {
+      "type": "Rupee",
+      "position": [ 2, 3 ]
+    },
+    {
+      "type": "Rupee",
+      "position": [ 3, 1 ]
+    },
+    {
+      "type": "Key",
+      "position": [ 6, 3 ]
+    }
+  ],
+  "doors": [
+    {
+      "position": [ 6, 6 ],
+      "type": "Blown",
+      "direction": "South",
+      "targetRoom": "Hidden",
+      "arrivalPosition": [ 3, 3 ]
+    }
+  ]
+}

@@ -35,15 +35,56 @@
     {
       "type": "Rupee",
       "position": [ 3, 1 ]
+    },
+    {
+      "type": "Rupee",
+      "position": [ 3, 2 ]
+    },
+    {
+      "type": "Rupee",
+      "position": [ 3, 3 ]
+    },
+    {
+      "type": "Rupee",
+      "position": [ 4, 1 ]
+    },
+    {
+      "type": "Rupee",
+      "position": [ 4, 2 ]
+    },
+    {
+      "type": "Bomb",
+      "position": [ 6, 6 ]
+    },
+    {
+      "type": "Bomb",
+      "position": [ 5, 6 ]
+    },
+    {
+      "type": "Bomb",
+      "position": [ 6, 5 ]
     }
   ],
   "doors": [
     {
-      "position": [11, 3],
+      "position": [ 11, 3 ],
       "direction": "East",
       "type": "Blown",
       "targetRoom": "BatRoom",
-      "arrivalPosition": [0, 3]
+      "arrivalPosition": [ 0, 3 ]
+    },
+
+    {
+      "position": [ 6, 0 ],
+      "direction": "North",
+      "type": "Bombable",
+      "targetRoom": "DoubleHiddenRoom",
+      "arrivalPosition": [ 6, 6 ]
+
+
     }
+
+
+
   ]
 }

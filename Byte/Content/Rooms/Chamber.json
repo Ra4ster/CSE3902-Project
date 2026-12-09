@@ -82,6 +82,7 @@
     },
     {
       "position": [ 11, 3 ],
+      "type": "Locked",
       "direction": "East",
       "targetRoom": "Vault",
       "arrivalPosition": [ 1, 3 ]
