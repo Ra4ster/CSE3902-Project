@@ -11,6 +11,7 @@ public sealed class GameplayState : IGameState
 
     public void Enter()
     {
+        ByteGame.soundManager.ResumeAllSounds();
     }
 
     public void Update(GameTime gameTime)

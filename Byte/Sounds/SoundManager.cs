@@ -276,9 +276,7 @@ namespace Byte.Sounds
                 {
                     soundEffects.RemoveAt(i);
                     if (sound != null)
-                    {
                         sound.Dispose();
-                    }
                 }
             }
         }
@@ -318,45 +316,28 @@ namespace Byte.Sounds
         {
             MediaPlayer.Pause();
             foreach (var sound in soundEffects)
-            {
                 if (sound.State == SoundState.Playing)
-                {
                     sound.Pause();
-                }
-            }
+
             if (LowhealthSound.State == SoundState.Playing)
-            {
                 LowhealthSound.Pause();
-            }
+
             foreach (var boomerangSound in boomerangSounds.Values)
-            {
                 if (boomerangSound.State == SoundState.Playing)
-                {
                     boomerangSound.Pause();
-                }
-            }
         }
         public void UnPauseAllSounds()
         {
             MediaPlayer.Resume();
             foreach (var sound in soundEffects)
-            {
                 if (sound.State == SoundState.Playing)
-                {
                     sound.Resume();
-                }
-            }
+
             if (LowhealthSound.State == SoundState.Playing)
-            {
                 LowhealthSound.Resume();
-            }
             foreach (var boomerangSound in boomerangSounds.Values)
-            {
                 if (boomerangSound.State == SoundState.Playing)
-                {
                     boomerangSound.Resume();
-                }
-            }
         }
     }
 }

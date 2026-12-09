@@ -117,9 +117,12 @@ public abstract class ByteGame : Game
         soundManager.LoadSound(Content);
         GameAssets.Load(Content);
         _ = new AnimationEvents(() => link.Position + UseProjectileCommand.LINK_CENTER_OFFSET);
+
         statusFont = Content.Load<SpriteFont>("NES");
         SpritePainter = new SpriteBatch(GraphicsDevice);
         drawSystem = new DrawSystem(GraphicsDevice, SpritePainter, statusFont);
+
+        soundManager.ResetAudio();
         BuildLevel();
         StateMachine.Start(new GameplayState(this));
 
