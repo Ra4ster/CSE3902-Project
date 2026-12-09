@@ -114,11 +114,12 @@ public abstract class AbstractEnemy : ICollidable, Byte.Drawing.IDrawable
         enemySprite = new MovingAnimatedSprite(texture, ref position, ref velocity, color, sourceRectangles, frameDuration, scale);
     }
 
-    protected AbstractEnemy(ref Vector2 _, ref Vector2 velocity, Rectangle sourceRectangle, float scale = 1.0f)
+    protected AbstractEnemy(ref Vector2 position, ref Vector2 velocity, Rectangle sourceRectangle, float scale = 1.0f)
     {
         size = new Vector2(sourceRectangle.Width, sourceRectangle.Height) * scale;
 
-        this.position = ClampToWindow(this.position);
+        this.position = ClampToWindow(position);
+        this.startPos = this.position;
         this.velocity = velocity;
     }
 
