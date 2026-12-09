@@ -50,7 +50,7 @@ namespace Byte.Rooms
 
             CurrentRoom = room;
             foreach (AbstractEnemy enemy in CurrentRoom.Enemies)
-                if (!enemy.IsDefeated) enemy.position = enemy.startPos;
+                if (!enemy.IsDefeated) enemy.ResetToStart();
             return room.PlayerSpawnPosition;
         }
 
@@ -81,7 +81,7 @@ namespace Byte.Rooms
             CurrentRoom = targetRoom;
 
             foreach (AbstractEnemy enemy in CurrentRoom.Enemies)
-                if (!enemy.IsDefeated) enemy.position = enemy.startPos;
+                if (!enemy.IsDefeated) enemy.ResetToStart();
 
             return door.Data.ArrivalPosition is GridPosition arrivalPosition
                 ? RoomGrid.ToWorld(arrivalPosition)

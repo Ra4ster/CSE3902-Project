@@ -46,15 +46,26 @@ public abstract class AbstractEnemy : ICollidable, Byte.Drawing.IDrawable
     public virtual void OnBlocked(Vector2 correction)
     {
         position += correction;
-        if (enemySprite is MovingAnimatedSprite animatedSprite)
-            animatedSprite.SetPos(position);
-        else if (enemySprite is MovingSprite movingSprite)
-            movingSprite.SetPos(position);
+        SyncSpritePosition();
+    }
+
+    public virtual void ResetToStart()
+    {
+        position = startPos;
+        SyncSpritePosition();
     }
 
     public Vector2 position;
     public Vector2 startPos;
     protected Vector2 velocity;
+
+    private void SyncSpritePosition()
+    {
+        if (enemySprite is MovingAnimatedSprite animatedSprite)
+            animatedSprite.SetPos(position);
+        else if (enemySprite is MovingSprite movingSprite)
+            movingSprite.SetPos(position);
+    }
 
     protected ISprite enemySprite = null!;
     protected abstract void Move(GameTime gameTime);
@@ -98,16 +109,16 @@ public abstract class AbstractEnemy : ICollidable, Byte.Drawing.IDrawable
             size = Vector2.Max(size, new Vector2(frame.Width, frame.Height) * scale);
 
         this.position = ClampToWindow(position);
-        this.startPos = position;
+        this.startPos = this.position;
         this.velocity = velocity;
         enemySprite = new MovingAnimatedSprite(texture, ref position, ref velocity, color, sourceRectangles, frameDuration, scale);
     }
 
-    protected AbstractEnemy(ref Vector2 position, ref Vector2 velocity, Rectangle sourceRectangle, float scale = 1.0f)
+    protected AbstractEnemy(ref Vector2 _, ref Vector2 velocity, Rectangle sourceRectangle, float scale = 1.0f)
     {
         size = new Vector2(sourceRectangle.Width, sourceRectangle.Height) * scale;
 
-        this.position = ClampToWindow(position);
+        this.position = ClampToWindow(this.position);
         this.velocity = velocity;
     }
 

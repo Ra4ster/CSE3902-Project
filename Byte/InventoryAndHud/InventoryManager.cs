@@ -1,12 +1,8 @@
-﻿using Byte.Collidable;
-using Byte.Command;
+﻿using Byte.Command;
 using Byte.Item;
 using Byte.Projectile;
 using Byte.Spells;
 using Byte.States;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Byte.InventoryAndHud
 {
@@ -76,7 +72,7 @@ namespace Byte.InventoryAndHud
             switch (spellType)
             {
                 case SpellType.Red:
-                    inventoryData.HasRedSpell = true; 
+                    inventoryData.HasRedSpell = true;
                     break;
                 case SpellType.Green:
                     inventoryData.HasGreenSpell = true;

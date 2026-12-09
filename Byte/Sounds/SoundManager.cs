@@ -324,7 +324,7 @@ namespace Byte.Sounds
             MediaPlayer.Pause();
 
             foreach (var sound in soundEffects.Append(LowhealthSound))
-                if (sound.State == SoundState.Playing) 
+                if (sound.State == SoundState.Playing)
                 {
                     sound.Pause(); // Boomerang loops are in soundEffects so they do not need to be covered here
                     pausedSounds.Add(sound);
