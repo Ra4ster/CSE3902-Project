@@ -133,7 +133,7 @@
 #begin AssetSheets/SpellSheet.png
 /importer:TextureImporter
 /processor:TextureProcessor
-/processorParam:ColorKeyColor=116,116,116,255
+/processorParam:ColorKeyColor=155,155,155,255
 /processorParam:ColorKeyEnabled=True
 /processorParam:GenerateMipmaps=False
 /processorParam:PremultiplyAlpha=True
