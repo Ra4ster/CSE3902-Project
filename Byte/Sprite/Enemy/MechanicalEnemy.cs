@@ -1,4 +1,3 @@
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -56,10 +55,7 @@ namespace Byte.Sprite.Enemy
                     goingHome = false;
                 }
                 else
-                {
                     goingHome = true;
-                }
-
                 return;
             }
 

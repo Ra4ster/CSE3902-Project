@@ -49,7 +49,7 @@ namespace Byte.Sounds
         public Dictionary<IProjectile, SoundEffectInstance> boomerangSounds
     = new Dictionary<IProjectile, SoundEffectInstance>();
 
-        private reasonly List<SoundEffectInstance> pausedSounds = new();
+        private readonly List<SoundEffectInstance> pausedSounds = new();
         private bool isPaused;
         private bool musicWasPlaying;
 
@@ -320,7 +320,8 @@ namespace Byte.Sounds
         {
             if (isPaused) return;
             isPaused = true;
-            musicWasPlaying = (MEdiaPlayer.State == MediaPlayer.Playing);
+            musicWasPlaying = (MediaPlayer.State == MediaPlayer.Playing);
+            MediaPlayer.Pause();
 
             foreach (var sound in soundEffects.Append(LowhealthSound))
                 if (sound.State == SoundState.Playing) 
@@ -336,15 +337,15 @@ namespace Byte.Sounds
 
             if (musicWasPlaying) MediaPlayer.Resume();
 
-            foreach (var sound in soundEffects)
-                if (!sound.IsDisposed && Sound.State == SoundState.Paused)
+            foreach (var sound in pausedSounds)
+                if (!sound.IsDisposed && sound.State == SoundState.Paused)
                     sound.Resume();
             pausedSounds.Clear();
         }
 
         public void ResetAudio()
         {
-            foreach (SoundEffectInstance sound in SoundEffects)
+            foreach (SoundEffectInstance sound in soundEffects)
             {
                 sound.Stop();
                 sound.Dispose();
@@ -355,5 +356,6 @@ namespace Byte.Sounds
             pausedSounds.Clear();
             isPaused = false;
             PlayMusic();
+        }
     }
 }
