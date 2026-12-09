@@ -320,7 +320,7 @@ namespace Byte.Sounds
         {
             if (isPaused) return;
             isPaused = true;
-            musicWasPlaying = (MediaPlayer.State == MediaPlayer.Playing);
+            musicWasPlaying = (MediaPlayer.State == MediaState.Playing);
             MediaPlayer.Pause();
 
             foreach (var sound in soundEffects.Append(LowhealthSound))
