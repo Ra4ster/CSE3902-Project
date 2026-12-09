@@ -15,11 +15,7 @@ namespace Byte.Animations
                 AnimationManager.Instance.Play(factory.CreateEnemyDeath(e.BoundingBox.Center.ToVector2()));
             GameEvents.ItemPickedUp += i =>
                 AnimationManager.Instance.Play(factory.CreatePickup(i.BoundingBox.Center.ToVector2()));
-            GameEvents.SpellCast += spell =>
-            {
-                if (spell != SpellType.Green)
-                    AnimationManager.Instance.Play(factory.CreateSpellCast(spell, linkCenter()));
-            };
+            GameEvents.SpellCast += spell => AnimationManager.Instance.Play(factory.CreateSpellCast(spell, linkCenter()));
         }
     }
 }

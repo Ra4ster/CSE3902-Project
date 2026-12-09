@@ -24,11 +24,14 @@ namespace Byte.Factory
             Create(GameAssets.Instance.LinkSheet, POOF_FRAMES, HF_TIME, center);
 
         public SpriteAnimation CreateSpellCast(SpellType spell, Vector2 center, Func<Vector2>? follow = null) =>
-            Create(GameAssets.Instance.SpellSheet, SpellFrames(spell), FRAME_TIME, center, follow, SPELL_LIFETIME);
+            Create(GameAssets.Instance.EnemySheet, SpellFrames(spell), FRAME_TIME, center, follow, SPELL_LIFETIME);
 
         private static Rectangle[] SpellFrames(SpellType spell) => spell switch
         {
-            SpellType.Green => new[] { new Rectangle(36, 1, 16, 16) },
+            SpellType.Green => new[] { new Rectangle(371, 11, 16, 16) },
+            SpellType.Red => new[] { new Rectangle(355, 11, 16, 16) },
+            SpellType.Yellow => new[] { new Rectangle(321, 11, 16, 16) },
+            SpellType.Blue => new[] { new Rectangle(338, 11, 16, 16) },
             _ => new[] { new Rectangle(36, 1, 16, 16) }
         };
 
