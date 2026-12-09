@@ -122,7 +122,6 @@ public abstract class ByteGame : Game
         SpritePainter = new SpriteBatch(GraphicsDevice);
         drawSystem = new DrawSystem(GraphicsDevice, SpritePainter, statusFont);
 
-        soundManager.ResetAudio();
         BuildLevel();
         StateMachine.Start(new GameplayState(this));
 
@@ -237,6 +236,7 @@ public abstract class ByteGame : Game
         if (resetRequested)
         {
             resetRequested = false;
+            soundManager.ResetAudio();
             BuildLevel();
             StateMachine.Start(new GameplayState(this));
         }

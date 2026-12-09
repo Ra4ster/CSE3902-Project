@@ -49,6 +49,10 @@ namespace Byte.Sounds
         public Dictionary<IProjectile, SoundEffectInstance> boomerangSounds
     = new Dictionary<IProjectile, SoundEffectInstance>();
 
+        private reasonly List<SoundEffectInstance> pausedSounds = new();
+        private bool isPaused;
+        private bool musicWasPlaying;
+
         public void LoadSound(ContentManager Content)
         {
             SwordSlash = Content.Load<SoundEffect>("Sounds/LOZ_Sword_Slash");
@@ -314,30 +318,42 @@ namespace Byte.Sounds
         }
         public void PauseAllSounds()
         {
-            MediaPlayer.Pause();
-            foreach (var sound in soundEffects)
-                if (sound.State == SoundState.Playing)
-                    sound.Pause();
+            if (isPaused) return;
+            isPaused = true;
+            musicWasPlaying = (MEdiaPlayer.State == MediaPlayer.Playing);
 
-            if (LowhealthSound.State == SoundState.Playing)
-                LowhealthSound.Pause();
-
-            foreach (var boomerangSound in boomerangSounds.Values)
-                if (boomerangSound.State == SoundState.Playing)
-                    boomerangSound.Pause();
+            foreach (var sound in soundEffects.Append(LowhealthSound))
+                if (sound.State == SoundState.Playing) 
+                {
+                    sound.Pause(); // Boomerang loops are in soundEffects so they do not need to be covered here
+                    pausedSounds.Add(sound);
+                }
         }
-        public void UnPauseAllSounds()
+        public void ResumeAllSounds()
         {
-            MediaPlayer.Resume();
-            foreach (var sound in soundEffects)
-                if (sound.State == SoundState.Playing)
-                    sound.Resume();
+            if (!isPaused) return;
+            isPaused = false;
 
-            if (LowhealthSound.State == SoundState.Playing)
-                LowhealthSound.Resume();
-            foreach (var boomerangSound in boomerangSounds.Values)
-                if (boomerangSound.State == SoundState.Playing)
-                    boomerangSound.Resume();
+            if (musicWasPlaying) MediaPlayer.Resume();
+
+            foreach (var sound in soundEffects)
+                if (!sound.IsDisposed && Sound.State == SoundState.Paused)
+                    sound.Resume();
+            pausedSounds.Clear();
         }
+
+        public void ResetAudio()
+        {
+            foreach (SoundEffectInstance sound in SoundEffects)
+            {
+                sound.Stop();
+                sound.Dispose();
+            }
+            soundEffects.Clear();
+            boomerangSounds.Clear();
+            LowhealthSound.Stop();
+            pausedSounds.Clear();
+            isPaused = false;
+            PlayMusic();
     }
 }
