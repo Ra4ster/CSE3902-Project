@@ -102,7 +102,7 @@ namespace Byte
                 ValidateGridPosition(door.Position, data, "door position", source);
                 if (string.IsNullOrWhiteSpace(door.TargetRoom))
                     throw new InvalidDataException($"Room file {source} contains a door without a target room.");
-                if (door.Direction is not ("North" or "South" or "East" or "West"))
+                if (door.Direction is not ("North" or "South" or "East" or "West" or "Stairs"))
                     throw new InvalidDataException(
                         $"Room file {source} contains invalid door direction '{door.Direction}'.");
             }

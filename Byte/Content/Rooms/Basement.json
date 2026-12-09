@@ -1,0 +1,26 @@
+{
+  "name": "Basement",
+  "background": "basement1",
+  "hasFrame": false,
+  "width": 16,
+  "height": 10,
+  "playerSpawn": [5, 3],
+  "tiles": {
+    "Stairs": [[1, 1]]
+  },
+  "enemies": [],
+  "items": [
+    {
+      "type": "Bow",
+      "position": [9, 5]
+    }
+  ],
+  "doors": [
+    {
+      "position": [1, 1],
+      "direction": "Stairs",
+      "targetRoom": "TriforceRoom",
+      "arrivalPosition": [10, 3]
+    }
+  ]
+}

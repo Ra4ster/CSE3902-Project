@@ -29,6 +29,7 @@ namespace Byte.Rooms
         public string Background { get; }
         public Vector2 PlayerSpawnPosition { get; }
         public bool IsStartingRoom { get; }
+        public bool HasFrame { get; }
 
         public IEnumerable<ICollidable> Collidables =>
             blocks.OfType<ICollidable>()
@@ -45,6 +46,7 @@ namespace Byte.Rooms
             Background = data.Background;
             PlayerSpawnPosition = RoomGrid.ToWorld(data.PlayerSpawn);
             IsStartingRoom = data.IsStartingRoom;
+            HasFrame = data.HasFrame;
             Bounds = new Rectangle(0, 0,
             (int)(data.Width * RoomGrid.TILE_WORLD_SIZE),
             (int)(data.Height * RoomGrid.TILE_WORLD_SIZE));
@@ -104,7 +106,7 @@ namespace Byte.Rooms
                 doors.Add(door);
             }
             foreach (DoorDirection direction in Enum.GetValues<DoorDirection>())
-                if (direction != DoorDirection.Default && !doorDirections.Contains(direction))
+                if (HasFrame && direction is not (DoorDirection.Default or DoorDirection.Stairs) && !doorDirections.Contains(direction))
                 {
                     GridPosition position = direction switch
                     {
