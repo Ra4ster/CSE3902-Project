@@ -13,6 +13,8 @@ internal static class HudLayout
     public static readonly Rectangle FullHeartRect = new Rectangle(645, 117, 8, 8);
     public static readonly Rectangle HalfHeartRect = new Rectangle(636, 117, 8, 8);
     public static readonly Rectangle EmptyHeartRect = new Rectangle(627, 117, 8, 8);
+    public static readonly Rectangle MapIconRect = new Rectangle(88, 0, 8, 16);
+    public static readonly Rectangle CompassIconRect = new Rectangle(258, 0, 16, 16);
 
     public const int HeartsPerRow = 8;
     public const int HeartSize = 8;
@@ -22,16 +24,18 @@ internal static class HudLayout
     public const int LowerMapWidth = 87;
     public const int LowerMapHeight = 47;
 
+    public static readonly Vector2 MapInvOffset = new Vector2(44f, 118f);
+    public static readonly Vector2 CompassInvOffset = new Vector2(44f, 150f);
     public static readonly Vector2 RupeesOffset = new Vector2(95f, 16f);
     public static readonly Vector2 KeysOffset = new Vector2(95f, 32f);
     public static readonly Vector2 BombsOffset = new Vector2(95f, 40f);
     public static readonly Vector2 BItemHudOffset = new Vector2(126f, 24f);
     public static readonly Vector2 AItemHudOffset = new Vector2(153f, 24f);
     public static readonly Vector2 HeartsStartOffset = new Vector2(176f, 24f);
-
+    public static readonly Vector2 SpellInventoryOffset = new Vector2(128f, 68f);
     public static readonly Vector2 BItemInvOffset = new Vector2(65f, 50f);
-    public static readonly Vector2 ItemGridOrigin = new Vector2(128f, 45f);
-    public static readonly Vector2 CursorOrigin = new Vector2(125f, 45f);
+    public static readonly Vector2 ItemGridOrigin = new Vector2(128f, 28f);
+    public static readonly Vector2 CursorOrigin = new Vector2(125f, 28f);
     public static readonly Vector2 ItemGridSpacing = new Vector2(24f, 24f);
     public static readonly Vector2 UpperMapOffset = new Vector2(
         864f / GameConstants.SCALE,

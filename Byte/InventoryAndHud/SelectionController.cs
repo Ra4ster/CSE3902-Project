@@ -31,7 +31,8 @@ public class SelectionController
     public void MoveCursor(int dx, int dy)
     {
         int newX = MathHelper.Clamp(CursorGridPosition.X + dx, 0, 3);
-        int newY = MathHelper.Clamp(CursorGridPosition.Y + dy, 0, 1);
+        //int newY = MathHelper.Clamp(CursorGridPosition.Y + dy, 0, 1);
+        int newY = 0;
         CursorGridPosition = new Point(newX, newY);
     }
 
@@ -50,8 +51,10 @@ public class SelectionController
     {
         if (currentKey.IsKeyDown(Keys.Right) && previousKey.IsKeyUp(Keys.Right)) MoveCursor(1, 0);
         if (currentKey.IsKeyDown(Keys.Left) && previousKey.IsKeyUp(Keys.Left)) MoveCursor(-1, 0);
-        if (currentKey.IsKeyDown(Keys.Up) && previousKey.IsKeyUp(Keys.Up)) MoveCursor(0, -1);
-        if (currentKey.IsKeyDown(Keys.Down) && previousKey.IsKeyUp(Keys.Down)) MoveCursor(0, 1);
+
+       //This is old code I will delete but making sure everything works first
+       //if (currentKey.IsKeyDown(Keys.Up) && previousKey.IsKeyUp(Keys.Up)) MoveCursor(0, -1);
+       //if (currentKey.IsKeyDown(Keys.Down) && previousKey.IsKeyUp(Keys.Down)) MoveCursor(0, 1);
 
         if (currentKey.IsKeyDown(Keys.Enter) && previousKey.IsKeyUp(Keys.Enter))
         {

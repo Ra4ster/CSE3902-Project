@@ -204,6 +204,7 @@ public abstract class ByteGame : Game
         HudTextures hudTextures = new HudTextures(
             GameAssets.Instance.ItemSheet,
             GameAssets.Instance.InventorySheet,
+            GameAssets.Instance.SpellSheet,
             statusFont);
         LowerMap lowerMap = new LowerMap(levelRep, hudTextures.MapPixel, HudLayout.GetLowerMapBounds());
         inventoryGraphics = new InventoryAndHUDGraphics(

@@ -1,4 +1,5 @@
 ﻿using Byte.Map;
+using Byte.Spells;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -19,11 +20,11 @@ namespace Byte.InventoryAndHud
             LowerMap lowerMap,
             UpperMap upperMap)
         {
-            this.assets = assets ?? throw new ArgumentNullException(nameof(assets));
-            this.inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
-            this.selectionController = selectionController ?? throw new ArgumentNullException(nameof(selectionController));
-            this.lowerMap = lowerMap ?? throw new ArgumentNullException(nameof(lowerMap));
-            this.upperMap = upperMap ?? throw new ArgumentNullException(nameof(upperMap));
+            this.assets = assets;
+            this.inventory = inventory;
+            this.selectionController = selectionController;
+            this.lowerMap = lowerMap;
+            this.upperMap = upperMap;
         }
 
         public void Draw(SpriteBatch spriteBatch, float slideOffset, string currentRoomName)
@@ -98,9 +99,32 @@ namespace Byte.InventoryAndHud
 
             upperMap.Draw(spriteBatch, HudLayout.ToScreenPos(inventoryPosition, HudLayout.UpperMapOffset));
 
+            DrawCollectedMapAndCompassIcons(spriteBatch, inventoryPosition);
             DrawItem(spriteBatch, selectionController.EquippedItem, HudLayout.ToScreenPos(inventoryPosition, HudLayout.BItemInvOffset));
             DrawCursor(spriteBatch, inventoryPosition);
             DrawSelectableItems(spriteBatch, inventoryPosition);
+            DraweSpells(spriteBatch, inventoryPosition);
+        }
+
+        private void DrawCollectedMapAndCompassIcons(SpriteBatch spriteBatch, Vector2 inventoryPosition)
+        {
+            if (inventory.HasMap)
+            {
+                DrawSprite(
+                    spriteBatch,
+                    assets.ItemSheet,
+                    HudLayout.ToScreenPos(inventoryPosition, HudLayout.MapInvOffset),
+                    HudLayout.MapIconRect);
+            }
+
+            if (inventory.HasCompass)
+            {
+                DrawSprite(
+                    spriteBatch,
+                    assets.ItemSheet,
+                    HudLayout.ToScreenPos(inventoryPosition, HudLayout.CompassInvOffset),
+                    HudLayout.CompassIconRect);
+            }
         }
 
         private void DrawCursor(SpriteBatch spriteBatch, Vector2 inventoryPosition)
@@ -137,6 +161,41 @@ namespace Byte.InventoryAndHud
             if (sourceRect != Rectangle.Empty)
             {
                 DrawSprite(spriteBatch, assets.ItemSheet, screenPosition, sourceRect);
+            }
+
+        }
+
+        private void DraweSpells(SpriteBatch spriteBatch, Vector2 inventoryPosition)
+        {
+            Vector2 basePos = HudLayout.ToScreenPos(inventoryPosition, HudLayout.SpellInventoryOffset);
+            float spacingX = HudLayout.ItemGridSpacing.X * GameConstants.SCALE;
+            int slotIndex = 0;
+
+            if (inventory.HasRedSpell)
+                DrawSpellAtSlot(spriteBatch, SpellType.Red, basePos, spacingX, slotIndex++);
+
+            if (inventory.HasBlueSpell)
+                DrawSpellAtSlot(spriteBatch, SpellType.Blue, basePos, spacingX, slotIndex++);
+
+            if (inventory.HasGreenSpell)
+                DrawSpellAtSlot(spriteBatch, SpellType.Green, basePos, spacingX, slotIndex++);
+
+            if (inventory.HasYellowSpell)
+                DrawSpellAtSlot(spriteBatch, SpellType.Yellow, basePos, spacingX, slotIndex++);
+        }
+
+        private void DrawSpellAtSlot(SpriteBatch spriteBatch, SpellType spellType, Vector2 basePos, float spacingX, int slotIndex)
+        {
+            Vector2 spellPos = basePos + new Vector2(slotIndex * spacingX, 0f);
+            DrawSpell(spriteBatch, spellType, spellPos);
+        }
+
+        private void DrawSpell(SpriteBatch spriteBatch, SpellType spellType, Vector2 screenPosition)
+        {
+            Rectangle sourceRect = HudSpriteGetter.GetSpellRect(spellType);
+            if (sourceRect != Rectangle.Empty)
+            {
+                DrawSprite(spriteBatch, assets.SpellSheet, screenPosition, sourceRect);
             }
         }
 
