@@ -15,7 +15,16 @@ public class ProjectileManager
 
     public void Add(IProjectile projectile) => projectiles.Add(projectile);
 
-    public void Clear() => projectiles.Clear();
+    public void Clear()
+    {
+        foreach (IProjectile projectile in projectiles)
+        {
+            projectile.Expire();
+            if (projectile is Boomerang) // Special case... not sure how else to do this
+                ByteGame.soundManager.StopBoomerangSound(projectile);
+        }
+        projectiles.Clear();
+    }
 
     public void Update(GameTime gameTime)
     {

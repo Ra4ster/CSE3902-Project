@@ -10,6 +10,8 @@ public interface IProjectile : ICollidable
     // true once the projectile is finished and should be removed
     bool IsExpired { get; }
 
+    void Expire();
+
     // True when projectile hits something and should disappear
     bool HasCollided { get; }
     void Update(GameTime gameTime);

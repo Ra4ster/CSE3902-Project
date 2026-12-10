@@ -24,6 +24,7 @@ public sealed class InventoryState : IGameState
     {
         phase = Phase.Opening;
         slideOffset = 0f;
+        ByteGame.soundManager.PauseAllSounds(); // Inventory = no sound
 
         SelectionController selection = game.Selection;
         ICommand cursorUp = new MoveCursorCommand(selection, 0, -1);
@@ -58,13 +59,11 @@ public sealed class InventoryState : IGameState
 
     public void Update(GameTime gameTime)
     {
-        ArgumentNullException.ThrowIfNull(gameTime);
         float step = SlideSpeed * (float)gameTime.ElapsedGameTime.TotalSeconds;
 
         switch (phase)
         {
             case Phase.Opening:
-                ByteGame.soundManager.PauseAllSounds();
                 slideOffset = Math.Min(slideOffset + step, HudLayout.MaxSlideOffset);
                 if (slideOffset >= HudLayout.MaxSlideOffset)
                     phase = Phase.Open;
@@ -75,7 +74,6 @@ public sealed class InventoryState : IGameState
                 break;
 
             case Phase.Closing:
-                ByteGame.soundManager.UnPauseAllSounds();
                 slideOffset -= step;
 
                 if (slideOffset <= 0f)

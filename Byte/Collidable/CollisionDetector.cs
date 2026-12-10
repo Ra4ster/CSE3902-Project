@@ -25,7 +25,7 @@ namespace Byte.Collidable
             }
             return collisions;
         }
-        private CollisionSide GetCollisionSide(
+        internal static CollisionSide GetCollisionSide(
             Rectangle a,
             Rectangle b,
             Rectangle intersection)

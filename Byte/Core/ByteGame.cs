@@ -117,9 +117,11 @@ public abstract class ByteGame : Game
         soundManager.LoadSound(Content);
         GameAssets.Load(Content);
         _ = new AnimationEvents(() => link.Position + UseProjectileCommand.LINK_CENTER_OFFSET);
+
         statusFont = Content.Load<SpriteFont>("NES");
         SpritePainter = new SpriteBatch(GraphicsDevice);
         drawSystem = new DrawSystem(GraphicsDevice, SpritePainter, statusFont);
+
         BuildLevel();
         StateMachine.Start(new GameplayState(this));
 
@@ -234,6 +236,7 @@ public abstract class ByteGame : Game
         if (resetRequested)
         {
             resetRequested = false;
+            soundManager.ResetAudio();
             BuildLevel();
             StateMachine.Start(new GameplayState(this));
         }
@@ -258,7 +261,6 @@ public abstract class ByteGame : Game
             StateMachine.ChangeState(new RoomTransitionState(this, door));
         selectionController.Update();
         soundManager.Update();
-        base.Update(gameTime);
         inventoryData.CurrentHalfHearts = (int)(link.Health * HALF_HEARTS_PER_HEART);
     }
 

@@ -1,4 +1,3 @@
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -56,10 +55,7 @@ namespace Byte.Sprite.Enemy
                     goingHome = false;
                 }
                 else
-                {
                     goingHome = true;
-                }
-
                 return;
             }
 
@@ -78,6 +74,14 @@ namespace Byte.Sprite.Enemy
         {
             base.OnBlocked(correction);
             goingHome = true;
+        }
+
+        public override void ResetToStart()
+        {
+            seeking = 0;
+            goingHome = false;
+            velocity = Vector2.Zero;
+            base.ResetToStart();
         }
 
         protected virtual float GetMovementSpeed(bool goingHome, float currentSpeed, float elapsedSeconds) => MovementSpeed;

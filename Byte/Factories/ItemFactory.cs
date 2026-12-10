@@ -150,15 +150,15 @@ namespace Byte.Factory
         public IItem CreateCompass(Vector2 position)
         {
 
-        Rectangle compassFrame = new Rectangle(258, 0, 16, 16);
+            Rectangle compassFrame = new Rectangle(258, 0, 16, 16);
 
-        StaticSprite compassSprite = new StaticSprite(
-                tileSheet,
-                position,
-                Color.White,
-                compassFrame,
-                5f
-            );
+            StaticSprite compassSprite = new StaticSprite(
+                    tileSheet,
+                    position,
+                    Color.White,
+                    compassFrame,
+                    5f
+                );
             return new Compass(compassSprite, position, ScaledSize(compassFrame, itemSize));
         }
 

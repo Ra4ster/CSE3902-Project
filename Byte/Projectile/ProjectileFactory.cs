@@ -46,7 +46,6 @@ public class ProjectileFactory
         this.bossSheet = bossSheet;
     }
 
-
     public IProjectile CreateArrow(Vector2 position, Vector2 direction)
     {
         ByteGame.soundManager.PlaySound("Arrow_Boomerang");

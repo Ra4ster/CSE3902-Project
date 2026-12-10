@@ -77,7 +77,6 @@ namespace Byte.Sprite.Enemy.Minion
 
             base.Update(gameTime);
 
-
             throwTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
             if (throwTimer >= EnemyConstants.Goriya.THROW_INTERVAL)
             {

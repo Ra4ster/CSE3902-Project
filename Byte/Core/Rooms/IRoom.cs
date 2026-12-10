@@ -18,6 +18,7 @@ namespace Byte.Rooms
         IReadOnlyList<DoorWall> DoorWalls { get; }
         string Name { get; }
         string Background { get; }
+        bool HasFrame { get; }
 
         Rectangle Bounds { get; }
         Vector2 PlayerSpawnPosition { get; }

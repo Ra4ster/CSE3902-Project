@@ -15,6 +15,7 @@ public sealed class PausedState : IGameState
 
     public void Enter()
     {
+        ByteGame.soundManager.PauseAllSounds();
         controls = StateInput.PressOnly(new Dictionary<Keys, ICommand>
         {
             [Keys.P] = new ChangeStateCommand(game.StateMachine, () => new GameplayState(game)),

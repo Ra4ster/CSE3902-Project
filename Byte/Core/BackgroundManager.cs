@@ -19,6 +19,13 @@ namespace Byte
 
         private static Vector2 SCALE_VEC = new Vector2(GameConstants.SCALE);
 
+        private static readonly Dictionary<string, Rectangle> NamedBackgrounds = new(
+                StringComparer.OrdinalIgnoreCase)
+        {
+            ["basement1"] = new Rectangle(2, 997, 256, 160),
+            ["basement2"] = new Rectangle(261, 997, 256, 160),
+        };
+
         public static readonly BackgroundManager _instance = new BackgroundManager();
         public static BackgroundManager Instance => _instance;
 
@@ -30,8 +37,8 @@ namespace Byte
         /// <exception cref="KeyNotFoundException">Thrown if no background exists with that bg name.</exception>
         public Rectangle Map(string bgName)
         {
-            ArgumentNullException.ThrowIfNull(bgName);
-
+            if (NamedBackgrounds.TryGetValue(bgName, out Rectangle named))
+                return named;
             if (!bgName.StartsWith(ROOM_PREFIX, StringComparison.OrdinalIgnoreCase) ||
                 !int.TryParse(
                     bgName.AsSpan(ROOM_PREFIX.Length),
