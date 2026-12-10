@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using Byte.Player;
 using Byte.Projectile;
 using Byte.Rooms;
@@ -12,6 +11,7 @@ namespace Byte.Collidable
     {
         private readonly Link _link;
         private readonly CollisionDispatcher _dispatcher;
+        private readonly CollisionDetector detector = new CollisionDetector();
         private Door? pendingDoor;
 
         public CollisionSystem(
@@ -40,7 +40,7 @@ namespace Byte.Collidable
         {
             // Resolve barriers first, so body and sword contacts use the corrected position.
             foreach (ICollidable block in currentRoom.Blocks.OfType<ICollidable>())
-                DispatchCollisions(new Collection<ICollidable> { _link, block });
+                DispatchPair(_link, block);
             Vector2 roomOffset = RoomLayout.RoomOffset(currentRoom);
             Rectangle visibleWorldBounds = new(
                 (int)-roomOffset.X,
@@ -53,9 +53,9 @@ namespace Byte.Collidable
             foreach (ICollidable block in currentRoom.Blocks.OfType<ICollidable>())
             {
                 foreach (IProjectile projectile in ProjectileManager.Instance.Projectiles)
-                    DispatchCollisions(new Collection<ICollidable> { projectile, block });
+                    DispatchPair(block, projectile);
                 foreach (ICollidable enemy in currentRoom.Enemies)
-                    DispatchCollisions(new Collection<ICollidable> { enemy, block });
+                    DispatchPair(enemy, block);
             }
 
             foreach (Bomb bomb in ProjectileManager.Instance.Projectiles.OfType<Bomb>())
@@ -87,9 +87,21 @@ namespace Byte.Collidable
 
         private void DispatchCollisions(IReadOnlyList<ICollidable> collidables)
         {
-            var detector = new CollisionDetector();
             foreach (var collision in detector.DetectCollisions(collidables))
                 _dispatcher.Dispatch(collision.A, collision.B, collision.Side);
+        }
+
+        private void DispatchPair(ICollidable a, ICollidable b)
+        { // Checks pair without object creation
+            Rectangle boxA = a.BoundingBox;
+            Rectangle boxB = b.BoundingBox;
+            if (!boxA.Intersects(boxB))
+                return;
+
+            CollisionSide side = CollisionDetector.GetCollisionSide(
+                    boxA, boxB,
+                    Rectangle.Intersect(boxA, boxB));
+            _dispatcher.Dispatch(a, b, side);
         }
 
     };

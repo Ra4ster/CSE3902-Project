@@ -18,6 +18,7 @@ namespace Byte.Projectile
 
         public bool IsExpired { get; protected set; }
         bool IProjectile.IsExpired => IsExpired;
+        public void Expire() => IsExpired = true;
         const float half = 2f;
         public virtual Rectangle BoundingBox => new Rectangle(
             (int)(Position.X - size.X / half),

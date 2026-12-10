@@ -76,6 +76,14 @@ namespace Byte.Sprite.Enemy
             goingHome = true;
         }
 
+        public override void ResetToStart()
+        {
+            seeking = 0;
+            goingHome = false;
+            velocity = Vector2.Zero;
+            base.ResetToStart();
+        }
+
         protected virtual float GetMovementSpeed(bool goingHome, float currentSpeed, float elapsedSeconds) => MovementSpeed;
     }
 }

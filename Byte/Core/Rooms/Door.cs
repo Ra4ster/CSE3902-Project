@@ -123,6 +123,8 @@ namespace Byte.Rooms
 
         public void Draw(SpriteBatch painter)
         {
+            if (doorDirection == DoorDirection.Stairs)
+                return; // The stairs tile draws this
             sprite.Draw(painter);
         }
     }

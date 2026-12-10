@@ -10,6 +10,7 @@ namespace Byte.Core.Rooms
         South,
         East,
         West,
+        Stairs,
         Default
     }
 }

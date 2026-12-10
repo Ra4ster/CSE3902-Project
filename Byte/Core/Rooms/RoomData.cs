@@ -19,6 +19,10 @@ namespace Byte.Rooms
         /// </summary>
         public required GridPosition PlayerSpawn { get; set; }
         /// <summary>
+        /// No frame flag for drawing
+        /// </summary>
+        public bool HasFrame { get; set; } = true;
+        /// <summary>
         /// Only one json may have this flag, signifying where to begin.
         /// </summary>
         public bool IsStartingRoom { get; set; }

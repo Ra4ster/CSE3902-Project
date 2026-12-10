@@ -21,9 +21,13 @@ namespace Byte.Map
 
             foreach (IRoom room in manager.Rooms)
             {
-                connections[room.Name] = room.Doors
-                    .Select(door => new RoomConnection(door.TargetRoom, door.doorDirection))
+                List<RoomConnection> mapDoors = room.Doors
+                    .Where(door => door.doorDirection != DoorDirection.Stairs)
+                    .Select(door => new RoomConnection(door.TargetRoom,
+                                door.doorDirection))
                     .ToList();
+                if (mapDoors.Count > 0 || room.Name == StartingRoomName)
+                    connections[room.Name] = mapDoors;
             }
 
             foreach ((string roomName, List<RoomConnection> roomConnections) in connections.ToArray())
