@@ -27,7 +27,7 @@ namespace Byte.Map
         {
             this.pixel = pixel;
             triforceRoomName = rep.RoomNames()
-                .FirstOrDefault(name => string.Equals(name, "TriforceRoom", StringComparison.OrdinalIgnoreCase));
+                .FirstOrDefault(name => name.Contains("Triforce"));
 
             Dictionary<string, Point> positions = BuildRoomPositions(
                 rep,
