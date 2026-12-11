@@ -1,11 +1,13 @@
-
+using System.Linq;
 using Byte.Core.Rooms;
+using Byte.Item;
+using Byte.States;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace Byte.Map
 {
-    public sealed class LowerMap
+    public sealed class LowerMap : IDisposable
     {
         private const int RoomWidth = (int)(10 * GameConstants.SCALE);
         private const int RoomHeight = (int)(4 * GameConstants.SCALE);
@@ -17,9 +19,16 @@ namespace Byte.Map
 
         private readonly Dictionary<string, LowerMapRoom> mapRooms;
         private readonly MapPlayer mapPlayer;
+        private readonly Texture2D pixel;
+        private readonly string? triforceRoomName;
+        private bool hasCompass;
 
         public LowerMap(LevelRepresentation rep, Texture2D pixel, Rectangle canvas)
         {
+            this.pixel = pixel;
+            triforceRoomName = rep.RoomNames()
+                .FirstOrDefault(name => name.Contains("Triforce"));
+
             Dictionary<string, Point> positions = BuildRoomPositions(
                 rep,
                 out Point minBounds,
@@ -49,6 +58,46 @@ namespace Byte.Map
             }
 
             mapPlayer = new MapPlayer(pixel);
+            GameEvents.ItemPickedUp += HandleItemPickedUp;
+        }
+
+        private void HandleItemPickedUp(IItem item)
+        {
+            if (item is Compass)
+                hasCompass = true;
+        }
+
+        public void Draw(SpriteBatch painter, string currentRoomName, Vector2 offset = default, bool showRooms = true)
+        {
+            if (showRooms)
+            {
+                foreach (LowerMapRoom room in mapRooms.Values)
+                    room.Draw(painter, offset);
+            }
+
+            if (hasCompass &&
+                triforceRoomName is not null &&
+                mapRooms.TryGetValue(triforceRoomName, out LowerMapRoom? triforceRoom))
+            {
+                DrawTriforceMarker(painter, triforceRoom.Bounds, offset);
+            }
+
+            if (mapRooms.TryGetValue(currentRoomName, out LowerMapRoom? currentRoom))
+                mapPlayer.Draw(painter, currentRoom.Bounds, offset);
+        }
+
+        private void DrawTriforceMarker(SpriteBatch painter, Rectangle roomBounds, Vector2 offset)
+        {
+            int dotSize = Math.Max(2, (int)(2 * GameConstants.SCALE));
+            int x = (int)(roomBounds.X + (roomBounds.Width - dotSize) / 2f + offset.X);
+            int y = (int)(roomBounds.Y + (roomBounds.Height - dotSize) / 2f + offset.Y);
+
+            painter.Draw(pixel, new Rectangle(x, y, dotSize, dotSize), Color.Red);
+        }
+
+        public void Dispose()
+        {
+            GameEvents.ItemPickedUp -= HandleItemPickedUp;
         }
 
         private static Dictionary<string, Point> BuildRoomPositions(LevelRepresentation representation, out Point min, out Point max)
@@ -97,18 +146,6 @@ namespace Byte.Map
                 positions.Values.Max(position => position.Y));
 
             return positions;
-        }
-
-        public void Draw(SpriteBatch painter, string currentRoomName, Vector2 offset = default, bool showRooms = true)
-        {
-            if (showRooms)
-            {
-                foreach (LowerMapRoom room in mapRooms.Values)
-                    room.Draw(painter, offset);
-            }
-
-            if (mapRooms.TryGetValue(currentRoomName, out LowerMapRoom? currentRoom))
-                mapPlayer.Draw(painter, currentRoom.Bounds, offset);
         }
 
         private static Point FindFreePosition(Point desired, HashSet<Point> occupied)
