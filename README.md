@@ -53,11 +53,19 @@ dotnet run --project Tests/CollisionChecks
 - **Reset Game:** `R` (Full level reload from the room data files)
 - **Quit:** `Q`
 
-**Unlock Spells**
+**Spells**
+Unlock Spells:
 Red = Up, Left, Down, Right, Left
 Green = Down, Down, Up, Up, Right,
 Yellow = Left, Right, Left, Right, Up,
 Blue = Right, Up, Right, Down, Down
+
+Use Spells:
+Once spells are unlocked, you can use the number keys to utilize them.
+Red: 1
+Blue: 2
+Green: 3
+Yellow: 4
 
 ## Documents
 
