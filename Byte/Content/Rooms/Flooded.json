@@ -75,7 +75,11 @@
     },
     {
       "type": "Stalfos",
-      "position": [10, 1]
+      "position": [10, 1],
+      "path": [
+        [10, 1],
+        [10, 3]
+      ]
     }
   ],
   "items": [
