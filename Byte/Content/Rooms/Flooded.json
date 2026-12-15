@@ -2,6 +2,7 @@
   "name": "Flooded",
   "background": "room10",
   "playerSpawn": [6, 6],
+  "mapPosition": [0, -4],
   "width": 12,
   "height": 7,
   "tiles": {

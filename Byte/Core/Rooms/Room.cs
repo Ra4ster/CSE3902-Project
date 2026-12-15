@@ -18,6 +18,8 @@ namespace Byte.Rooms
         private readonly List<Door> doors = [];
         private readonly List<DoorWall> doorWalls = [];
 
+        public GridPosition? MapPosition { get; set; }
+
         public Rectangle Bounds { get; }
 
         public IReadOnlyList<AbstractEnemy> Enemies => enemies;
@@ -44,6 +46,7 @@ namespace Byte.Rooms
         {
             Name = data.Name;
             Background = data.Background;
+            MapPosition = data.MapPosition;
             PlayerSpawnPosition = RoomGrid.ToWorld(data.PlayerSpawn);
             IsStartingRoom = data.IsStartingRoom;
             HasFrame = data.HasFrame;

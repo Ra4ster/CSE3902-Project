@@ -30,6 +30,11 @@ namespace Byte.Rooms
         public required int Height { get; set; }
 
         /// <summary>
+        /// Tells the map where to place this.
+        /// </summary>
+        public GridPosition? MapPosition { get; set; }
+
+        /// <summary>
         /// Stores a dictionary of every block's location.
         /// </summary>
         public Dictionary<string, List<GridPosition>> Tiles { get; set; } = [];

@@ -2,6 +2,7 @@
   "name": "Wallmasters",
   "background": "room9",
   "playerSpawn": [0, 3],
+  "mapPosition": [2, -3],
   "width": 12,
   "height": 7,
   "tiles": {

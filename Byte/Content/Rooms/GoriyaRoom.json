@@ -2,6 +2,7 @@
   "name": "GoriyaRoom",
   "background": "room14",
   "playerSpawn": [6, 6],
+  "mapPosition": [0, -5],
   "width": 12,
   "height": 7,
   "tiles": {

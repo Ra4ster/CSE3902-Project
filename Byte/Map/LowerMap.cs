@@ -1,5 +1,3 @@
-using System.Linq;
-using Byte.Core.Rooms;
 using Byte.Item;
 using Byte.States;
 using Microsoft.Xna.Framework;
@@ -15,8 +13,6 @@ namespace Byte.Map
         private const int HorizontalStep = RoomWidth + RoomGap;
         private const int VerticalStep = RoomHeight + RoomGap;
 
-        private static readonly Point[] SearchDirections = [new(0, -1), new(1, 0), new(0, 1), new(-1, 0)];
-
         private readonly Dictionary<string, LowerMapRoom> mapRooms;
         private readonly MapPlayer mapPlayer;
         private readonly Texture2D pixel;
@@ -29,11 +25,9 @@ namespace Byte.Map
             triforceRoomName = rep.RoomNames()
                 .FirstOrDefault(name => name.Contains("Triforce"));
 
-            Dictionary<string, Point> positions = BuildRoomPositions(
-                rep,
-                out Point minBounds,
-                out Point maxBounds
-            );
+            var positions = rep.Positions;
+            Point minBounds = new(positions.Values.Min(p => p.X), positions.Values.Min(p => p.Y));
+            Point maxBounds = new(positions.Values.Max(p => p.X), positions.Values.Max(p => p.Y));
 
             int layoutWidth = (maxBounds.X - minBounds.X) * HorizontalStep + RoomWidth;
             int layoutHeight = (maxBounds.Y - minBounds.Y) * VerticalStep + RoomHeight;
@@ -100,86 +94,5 @@ namespace Byte.Map
             GameEvents.ItemPickedUp -= HandleItemPickedUp;
         }
 
-        private static Dictionary<string, Point> BuildRoomPositions(LevelRepresentation representation, out Point min, out Point max)
-        {
-            Dictionary<string, Point> positions = new(StringComparer.Ordinal)
-            {
-                [representation.StartingRoomName] = Point.Zero
-            };
-
-            HashSet<Point> occupied = [Point.Zero];
-            Queue<string> pending = new();
-            pending.Enqueue(representation.StartingRoomName);
-
-            while (pending.TryDequeue(out string? roomName))
-            {
-                Point roomPosition = positions[roomName];
-                foreach (RoomConnection connection in representation.ConnectionsOf(roomName))
-                {
-                    if (positions.ContainsKey(connection.TargetRoom))
-                        continue;
-
-                    Point desiredPosition = roomPosition + DirectionOffset(connection.Direction);
-                    Point targetPosition = FindFreePosition(desiredPosition, occupied);
-
-                    positions.Add(connection.TargetRoom, targetPosition);
-                    _ = occupied.Add(targetPosition);
-                    pending.Enqueue(connection.TargetRoom);
-                }
-            }
-
-            foreach (string roomName in representation.RoomNames())
-            {
-                if (positions.ContainsKey(roomName))
-                    continue;
-
-                Point position = FindFreePosition(Point.Zero, occupied);
-                positions.Add(roomName, position);
-                _ = occupied.Add(position);
-            }
-
-            min = new Point(
-                positions.Values.Min(position => position.X),
-                positions.Values.Min(position => position.Y));
-            max = new Point(
-                positions.Values.Max(position => position.X),
-                positions.Values.Max(position => position.Y));
-
-            return positions;
-        }
-
-        private static Point FindFreePosition(Point desired, HashSet<Point> occupied)
-        {
-            if (!occupied.Contains(desired))
-                return desired;
-
-            Queue<Point> candidates = new();
-            HashSet<Point> visited = [desired]; // is occupied
-            candidates.Enqueue(desired);
-
-            while (candidates.TryDequeue(out Point candidate))
-            {
-                if (!occupied.Contains(candidate))
-                    return candidate;
-
-                foreach (Point direction in SearchDirections)
-                {
-                    Point next = candidate + direction;
-                    if (visited.Add(next))
-                        candidates.Enqueue(next);
-                }
-            }
-
-            throw new InvalidOperationException("Could not place room on map.");
-        }
-
-        private static Point DirectionOffset(DoorDirection dir) => dir switch
-        {
-            DoorDirection.North => new Point(0, -1),
-            DoorDirection.South => new Point(0, 1),
-            DoorDirection.East => new Point(1, 0),
-            DoorDirection.West => new Point(-1, 0),
-            _ => Point.Zero
-        };
     }
 }

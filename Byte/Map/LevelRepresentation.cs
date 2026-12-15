@@ -1,5 +1,6 @@
 using Byte.Core.Rooms;
 using Byte.Rooms;
+using Microsoft.Xna.Framework;
 
 namespace Byte.Map
 {
@@ -11,11 +12,15 @@ namespace Byte.Map
 
         public string StartingRoomName { get; }
 
+        public IReadOnlyDictionary<string, Point> Positions { get; }
+
         public LevelRepresentation(RoomManager manager)
         {
-            ArgumentNullException.ThrowIfNull(manager);
-
             StartingRoomName = manager.CurrentRoom.Name;
+
+            Positions = manager.Rooms
+                .Where(r => r.MapPosition is not null)
+                .ToDictionary(r => r.Name, r => new Point(r.MapPosition!.Value.X, r.MapPosition.Value.Y));
 
             Dictionary<string, List<RoomConnection>> connections = new(StringComparer.OrdinalIgnoreCase);
 

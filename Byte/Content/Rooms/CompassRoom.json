@@ -2,6 +2,7 @@
   "name": "CompassRoom",
   "background": "room6",
   "playerSpawn": [0, 3],
+  "mapPosition": [1, -2],
   "width": 12,
   "height": 7,
   "tiles": {

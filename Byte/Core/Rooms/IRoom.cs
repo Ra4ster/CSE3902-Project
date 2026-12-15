@@ -19,6 +19,8 @@ namespace Byte.Rooms
         string Name { get; }
         string Background { get; }
         bool HasFrame { get; }
+        public GridPosition? MapPosition { get; set; }
+
 
         Rectangle Bounds { get; }
         Vector2 PlayerSpawnPosition { get; }

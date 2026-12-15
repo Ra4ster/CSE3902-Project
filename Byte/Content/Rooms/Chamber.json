@@ -2,6 +2,7 @@
   "name": "Chamber",
   "background": "room3",
   "playerSpawn": [1, 2],
+  "mapPosition": [1, 0],
   "width": 12,
   "height": 7,
   "tiles": {
