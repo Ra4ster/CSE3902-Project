@@ -2,6 +2,7 @@
   "name": "BatRoom",
   "background": "room1",
   "playerSpawn": [1, 3],
+  "mapPosition": [-1, 0],
   "width": 12,
   "height": 7,
   "tiles": {},

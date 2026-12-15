@@ -2,16 +2,35 @@
   "name": "Vault",
   "background": "room11",
   "playerSpawn": [1, 2],
+  "mapPosition": [2, -4],
   "width": 12,
   "height": 7,
   "tiles": {
     "Keystone": [
-      [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
-      [8, 1], [9, 1], [10, 1], [11, 1],
-      [10, 2], [11, 2],
-      [10, 4], [11, 4],
-      [8, 5], [9, 5], [10, 5], [11, 5],
-      [6, 6], [7, 6], [8, 6], [9, 6], [10, 6], [11, 6]
+      [6, 0],
+      [7, 0],
+      [8, 0],
+      [9, 0],
+      [10, 0],
+      [11, 0],
+      [8, 1],
+      [9, 1],
+      [10, 1],
+      [11, 1],
+      [10, 2],
+      [11, 2],
+      [10, 4],
+      [11, 4],
+      [8, 5],
+      [9, 5],
+      [10, 5],
+      [11, 5],
+      [6, 6],
+      [7, 6],
+      [8, 6],
+      [9, 6],
+      [10, 6],
+      [11, 6]
     ]
   },
   "enemies": [
@@ -26,16 +45,16 @@
   ],
   "doors": [
     {
-      "position": [ 0, 3 ],
+      "position": [0, 3],
       "direction": "West",
       "targetRoom": "Chamber",
-      "arrivalPosition": [ 10, 3 ]
+      "arrivalPosition": [10, 3]
     },
     {
-      "position": [ 11, 3 ],
+      "position": [11, 3],
       "direction": "East",
       "targetRoom": "TriforceRoom",
-      "arrivalPosition": [ 1, 3 ]
+      "arrivalPosition": [1, 3]
     }
   ]
 }

@@ -2,6 +2,7 @@
   "name": "TriforceRoom",
   "background": "room11",
   "playerSpawn": [1, 2],
+  "mapPosition": [3, -4],
   "width": 12,
   "height": 7,
   "tiles": {
@@ -45,12 +46,6 @@
       "direction": "West",
       "targetRoom": "Vault",
       "arrivalPosition": [10, 3]
-    },
-    {
-      "position": [11, 3],
-      "direction": "Stairs",
-      "targetRoom": "Basement",
-      "arrivalPosition": [3, 1]
     }
   ]
 }

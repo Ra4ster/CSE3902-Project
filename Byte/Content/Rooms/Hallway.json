@@ -2,6 +2,7 @@
   "name": "Hallway",
   "background": "room4",
   "playerSpawn": [0, 5],
+  "mapPosition": [0, -1],
   "width": 12,
   "height": 7,
   "tiles": {

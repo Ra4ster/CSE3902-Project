@@ -2,6 +2,7 @@
   "name": "Flooded",
   "background": "room10",
   "playerSpawn": [6, 6],
+  "mapPosition": [0, -4],
   "width": 12,
   "height": 7,
   "tiles": {
@@ -74,7 +75,11 @@
     },
     {
       "type": "Stalfos",
-      "position": [10, 1]
+      "position": [10, 1],
+      "path": [
+        [10, 1],
+        [10, 3]
+      ]
     }
   ],
   "items": [

@@ -2,6 +2,7 @@
   "name": "DiamondRoom",
   "background": "room13",
   "playerSpawn": [11, 3],
+  "mapPosition": [-1, -5],
   "width": 12,
   "height": 7,
   "tiles": {
@@ -45,7 +46,7 @@
       "position": [6, 3],
       "direction": "Stairs",
       "targetRoom": "Basement",
-      "arrivalPosition": [3, 0]
+      "arrivalPosition": [3, 1]
     }
   ]
 }

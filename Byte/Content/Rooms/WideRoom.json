@@ -2,6 +2,7 @@
   "name": "WideRoom",
   "background": "room5",
   "playerSpawn": [0, 5],
+  "mapPosition": [0, -2],
   "width": 12,
   "height": 7,
   "tiles": {

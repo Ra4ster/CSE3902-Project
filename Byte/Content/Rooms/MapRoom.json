@@ -2,6 +2,7 @@
   "name": "MapRoom",
   "background": "room8",
   "playerSpawn": [0, 3],
+  "mapPosition": [0, -3],
   "width": 12,
   "height": 7,
   "tiles": {

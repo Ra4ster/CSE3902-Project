@@ -39,6 +39,7 @@ Each frame, `Program.Update` first polls the controllers, which run the commands
 {
   "name": "Demo",
   "background": "room1",
+  "mapPosition": [0, 0],
   "isStartingRoom": true,
   "playerSpawn": [1, 1],
   "width": 6,
@@ -168,13 +169,13 @@ Waypoints and wander targets are clamped to the window too, so an enemy never ge
 
 **Pattern: Strategy.** Each pair of object types gets its own handler. Anything that can touch something implements `ICollidable`, which is just a `BoundingBox` plus a `CollisionProperties` (type string, `BlocksPlayer`, `DamagesPlayer`, `DamagesEnemies`, and an optional `OnCollide` callback). `CollisionDetector` takes a list of collidables and returns every pair that overlaps, along with which side they hit on (whichever overlap axis is smaller). `CollisionDispatcher` maps a `(typeA, typeB)` pair to one `CollisionHandler` and registers the flipped pair for you, so a rule only has to be written once. `LinkCollisionHandler.Register` sets up the rules we have so far:
 
-| Pair | What happens |
-|---|---|
-| Player / Block | If the block has `BlocksPlayer`, Link gets pushed back out on the side he hit. If he only clipped the corner by 24 px or less he gets nudged sideways instead, which is what makes one-tile door gaps passable. |
-| Player / Enemy | `Link.TakeDamage()`: lose 1 HP, flash red, 0.5 s invulnerable. |
-| Sword / Enemy | `SwordHitbox.Hit` hurts an enemy once per swing. At 0 HP the room drops it. |
-| Player / ItemPickup | `IItem.Collect()`, the room drops the item next update. |
-| Player / Door | The door's `OnCollide` remembers the door, and the room switch happens after dispatch. |
+| Pair                | What happens                                                                                                                                                                                                    |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Player / Block      | If the block has `BlocksPlayer`, Link gets pushed back out on the side he hit. If he only clipped the corner by 24 px or less he gets nudged sideways instead, which is what makes one-tile door gaps passable. |
+| Player / Enemy      | `Link.TakeDamage()`: lose 1 HP, flash red, 0.5 s invulnerable.                                                                                                                                                  |
+| Sword / Enemy       | `SwordHitbox.Hit` hurts an enemy once per swing. At 0 HP the room drops it.                                                                                                                                     |
+| Player / ItemPickup | `IItem.Collect()`, the room drops the item next update.                                                                                                                                                         |
+| Player / Door       | The door's `OnCollide` remembers the door, and the room switch happens after dispatch.                                                                                                                          |
 
 `Program.ProcessCollisions` runs right after `Link.Update`. Blocks go first so everything after sees Link's corrected position, then he is clamped to the window, then one dispatch over Link, the sword hitbox, and the current room's enemies, items and doors. The sword is its own `ICollidable` (`SwordHitbox`) and only has a box during the active swing frames, so a sword hit can't be confused with Link bumping into something.
 
@@ -184,4 +185,3 @@ Waypoints and wander targets are clamped to the window too, so an enemy never ge
 - Enemies clamp to the window, not to the room's walls.
 - There is no camera. Rooms draw in the fixed 1600×1600 space and a door is a hard cut to the next room.
 - `Link` still has its own frame rectangles instead of getting them from a sprite factory.
-

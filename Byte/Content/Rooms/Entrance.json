@@ -3,6 +3,7 @@
   "isStartingRoom": true,
   "background": "room2",
   "playerSpawn": [6, 6],
+  "mapPosition": [0, 0],
   "width": 12,
   "height": 7,
   "tiles": {
