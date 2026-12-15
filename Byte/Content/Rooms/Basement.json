@@ -86,7 +86,7 @@
     {
       "position": [3, 0],
       "direction": "Stairs",
-      "targetRoom": "TriforceRoom",
+      "targetRoom": "DiamondRoom",
       "arrivalPosition": [10, 3]
     }
   ]

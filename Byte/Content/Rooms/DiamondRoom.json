@@ -46,7 +46,7 @@
       "position": [6, 3],
       "direction": "Stairs",
       "targetRoom": "Basement",
-      "arrivalPosition": [3, 0]
+      "arrivalPosition": [3, 1]
     }
   ]
 }
