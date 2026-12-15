@@ -74,7 +74,7 @@ Hitbox colors: red is Link, yellow is the sword, green is a wall, light green is
 ## Features
 
 <div align="center">
-<img alt="Screenshot of room with Stalfos" src="Documentation/Inventory.png" width="750" />
+<img alt="Screenshot of inventory with maps" src="Documentation/Inventory.png" width="750" />
 </div>
 
 ### Dungeon
