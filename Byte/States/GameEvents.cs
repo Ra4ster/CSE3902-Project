@@ -38,4 +38,8 @@ public static class GameEvents
     public static void RaiseSpellUnlocked(SpellType spell) => SpellUnlocked?.Invoke(spell);
 
     public static void RaiseSpellCast(SpellType spell) => SpellCast?.Invoke(spell);
+
+    public static event Action<Door>? DoorBumped;
+
+    public static void RaiseDoorBumped(Door door) => DoorBumped?.Invoke(door);
 }
