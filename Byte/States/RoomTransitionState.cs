@@ -77,7 +77,6 @@ public sealed class RoomTransitionState : IGameState
             game.link.Velocity = Vector2.Zero;
             ProjectileManager.Instance.Clear();
             game.upperMap?.OnRoomEntered(game.Rooms.CurrentRoom.Name);
-            game.PlayRoomEntryAnimations(toRoom);
         }
         else
         {

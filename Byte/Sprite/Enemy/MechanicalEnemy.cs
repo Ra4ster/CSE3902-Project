@@ -30,6 +30,9 @@ namespace Byte.Sprite.Enemy
 
         public override void Update(GameTime gameTime)
         {
+            if (IsSpawning)
+                return;
+
             Move(gameTime);
 
             MovingSprite movingSprite = (MovingSprite)enemySprite;

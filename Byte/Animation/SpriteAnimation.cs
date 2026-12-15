@@ -9,16 +9,23 @@ namespace Byte.Animations
         private readonly MovingAnimatedSprite sprite;
         private Func<Vector2>? followTarget { get; }
         private readonly float? lifetime;
+        private readonly Action? onFinished;
         private float elapsed;
+        private bool completionInvoked;
 
         public bool IsFinished => lifetime is float max ? elapsed >= max : sprite.IsFinished;
 
-        public SpriteAnimation(MovingAnimatedSprite sprite, Func<Vector2>? followTarget = null, float? lifetime = null)
+        public SpriteAnimation(
+            MovingAnimatedSprite sprite,
+            Func<Vector2>? followTarget = null,
+            float? lifetime = null,
+            Action? onFinished = null)
         {
             ArgumentNullException.ThrowIfNull(sprite);
             this.sprite = sprite;
             this.followTarget = followTarget;
             this.lifetime = lifetime;
+            this.onFinished = onFinished;
             this.sprite.loopAnimation = lifetime is not null; // Play once
         }
 
@@ -28,6 +35,12 @@ namespace Byte.Animations
             if (followTarget is not null)
                 sprite.SetPos(followTarget());
             sprite.Update(gameTime);
+
+            if (IsFinished && !completionInvoked)
+            {
+                completionInvoked = true;
+                onFinished?.Invoke();
+            }
         }
 
         public void Draw(SpriteBatch painter)

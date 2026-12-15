@@ -18,6 +18,9 @@ namespace Byte.Sprite.Enemy.Minion
 
         public override void Update(GameTime gameTime)
         {
+            if (IsSpawning)
+                return;
+
             base.Update(gameTime);
 
             flipTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;

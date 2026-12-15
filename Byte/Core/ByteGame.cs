@@ -123,7 +123,6 @@ public abstract class ByteGame : Game
         drawSystem = new DrawSystem(GraphicsDevice, SpritePainter, statusFont);
 
         BuildLevel();
-        PlayRoomEntryAnimations(roomManager.CurrentRoom);
         StateMachine.Start(new GameplayState(this));
 
         soundManager.PlayMusic();
@@ -160,15 +159,6 @@ public abstract class ByteGame : Game
         link.Velocity = Vector2.Zero;
         ProjectileManager.Instance.Clear();
         upperMap?.OnRoomEntered(roomManager.CurrentRoom.Name);
-        PlayRoomEntryAnimations(roomManager.CurrentRoom);
-
-    }
-
-    internal void PlayRoomEntryAnimations(IRoom room)
-    {
-        foreach (var enemy in room.Enemies)
-            if (!enemy.IsDefeated)
-                GameEvents.RaiseEnemySpawned(enemy);
     }
 
     /// <summary>
@@ -247,7 +237,6 @@ public abstract class ByteGame : Game
             resetRequested = false;
             soundManager.ResetAudio();
             BuildLevel();
-            PlayRoomEntryAnimations(roomManager.CurrentRoom);
             StateMachine.Start(new GameplayState(this));
         }
 

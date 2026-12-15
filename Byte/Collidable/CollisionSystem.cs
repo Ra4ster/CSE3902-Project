@@ -2,6 +2,7 @@ using Byte.Player;
 using Byte.Projectile;
 using Byte.Rooms;
 using Byte.Sounds;
+using Byte.Sprite.Enemy;
 using Microsoft.Xna.Framework;
 
 namespace Byte.Collidable
@@ -54,8 +55,9 @@ namespace Byte.Collidable
             {
                 foreach (IProjectile projectile in ProjectileManager.Instance.Projectiles)
                     DispatchPair(block, projectile);
-                foreach (ICollidable enemy in currentRoom.Enemies)
-                    DispatchPair(enemy, block);
+                foreach (AbstractEnemy enemy in currentRoom.Enemies)
+                    if (!enemy.IsSpawning)
+                        DispatchPair(enemy, block);
             }
 
             foreach (Bomb bomb in ProjectileManager.Instance.Projectiles.OfType<Bomb>())
@@ -70,7 +72,7 @@ namespace Byte.Collidable
             }
 
             var collidables = new List<ICollidable> { _link };
-            collidables.AddRange(currentRoom.Enemies);
+            collidables.AddRange(currentRoom.Enemies.Where(enemy => !enemy.IsSpawning));
             collidables.AddRange(currentRoom.Items);
             collidables.AddRange(currentRoom.Doors);
             collidables.AddRange(ProjectileManager.Instance.Projectiles);

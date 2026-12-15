@@ -13,8 +13,19 @@ namespace Byte.Animations
         {
             GameEvents.EnemyKilled += e =>
                 AnimationManager.Instance.Play(factory.CreateEnemyDeath(e.BoundingBox.Center.ToVector2()));
-            GameEvents.EnemySpawned += e =>
-                AnimationManager.Instance.Play(factory.CreateEnemySpawn(e.BoundingBox.Center.ToVector2()));
+            GameEvents.RoomEntered += room =>
+            {
+                foreach (var enemy in room.Enemies)
+                {
+                    if (enemy.IsDefeated)
+                        continue;
+
+                    enemy.BeginSpawn();
+                    AnimationManager.Instance.Play(factory.CreateEnemySpawn(
+                        enemy.BoundingBox.Center.ToVector2(),
+                        enemy.CompleteSpawn));
+                }
+            };
             GameEvents.ItemPickedUp += i =>
                 AnimationManager.Instance.Play(factory.CreatePickup(i.BoundingBox.Center.ToVector2()));
             GameEvents.SpellCast += spell => AnimationManager.Instance.Play(factory.CreateSpellCast(spell, linkCenter()));

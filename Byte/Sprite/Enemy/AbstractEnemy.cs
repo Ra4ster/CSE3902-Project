@@ -16,6 +16,7 @@ public abstract class AbstractEnemy : ICollidable, Byte.Drawing.IDrawable
     private float damageTimer;
     public int Health => health;
     public bool IsDefeated => health <= 0;
+    public bool IsSpawning { get; private set; }
     public bool IsDamaged => damageTimer > 0;
     public Rectangle BoundingBox => new Rectangle((int)position.X, (int)position.Y, (int)size.X, (int)size.Y);
 
@@ -37,6 +38,10 @@ public abstract class AbstractEnemy : ICollidable, Byte.Drawing.IDrawable
     }
 
     public void Defeat() => health = 0;
+
+    public void BeginSpawn() => IsSpawning = true;
+
+    public void CompleteSpawn() => IsSpawning = false;
 
     public void UpdateDamage(GameTime gameTime)
         => damageTimer = Math.Max(0, damageTimer - (float)gameTime.ElapsedGameTime.TotalSeconds);
@@ -75,6 +80,9 @@ public abstract class AbstractEnemy : ICollidable, Byte.Drawing.IDrawable
 
     public virtual void Draw(SpriteBatch spriteBatch)
     {
+        if (IsSpawning)
+            return;
+
         Color originalColor = enemySprite.Color;
         if (IsDamaged) enemySprite.Color = Color.Red;
         enemySprite.Draw(spriteBatch);
@@ -83,6 +91,9 @@ public abstract class AbstractEnemy : ICollidable, Byte.Drawing.IDrawable
 
     public virtual void Update(GameTime gameTime)
     {
+        if (IsSpawning)
+            return;
+
         UpdateDamage(gameTime);
         Move(gameTime);
 
