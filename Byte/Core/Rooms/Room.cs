@@ -33,7 +33,7 @@ namespace Byte.Rooms
 
         public IEnumerable<ICollidable> Collidables =>
             blocks.OfType<ICollidable>()
-                .Concat(enemies)
+                .Concat(enemies.Where(enemy => !enemy.IsSpawning))
                 .Concat(items)
                 .Concat(doors);
 

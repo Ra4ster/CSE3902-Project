@@ -172,7 +172,6 @@ public abstract class ByteGame : Game
         link.Velocity = Vector2.Zero;
         ProjectileManager.Instance.Clear();
         upperMap?.OnRoomEntered(roomManager.CurrentRoom.Name);
-
     }
 
     /// <summary>

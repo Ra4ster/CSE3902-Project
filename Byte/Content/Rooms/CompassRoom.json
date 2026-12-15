@@ -1,0 +1,63 @@
+{
+  "name": "CompassRoom",
+  "background": "room6",
+  "playerSpawn": [0, 3],
+  "width": 12,
+  "height": 7,
+  "tiles": {
+    "Keystone": [
+      [2, 1],
+      [2, 5],
+      [9, 1],
+      [9, 5]
+    ]
+  },
+  "enemies": [
+    {
+      "type": "Keese",
+      "position": [3, 6]
+    },
+    {
+      "type": "Keese",
+      "position": [6, 2]
+    },
+    {
+      "type": "Keese",
+      "position": [6, 4]
+    },
+    {
+      "type": "Keese",
+      "position": [8, 2]
+    },
+    {
+      "type": "Keese",
+      "position": [8, 4]
+    },
+    {
+      "type": "Keese",
+      "position": [10, 1]
+    },
+    {
+      "type": "Keese",
+      "position": [10, 5]
+    },
+    {
+      "type": "Keese",
+      "position": [11, 3]
+    }
+  ],
+  "items": [
+    {
+      "type": "Compass",
+      "position": [10, 3]
+    }
+  ],
+  "doors": [
+    {
+      "position": [0, 3],
+      "direction": "West",
+      "targetRoom": "WideRoom",
+      "arrivalPosition": [11, 3]
+    }
+  ]
+}

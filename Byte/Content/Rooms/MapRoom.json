@@ -1,0 +1,70 @@
+{
+  "name": "MapRoom",
+  "background": "room8",
+  "playerSpawn": [0, 3],
+  "width": 12,
+  "height": 7,
+  "tiles": {
+    "Keystone": [
+      [1, 1],
+      [2, 1],
+      [1, 5],
+      [2, 5],
+      [9, 1],
+      [10, 1],
+      [9, 5],
+      [10, 5]
+    ]
+  },
+  "items": [
+    {
+      "type": "Map",
+      "position": [10, 3]
+    }
+  ],
+  "enemies": [
+    {
+      "type": "Gel",
+      "position": [3, 6]
+    },
+    {
+      "type": "Gel",
+      "position": [6, 2]
+    },
+    {
+      "type": "Gel",
+      "position": [6, 4]
+    },
+    {
+      "type": "Gel",
+      "position": [8, 2]
+    },
+    {
+      "type": "Gel",
+      "position": [8, 4]
+    }
+  ],
+  "doors": [
+    {
+      "position": [0, 3],
+      "type": "Open",
+      "direction": "West",
+      "targetRoom": "GelRoom",
+      "arrivalPosition": [11, 3]
+    },
+    {
+      "position": [6, 0],
+      "type": "Open",
+      "direction": "North",
+      "targetRoom": "Flooded",
+      "arrivalPosition": [6, 6]
+    },
+    {
+      "position": [11, 3],
+      "type": "Locked",
+      "direction": "East",
+      "targetRoom": "GoriyaRoom2",
+      "arrivalPosition": [0, 3]
+    }
+  ]
+}

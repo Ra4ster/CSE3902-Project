@@ -1,0 +1,51 @@
+{
+  "name": "DiamondRoom",
+  "background": "room13",
+  "playerSpawn": [11, 3],
+  "width": 12,
+  "height": 7,
+  "tiles": {
+    "Keystone": [
+      [6, 1],
+      [5, 2],
+      [5, 4],
+      [6, 5],
+      [7, 4],
+      [8, 3],
+      [7, 2]
+    ]
+  },
+  "enemies": [
+    {
+      "type": "BladeTrap",
+      "position": [0, 0]
+    },
+    {
+      "type": "BladeTrap",
+      "position": [6, 0]
+    },
+    {
+      "type": "BladeTrap",
+      "position": [11, 0]
+    },
+    {
+      "type": "BladeTrap",
+      "position": [11, 6]
+    }
+  ],
+  "doors": [
+    {
+      "position": [11, 3],
+      "direction": "East",
+      "type": "Open",
+      "targetRoom": "GoriyaRoom",
+      "arrivalPosition": [0, 3]
+    },
+    {
+      "position": [6, 3],
+      "direction": "Stairs",
+      "targetRoom": "Basement",
+      "arrivalPosition": [3, 0]
+    }
+  ]
+}

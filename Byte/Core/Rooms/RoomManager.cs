@@ -1,6 +1,7 @@
 using Byte.Factory;
 using Byte.Item;
 using Byte.Sprite.Enemy;
+using Byte.States;
 using Microsoft.Xna.Framework;
 
 namespace Byte.Rooms
@@ -9,6 +10,7 @@ namespace Byte.Rooms
     {
         private readonly Dictionary<string, Room> roomsByName = new(StringComparer.Ordinal);
         private readonly List<Room> rooms = [];
+        private bool initialRoomEntryPending = true;
         public IReadOnlyList<IRoom> Rooms { get; }
         public IRoom CurrentRoom { get; private set; }
 
@@ -40,6 +42,9 @@ namespace Byte.Rooms
 
         public void Update(GameTime gameTime)
         {
+            if (initialRoomEntryPending)
+                RaiseRoomEntered(CurrentRoom);
+
             CurrentRoom.Update(gameTime);
         }
 
@@ -51,6 +56,7 @@ namespace Byte.Rooms
             CurrentRoom = room;
             foreach (AbstractEnemy enemy in CurrentRoom.Enemies)
                 if (!enemy.IsDefeated) enemy.ResetToStart();
+            RaiseRoomEntered(CurrentRoom);
             return room.PlayerSpawnPosition;
         }
 
@@ -83,9 +89,16 @@ namespace Byte.Rooms
             foreach (AbstractEnemy enemy in CurrentRoom.Enemies)
                 if (!enemy.IsDefeated) enemy.ResetToStart();
 
+            RaiseRoomEntered(CurrentRoom);
             return door.Data.ArrivalPosition is GridPosition arrivalPosition
                 ? RoomGrid.ToWorld(arrivalPosition)
                 : targetRoom.PlayerSpawnPosition;
+        }
+
+        private void RaiseRoomEntered(IRoom room)
+        {
+            initialRoomEntryPending = false;
+            GameEvents.RaiseRoomEntered(room);
         }
 
         private void ValidateDoors(IEnumerable<RoomData> roomsData)

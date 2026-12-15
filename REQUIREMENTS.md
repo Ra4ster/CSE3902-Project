@@ -154,5 +154,7 @@ Person D (Tyler):
 Person E (Jack):
 
 - [x] Work on animations for each event, including a standard way to call them (AnimationManager?).
+  - [x] Animations now call on entry into rooms when enemies spawn.
 - [x] Make KeyboardController differentiate between key-combos using key types (press, release) and a key queue: reference.
+- [x] Finished room JSON files: the rooms now follow the full eagle level!
 - [ ] Add various tooling for .NET: `dotnet format`, `dotnet-counters` (for GC management), `csharpier`, `dotnet-trace`, etc. Also xUnit if we make a testing section.

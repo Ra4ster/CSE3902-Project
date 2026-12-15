@@ -1,0 +1,47 @@
+{
+  "name": "GelRoom",
+  "background": "room7",
+  "playerSpawn": [5, 6],
+  "width": 12,
+  "height": 7,
+  "tiles": {
+    "Keystone": [[5, 3]]
+  },
+  "enemies": [
+    {
+      "type": "Gel",
+      "position": [3, 0]
+    },
+    {
+      "type": "Gel",
+      "position": [3, 4]
+    },
+    {
+      "type": "Gel",
+      "position": [4, 2]
+    }
+  ],
+  "doors": [
+    {
+      "position": [0, 3],
+      "type": "Sealed",
+      "direction": "West",
+      "targetRoom": "Entrance",
+      "arrivalPosition": [11, 3]
+    },
+    {
+      "position": [11, 3],
+      "type": "Open",
+      "direction": "East",
+      "targetRoom": "MapRoom",
+      "arrivalPosition": [0, 3]
+    },
+    {
+      "position": [6, 6],
+      "type": "Open",
+      "direction": "South",
+      "targetRoom": "BatRoom2",
+      "arrivalPosition": [6, 0]
+    }
+  ]
+}

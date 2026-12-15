@@ -31,6 +31,9 @@ namespace Byte.Sprite.Enemy
 
         public override void Update(GameTime gameTime)
         {
+            if (IsSpawning)
+                return;
+
             base.Update(gameTime);
 
             fireTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;

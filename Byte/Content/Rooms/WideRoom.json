@@ -1,0 +1,90 @@
+{
+  "name": "WideRoom",
+  "background": "room5",
+  "playerSpawn": [0, 5],
+  "width": 12,
+  "height": 7,
+  "tiles": {
+    "Keystone": [
+      [2, 2],
+      [2, 4],
+      [9, 2],
+      [9, 4]
+    ]
+  },
+  "enemies": [
+    {
+      "type": "Stalfos",
+      "position": [1, 1],
+      "path": [
+        [1, 1],
+        [1, 3],
+        [4, 3],
+        [4, 1]
+      ]
+    },
+    {
+      "type": "Stalfos",
+      "position": [3, 0],
+      "path": [
+        [3, 0],
+        [5, 0],
+        [5, 4],
+        [3, 4]
+      ]
+    },
+    {
+      "type": "Stalfos",
+      "position": [4, 2],
+      "path": [
+        [4, 2],
+        [5, 1],
+        [5, 0],
+        [6, 0],
+        [6, 1],
+        [5, 1]
+      ]
+    },
+    {
+      "type": "Stalfos",
+      "position": [3, 4],
+      "path": [
+        [3, 4],
+        [3, 5],
+        [5, 5],
+        [5, 3],
+        [3, 3]
+      ]
+    },
+    {
+      "type": "Stalfos",
+      "position": [10, 1],
+      "path": [
+        [10, 1],
+        [10, 3],
+        [3, 3],
+        [3, 1]
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "position": [6, 6],
+      "direction": "South",
+      "targetRoom": "Entrance",
+      "arrivalPosition": [6, 1]
+    },
+    {
+      "position": [0, 3],
+      "direction": "West",
+      "targetRoom": "BatRoom2",
+      "arrivalPosition": [11, 3]
+    },
+    {
+      "position": [11, 3],
+      "direction": "East",
+      "targetRoom": "CompassRoom",
+      "arrivalPosition": [0, 3]
+    }
+  ]
+}

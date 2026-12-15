@@ -32,6 +32,9 @@ namespace Byte.Sprite.Enemy
 
         public override void Update(GameTime gameTime)
         { // Removes the blocked cooldown over time.
+            if (IsSpawning)
+                return;
+
             blockedCooldown = Math.Max(0f, blockedCooldown - (float)gameTime.ElapsedGameTime.TotalSeconds);
             base.Update(gameTime);
         }

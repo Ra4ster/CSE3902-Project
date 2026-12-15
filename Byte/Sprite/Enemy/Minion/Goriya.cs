@@ -59,6 +59,8 @@ namespace Byte.Sprite.Enemy.Minion
 
         public override void Update(GameTime gameTime)
         {
+            if (IsSpawning)
+                return;
 
             if (boomerang != null)
             {

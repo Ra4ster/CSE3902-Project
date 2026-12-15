@@ -7,7 +7,7 @@ namespace Byte.Map
     public sealed class UpperMap
     {
         private const int NativeTileSize = 8;
-        private const int RoomSize = (int)(NativeTileSize * GameConstants.SCALE);
+        private const int MaxRoomSize = (int)(NativeTileSize * GameConstants.SCALE);
 
         private static readonly Point RoomTilesStart = new(519, 108);
         private const int TileStride = 9;
@@ -50,6 +50,7 @@ namespace Byte.Map
         private readonly Texture2D spriteSheet;
         private readonly Texture2D pixel;
         private readonly Rectangle backgroundRect;
+        private readonly int roomSize;
 
         private readonly MapPlayer mapPlayer;
         private string currentRoomName;
@@ -71,11 +72,14 @@ namespace Byte.Map
                 out Point maxBounds
             );
 
-            int layoutWidth = (maxBounds.X - minBounds.X + 1) * RoomSize;
-            int layoutHeight = (maxBounds.Y - minBounds.Y + 1) * RoomSize;
-
-            if (layoutWidth > canvas.Width || layoutHeight > canvas.Height)
+            int columns = maxBounds.X - minBounds.X + 1;
+            int rows = maxBounds.Y - minBounds.Y + 1;
+            roomSize = Math.Min(MaxRoomSize, Math.Min(canvas.Width / columns, canvas.Height / rows));
+            if (roomSize <= 0)
                 throw new ArgumentOutOfRangeException(nameof(canvas), "Canvas is too small to display the rooms.");
+
+            int layoutWidth = columns * roomSize;
+            int layoutHeight = rows * roomSize;
 
             int left = canvas.X + (canvas.Width - layoutWidth) / 2;
             int top = canvas.Y + (canvas.Height - layoutHeight) / 2;
@@ -89,10 +93,10 @@ namespace Byte.Map
                 Point gridPos = pair.Value;
 
                 Rectangle placement = new(
-                    left + (gridPos.X - minBounds.X) * RoomSize,
-                    top + (gridPos.Y - minBounds.Y) * RoomSize,
-                    RoomSize,
-                    RoomSize
+                    left + (gridPos.X - minBounds.X) * roomSize,
+                    top + (gridPos.Y - minBounds.Y) * roomSize,
+                    roomSize,
+                    roomSize
                 );
 
                 DoorMask mask = ComputeDoorMask(rep.ConnectionsOf(roomName));
@@ -135,7 +139,7 @@ namespace Byte.Map
                     currentRoom.Bounds.Width,
                     currentRoom.Bounds.Height);
 
-                int markerSize = Math.Max(2, RoomSize / 3);
+                int markerSize = Math.Max(2, roomSize / 3);
                 Rectangle markerBounds = new(
                     shiftedBounds.X + (shiftedBounds.Width - markerSize) / 2,
                     shiftedBounds.Y + (shiftedBounds.Height - markerSize) / 2,
