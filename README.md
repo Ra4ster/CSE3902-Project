@@ -53,17 +53,33 @@ dotnet run --project Tests/CollisionChecks
 - **Reset Game:** `R` (Full level reload from the room data files)
 - **Quit:** `Q`
 
+**Spells**
+Unlock Spells:
+Red = Up, Left, Down, Right, Left
+Green = Down, Down, Up, Up, Right,
+Yellow = Left, Right, Left, Right, Up,
+Blue = Right, Up, Right, Down, Down
+
+Use Spells:
+Once spells are unlocked, you can use the number keys to utilize them.
+Red: 1
+Blue: 2
+Green: 3
+Yellow: 4
+
 ## Documents
 
 - [Requirements](REQUIREMENTS.md)
 - [Design document](DESIGN.md): how each component works and which design patterns it uses
 - [Sprint 2 reflection](SPRINT2REFLECTION.md)
+- [Sprint 3 reflection](SPRINT3REFLECTION.md)
+- [Sprint 4 reflection](SPRINT4REFLECTION.md)
+- [Sprint 5 reflection](SPRINT5REFLECTION.md)
 - [Link collision behavior and checks](Documentation/LinkCollisions.md)
 - [Code review transcript](Documentation/ClaudeAnalysis.md): the Sprint 2 code analysis deliverable
 
 ## Known Bugs
 
-- **No death state:** Link stays at 0 HP until you press `R`.
 - **Tight doors:** Link's hitbox is one tile and so is the door gap. He gets nudged in if he's within a quarter tile, otherwise he stops on the wall.
 - **Barrier tile entry:** Link can arrive in barrier tiles from doors.
 - `ProcessCollisions` creates a new `CollisionDetector` and a list for every block × projectile and block × enemy pair, every frame. Blocks sit on a grid, so you could look up only the cells under a hitbox instead of scanning every block.
