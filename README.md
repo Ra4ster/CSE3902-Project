@@ -125,6 +125,20 @@ Hitbox colors: red is Link, yellow is the sword, green is a wall, light green is
 - Hitbox overlay
 - Previous/next room hotkeys for quick testing
 
+**Spells**
+Unlock Spells:
+Red = Up, Left, Down, Right, Left
+Green = Down, Down, Up, Up, Right,
+Yellow = Left, Right, Left, Right, Up,
+Blue = Right, Up, Right, Down, Down
+
+Use Spells:
+Once spells are unlocked, you can use the number keys to utilize them.
+Red: 1
+Blue: 2
+Green: 3
+Yellow: 4
+
 ## Documents
 
 - [Requirements](REQUIREMENTS.md)

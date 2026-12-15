@@ -3,6 +3,7 @@ using Byte.Animations;
 using Byte.Collidable;
 using Byte.Command;
 using Byte.Controller;
+using Byte.Core.Rooms;
 using Byte.Drawing;
 using Byte.Factory;
 using Byte.InventoryAndHud;
@@ -76,6 +77,7 @@ public abstract class ByteGame : Game
         EnemyCollisionHandler.Register(dispatcher);
 
         GameEvents.TriforcePickedUp += OnTriforcePickedUp;
+        GameEvents.DoorBumped += OnDoorBumped;
         GameEventSounds.Register(soundManager);
     }
 
@@ -98,7 +100,18 @@ public abstract class ByteGame : Game
         drawSystem?.SetSpriteTransform(spriteTransform);
 
     }
+    private void OnDoorBumped(Door door)
+    {
+        if (StateMachine.Current is not GameplayState)
+            return;
 
+        if (door.State != DoorState.Locked || inventoryData.Keys <= 0)
+            return;
+
+        inventoryData.Keys--;
+        if (door.TryUnlock())
+            soundManager.PlaySound("Door_Unlock");
+    }
     public void NextRoom()
     {
         PlaceLink(roomManager.NextRoom());
