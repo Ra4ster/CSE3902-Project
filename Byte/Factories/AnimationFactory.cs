@@ -18,13 +18,19 @@ namespace Byte.Factory
         };
 
         public SpriteAnimation CreateEnemyDeath(Vector2 center) =>
-            Create(GameAssets.Instance.LinkSheet, POOF_FRAMES, FRAME_TIME, center);
+            CreatePoof(center);
+
+        public SpriteAnimation CreateEnemySpawn(Vector2 center) =>
+            CreatePoof(center);
 
         public SpriteAnimation CreatePickup(Vector2 center) =>
             Create(GameAssets.Instance.LinkSheet, POOF_FRAMES, HF_TIME, center);
 
         public SpriteAnimation CreateSpellCast(SpellType spell, Vector2 center, Func<Vector2>? follow = null) =>
             Create(GameAssets.Instance.EnemySheet, SpellFrames(spell), FRAME_TIME, center, follow, SPELL_LIFETIME);
+
+        private static SpriteAnimation CreatePoof(Vector2 center) =>
+            Create(GameAssets.Instance.LinkSheet, POOF_FRAMES, FRAME_TIME, center);
 
         private static Rectangle[] SpellFrames(SpellType spell) => spell switch
         {
