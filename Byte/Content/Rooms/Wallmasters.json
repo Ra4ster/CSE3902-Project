@@ -1,0 +1,89 @@
+{
+  "name": "Wallmasters",
+  "background": "room9",
+  "playerSpawn": [0, 3],
+  "width": 12,
+  "height": 7,
+  "tiles": {
+    "Keystone": [
+      [1, 1],
+      [3, 1],
+      [5, 1],
+      [6, 1],
+      [8, 1],
+      [10, 1],
+      [1, 3],
+      [3, 3],
+      [5, 3],
+      [6, 3],
+      [8, 3],
+      [10, 3],
+      [1, 5],
+      [3, 5],
+      [5, 5],
+      [6, 5],
+      [8, 5],
+      [10, 5]
+    ]
+  },
+  "items": [
+    {
+      "type": "Key",
+      "position": [8, 6]
+    },
+    {
+      "type": "Rupee",
+      "position": [0, 6]
+    }
+  ],
+  "enemies": [
+    {
+      "type": "Wallmaster",
+      "position": [0, 0]
+    },
+    {
+      "type": "Wallmaster",
+      "position": [0, 6]
+    },
+    {
+      "type": "Wallmaster",
+      "position": [1, 6]
+    },
+    {
+      "type": "Wallmaster",
+      "position": [2, 6]
+    },
+    {
+      "type": "Wallmaster",
+      "position": [2, 5]
+    },
+    {
+      "type": "Wallmaster",
+      "position": [2, 3]
+    },
+    {
+      "type": "Wallmaster",
+      "position": [5, 6]
+    },
+    {
+      "type": "Wallmaster",
+      "position": [0, 1]
+    }
+  ],
+  "doors": [
+    {
+      "position": [0, 3],
+      "direction": "West",
+      "type": "Open",
+      "targetRoom": "GoriyaRoom2",
+      "arrivalPosition": [11, 3]
+    },
+    {
+      "position": [6, 0],
+      "direction": "North",
+      "type": "Locked",
+      "targetRoom": "Vault",
+      "arrivalPosition": [6, 6]
+    }
+  ]
+}

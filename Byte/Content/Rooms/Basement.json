@@ -58,11 +58,28 @@
       [13, 8]
     ]
   },
-  "enemies": [],
+  "enemies": [
+    {
+      "type": "Keese",
+      "position": [2, 5]
+    },
+    {
+      "type": "Keese",
+      "position": [6, 5]
+    },
+    {
+      "type": "Keese",
+      "position": [9, 5]
+    },
+    {
+      "type": "Keese",
+      "position": [13, 5]
+    }
+  ],
   "items": [
     {
       "type": "Bow",
-      "position": [9, 5]
+      "position": [8, 4]
     }
   ],
   "doors": [

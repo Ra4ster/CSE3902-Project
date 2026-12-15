@@ -1,0 +1,48 @@
+{
+  "name": "GoriyaRoom2",
+  "background": "room5",
+  "playerSpawn": [0, 3],
+  "width": 12,
+  "height": 7,
+  "tiles": {
+    "Keystone": [
+      [2, 2],
+      [2, 4],
+      [9, 2],
+      [9, 4]
+    ]
+  },
+  "enemies": [
+    {
+      "type": "Goriya",
+      "position": [3, 0]
+    },
+    {
+      "type": "Goriya",
+      "position": [11, 3]
+    },
+    { "type": "Goriya", "position": [10, 5] }
+  ],
+  "items": [
+    {
+      "type": "Boomerang",
+      "position": [6, 1]
+    }
+  ],
+  "doors": [
+    {
+      "position": [11, 3],
+      "direction": "East",
+      "type": "Open",
+      "targetRoom": "Wallmasters",
+      "arrivalPosition": [0, 3]
+    },
+    {
+      "position": [0, 3],
+      "direction": "West",
+      "type": "Open",
+      "targetRoom": "MapRoom",
+      "arrivalPosition": [11, 3]
+    }
+  ]
+}
