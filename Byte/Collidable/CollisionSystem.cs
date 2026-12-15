@@ -1,7 +1,9 @@
+using Byte.Core.Rooms;
 using Byte.Player;
 using Byte.Projectile;
 using Byte.Rooms;
 using Byte.Sounds;
+using Byte.States;
 using Microsoft.Xna.Framework;
 
 namespace Byte.Collidable
@@ -49,6 +51,24 @@ namespace Byte.Collidable
                 GameConstants.WINDOW_SIZE.Height);
             LinkCollisionHandler.ClampToRoom(_link, visibleWorldBounds);
             LinkCollisionHandler.ClampToRoom(_link, currentRoom.Bounds, currentRoom.Doors);
+
+            foreach (Door door in currentRoom.Doors)
+            {
+                if (door.State != DoorState.Locked)
+                    continue;
+
+                Rectangle edge = door.doorDirection switch
+                {
+                    DoorDirection.North => new Rectangle(door.BoundingBox.X, currentRoom.Bounds.Top - 4, door.BoundingBox.Width, 8),
+                    DoorDirection.South => new Rectangle(door.BoundingBox.X, currentRoom.Bounds.Bottom - 4, door.BoundingBox.Width, 8),
+                    DoorDirection.West => new Rectangle(currentRoom.Bounds.Left - 4, door.BoundingBox.Y, 8, door.BoundingBox.Height),
+                    DoorDirection.East => new Rectangle(currentRoom.Bounds.Right - 4, door.BoundingBox.Y, 8, door.BoundingBox.Height),
+                    _ => Rectangle.Empty
+                };
+
+                if (!edge.IsEmpty && _link.BoundingBox.Intersects(edge))
+                    GameEvents.RaiseDoorBumped(door);
+            }
 
             foreach (ICollidable block in currentRoom.Blocks.OfType<ICollidable>())
             {

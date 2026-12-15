@@ -18,7 +18,16 @@ public static class LinkCollisionHandler
         dispatcher.Register(CollidableTypes.Player, CollidableTypes.Enemy, DamagePlayer);
         dispatcher.Register(CollidableTypes.Player, CollidableTypes.Block, ResolveBlock);
         dispatcher.Register(CollidableTypes.Player, CollidableTypes.Door,
-            (player, door, side) => door.Properties.OnCollide?.Invoke(player));
+            (player, collidable, side) =>
+            {
+                if (player is Link && collidable is Door door)
+                {
+                    if (door.State == DoorState.Locked)
+                        GameEvents.RaiseDoorBumped(door);
+
+                    door.Properties.OnCollide?.Invoke(player);
+                }
+            });
         dispatcher.Register(CollidableTypes.Player, CollidableTypes.ItemPickup, PickUpItem);
         dispatcher.Register(CollidableTypes.Sword, CollidableTypes.Enemy,
             (sword, enemy, side) =>
