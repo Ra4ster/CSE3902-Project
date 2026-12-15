@@ -127,10 +127,13 @@ Hitbox colors: red is Link, yellow is the sword, green is a wall, light green is
 
 **Spells**
 Unlock Spells:
-Red = Up, Left, Down, Right, Left
+<details>
+  <summary>Spoilers!</summary>
+  Red = Up, Left, Down, Right, Left
 Green = Down, Down, Up, Up, Right,
 Yellow = Left, Right, Left, Right, Up,
 Blue = Right, Up, Right, Down, Down
+</details>
 
 Use Spells:
 Once spells are unlocked, you can use the number keys to utilize them.
