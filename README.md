@@ -22,7 +22,7 @@ Designed around Agile principles and hierarchical interfaces.
 
 This project is a 2D dungeon exploration game framework built in C# using MonoGame. Designed around Agile software development principles, it mimics the mechanics of the original NES Legend of Zelda. The current iteration features a modular entity-component design, a state-machine-driven player character (Link), and extensible interfaces for blocks, enemies, items, and projectiles.
 
-As of Sprint 3 the dungeon is loaded from JSON room files in `Byte/Content/Rooms` (nothing about the layout is hard coded), Link collides with walls, enemies, items and doors, and walking into a door takes you to the next room. The room file format is written up in [DESIGN.md](DESIGN.md#1-core-loop-and-level-loading-bytecore).
+The dungeon is loaded from JSON room files in `Byte/Content/Rooms` (nothing about the layout is hard coded), Link collides with walls, enemies, items and doors, and walking into a door takes you to the next room. The room file format is written up in [DESIGN.md](DESIGN.md#1-core-loop-and-level-loading-bytecore).
 
 ## Running it
 
@@ -40,27 +40,36 @@ dotnet run --project Tests/CollisionChecks
 
 ## Controls
 
-**Player Actions**
+### Gameplay
 
-- **Movement:** `W`, `A`, `S`, `D` (or Arrow Keys)
-- **Attack (Sword):** `Z` or `N`
-- **Use Item:** `b`
-- **Open Inventory:** `i`
-- **Open Door:** `Enter`
-- **Take Damage (Debug):** `E`
-- **Spells:** `1`-`4`
+| Action                      | Key                                  |
+| --------------------------- | ------------------------------------ |
+| Move                        | `W` `A` `S` `D` or arrow keys        |
+| Sword attack                | `Z` or `N`                           |
+| Use equipped item           | `B`                                  |
+| Open inventory              | `I`                                  |
+| Open sealed or locked door  | `Enter` (while standing at the door) |
+| Cast spells (once unlocked) | `1` - `4`                            |
+| Change room                 | Walk into a door                     |
 
-**Rooms**
+### System
 
-- **Change Room:** walk into a door (blue box)
-- **Hitbox colors:** red Link, yellow sword, green wall, light green floor, orange enemy, magenta item, blue door. Only when added as a command on debug mode.
+| Action                                       | Key |
+| -------------------------------------------- | --- |
+| Pause / resume                               | `P` |
+| Toggle music                                 | `M` |
+| Reset game (full reload from the room files) | `R` |
+| Quit                                         | `Q` |
 
-**System Controls**
+### Debug
 
-- **Reset Game:** `R` (Full level reload from the room data files)
-- **Quit:** `Q`
-- **Pause:** `P`
-- **Music:** `M`
+| Action                | Key       | Notes                                |
+| --------------------- | --------- | ------------------------------------ |
+| Take damage           | `E`       |                                      |
+| Toggle hitbox overlay | `H`       | See colors below                     |
+| Previous / next room  | `[` / `]` | Skips doors, so use for testing only |
+
+Hitbox colors: red is Link, yellow is the sword, green is a wall, light green is floor, orange is an enemy, magenta is an item, blue is a door.
 
 ## Features
 
