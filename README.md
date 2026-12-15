@@ -1,5 +1,11 @@
 # CSE3902 Project: Interactive Systems
 
+Designed around Agile principles and hierarchical interfaces.
+
+<div align="center">
+<img alt="Screenshot of room with Stalfos" src="Documentation/Screenshot.png" width="750" />
+</div>
+
 > Group 5, AU2026 @ OSU
 
 ### Authors:
@@ -40,33 +46,86 @@ dotnet run --project Tests/CollisionChecks
 - **Attack (Sword):** `Z` or `N`
 - **Use Item:** `b`
 - **Open Inventory:** `i`
+- **Open Door:** `Enter`
 - **Take Damage (Debug):** `E`
+- **Spells:** `1`-`4`
 
 **Rooms**
 
 - **Change Room:** walk into a door (blue box)
-- **Previous / Next Room (debug):** `[` / `]`
-- **Hitbox colors:** red Link, yellow sword, green wall, light green floor, orange enemy, magenta item, blue door
+- **Hitbox colors:** red Link, yellow sword, green wall, light green floor, orange enemy, magenta item, blue door. Only when added as a command on debug mode.
 
 **System Controls**
 
 - **Reset Game:** `R` (Full level reload from the room data files)
 - **Quit:** `Q`
+- **Pause:** `P`
+- **Music:** `M`
+
+## Features
+
+<div align="center">
+<img alt="Screenshot of room with Stalfos" src="Documentation/Inventory.png" width="750" />
+</div>
+
+### Dungeon
+
+- A Level 1 dungeon of about 20 rooms, loaded from JSON files, with nothing hard-coded
+- Scrolling room-to-room transitions, plus fades for stairs and teleports
+- Several door types: open, locked (needs a key), sealed (opened by hand), and hidden walls that bombs can blow open
+- Secret rooms and a basement reached by stairs
+- Block tiles for walls, statues and water, plus walkable floor tiles
+
+### Combat
+
+- Sword attack with a hitbox, hit flashes and knockback
+- Equippable secondary items: boomerang, bombs and bow (arrows cost rupees)
+- Brief invincibility after taking damage, and a low-health warning beep
+- Enemy spawn and death animations
+
+### Enemies
+
+- Stalfos, Keese, Gel, Goriya (throws boomerangs), Wallmaster and Blade Trap
+- Aquamentus boss that fires spreads of fireballs
+- Each enemy type has its own movement: patrols, waiting patrols, random wandering, or trap charges
+
+### Items and Inventory
+
+- Pickups: rupees, hearts, keys, bombs, bow, boomerang, map, compass and the Triforce
+- HUD with hearts, rupee, key and bomb counters, equipped item slots and a minimap
+- Inventory screen that slides down to show your items and a map of explored rooms
+- The map item reveals the dungeon layout on the minimap, and the compass marks the Triforce room
+
+### Secret Spells
+
+- Four spells, unlocked by entering secret arrow-key codes
+- Red fires a ring of fireballs, blue grants temporary invulnerability, green sets a teleport marker you can return to, and yellow raises a temporary wall
+
+### Game Flow
+
+- Pause menu, game over screen with retry or quit, and a win screen when you reach the Triforce
+- Full reset at any time
+
+### Audio
+
+- Dungeon theme music and sound effects for combat, pickups, doors and spells
+- Music mute toggle
+
+### Developer Tools
+
+- Hitbox overlay
+- Previous/next room hotkeys for quick testing
 
 ## Documents
 
 - [Requirements](REQUIREMENTS.md)
 - [Design document](DESIGN.md): how each component works and which design patterns it uses
 - [Sprint 2 reflection](SPRINT2REFLECTION.md)
+- [Sprint 3 reflection](SPRINT3REFLECTION.md)
+- [Sprint 4 reflection](SPRINT4REFLECTION.md)
+- [Sprint 5 reflection](SPRINT5REFLECTION.md)
 - [Link collision behavior and checks](Documentation/LinkCollisions.md)
 - [Code review transcript](Documentation/ClaudeAnalysis.md): the Sprint 2 code analysis deliverable
-
-## Known Bugs
-
-- **No death state:** Link stays at 0 HP until you press `R`.
-- **Tight doors:** Link's hitbox is one tile and so is the door gap. He gets nudged in if he's within a quarter tile, otherwise he stops on the wall.
-- **Barrier tile entry:** Link can arrive in barrier tiles from doors.
-- `ProcessCollisions` creates a new `CollisionDetector` and a list for every block × projectile and block × enemy pair, every frame. Blocks sit on a grid, so you could look up only the cells under a hitbox instead of scanning every block.
 
 ## Tools & Processes Used
 
@@ -74,21 +133,6 @@ dotnet run --project Tests/CollisionChecks
 2. **Visual Studio Diagnostic Tools:** Heap, memory and CPU/GPU usage from the built-in diagnostics in Visual Studio Community.
 3. **Code review:** Each PR gets one reviewer before merge. Code analysis is also done as a chat review, transcript in `Documentation/ClaudeAnalysis`.
 4. **Collision checks:** `Tests/CollisionChecks` is a small console program that runs Link into blocks, enemies, items and doors without a window and fails loudly if a rule breaks.
-
-## Visualization of Player States
-
-```mermaid
-classDiagram
-    direction LR
-    IPlayerState <|.. PlayerIdleState
-    IPlayerState <|.. PlayerMoveUpState
-    IPlayerState <|.. PlayerMoveDownState
-    IPlayerState <|.. PlayerMoveLeftState
-    IPlayerState <|.. PlayerMoveRightState
-    IPlayerState <|.. PlayerAttackState
-    IPlayerState <|.. PlayerUseItemState
-    Link o-- IPlayerState
-```
 
 ---
 
