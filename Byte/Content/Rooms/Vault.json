@@ -2,7 +2,7 @@
   "name": "Vault",
   "background": "room11",
   "playerSpawn": [1, 2],
-  "mapPosition": [2, -4],
+  "mapPosition": [3, -3],
   "width": 12,
   "height": 7,
   "tiles": {
@@ -47,8 +47,8 @@
     {
       "position": [0, 3],
       "direction": "West",
-      "targetRoom": "Chamber",
-      "arrivalPosition": [10, 3]
+      "targetRoom": "Wallmasters",
+      "arrivalPosition": [11, 3]
     },
     {
       "position": [11, 3],

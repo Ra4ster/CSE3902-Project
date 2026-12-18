@@ -27,8 +27,8 @@
       "position": [0, 3],
       "type": "Sealed",
       "direction": "West",
-      "targetRoom": "Entrance",
-      "arrivalPosition": [11, 3]
+      "targetRoom": "Beach",
+      "arrivalPosition": [11, 4]
     },
     {
       "position": [11, 3],

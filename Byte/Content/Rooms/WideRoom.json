@@ -72,7 +72,7 @@
     {
       "position": [6, 6],
       "direction": "South",
-      "targetRoom": "Entrance",
+      "targetRoom": "Hallway",
       "arrivalPosition": [6, 1]
     },
     {

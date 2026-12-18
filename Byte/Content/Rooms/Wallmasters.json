@@ -80,11 +80,11 @@
       "arrivalPosition": [11, 3]
     },
     {
-      "position": [6, 0],
-      "direction": "North",
+      "position": [11, 3],
+      "direction": "East",
       "type": "Locked",
       "targetRoom": "Vault",
-      "arrivalPosition": [6, 6]
+      "arrivalPosition": [0, 3]
     }
   ]
 }
